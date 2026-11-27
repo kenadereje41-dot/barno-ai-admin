@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101820">
+<title>BARNO AI · Admin</title>
+<style>
+:root{
+  --bg:#0A1016;--panel:#101820;--card:#141E27;--card2:#192530;--line:#23323F;--line2:#2C3E4D;
+  --text:#F3F6F9;--muted:#8DA0B0;--faint:#5F7383;
+  --em:#00C878;--em2:#00A866;--emSoft:rgba(0,200,120,.13);--emLine:rgba(0,200,120,.35);
+  --warn:#F5B942;--warnSoft:rgba(245,185,66,.13);--red:#FF6363;--redSoft:rgba(255,99,99,.13);
+  --blue:#5AA9FF;--blueSoft:rgba(90,169,255,.13);--r:14px;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Ethiopic","Abyssinica SIL",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--em);text-decoration:none}
+.hidden{display:none!important}
+.muted{color:var(--muted)}.faint{color:var(--faint)}.small{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.em{color:var(--em)}.warn{color:var(--warn)}.red{color:var(--red)}
+h1{font-size:20px;font-weight:750;letter-spacing:-.2px}
+h2{font-size:15px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+
+/* buttons and inputs */
+.btn{font:inherit;font-weight:650;border:1px solid var(--line2);background:var(--card2);color:var(--text);border-radius:10px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--em);border-color:var(--em);color:#04150D}
+.btn.primary:hover{background:#12D486}
+.btn.danger{background:var(--redSoft);border-color:rgba(255,99,99,.35);color:#FFB3B3}
+.btn.ok{background:var(--emSoft);border-color:var(--emLine);color:#7FF0BE}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.wide{width:100%;justify-content:center;padding:11px}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:var(--text);background:#0D151C;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--em)}
+textarea{resize:vertical;min-height:84px}
+input[type=checkbox]{width:auto;accent-color:var(--em)}
+label.f{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.grow{flex:1;min-width:180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12px;font-weight:650;border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--emSoft);border-color:var(--emLine);color:var(--em)}
+
+/* login */
+.login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 60% at 50% -10%,rgba(0,200,120,.16),transparent 60%),var(--bg)}
+.login-card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#00E08A,#00A866);display:grid;place-items:center;color:#04150D;font-weight:900;font-size:20px;letter-spacing:-1px;box-shadow:0 6px 18px rgba(0,200,120,.25)}
+.brand .name{font-weight:850;font-size:17px;letter-spacing:.3px}.brand .name b{color:var(--em)}
+.brand .sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.err{color:#FF9C9C;font-size:13px;margin-top:10px;min-height:18px}
+.langsw{display:flex;gap:4px;background:#0D151C;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langsw button{font:inherit;font-size:12px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
+.langsw button.on{background:var(--em);color:#04150D}
+
+/* app layout */
+.app{display:flex;min-height:100%}
+.side{width:236px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.nav button .ic{width:20px;text-align:center}
+.nav button:hover{color:var(--text);background:var(--card)}
+.nav button.on{color:var(--text);background:var(--emSoft);box-shadow:inset 3px 0 0 var(--em)}
+.nav .count{margin-left:auto;background:var(--warn);color:#1C1300;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+.side .foot{margin-top:auto;font-size:11px;color:var(--faint)}
+main{flex:1;min-width:0}
+.top{position:sticky;top:0;z-index:5;background:rgba(10,16,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:12px}
+.top h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who{font-size:12px;color:var(--muted)}
+.view{padding:22px;max-width:1180px}
+.mobile-nav{display:none}
+#topMark{display:none}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card + .card,.stack > * + *{margin-top:14px}
+.two > .card{margin-top:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;position:relative;overflow:hidden}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;margin-top:4px;letter-spacing:-.5px}
+.kpi .s{font-size:12px;color:var(--faint);margin-top:2px}
+.kpi.hl{border-color:var(--emLine);background:linear-gradient(160deg,rgba(0,200,120,.12),var(--card) 60%)}
+.kpi.alert{border-color:rgba(245,185,66,.45);background:linear-gradient(160deg,rgba(245,185,66,.12),var(--card) 60%);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.badge.em{background:var(--emSoft);color:var(--em);border-color:var(--emLine)}
+.badge.warn{background:var(--warnSoft);color:var(--warn);border-color:rgba(245,185,66,.4)}
+.badge.red{background:var(--redSoft);color:#FF9C9C;border-color:rgba(255,99,99,.4)}
+.badge.blue{background:var(--blueSoft);color:var(--blue);border-color:rgba(90,169,255,.4)}
+
+/* lists */
+.list{display:flex;flex-direction:column}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .main{flex:1;min-width:0}
+.item .title{font-weight:650}
+.item .meta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:6px 12px;flex-wrap:wrap}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.qtext{white-space:pre-wrap;word-break:break-word}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+td.num,th.num{text-align:right}
+.scroll{overflow-x:auto}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--em);border-radius:99px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.55}
+.note b{color:var(--text)}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 16px}
+.hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+.switch{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600}
+.pre{white-space:pre-wrap;word-break:break-word;font-size:13px;background:#0D151C;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:220px;overflow:auto}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(3,7,10,.72);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{background:var(--panel);border:1px solid var(--line2);width:100%;max-width:640px;max-height:92vh;display:flex;flex-direction:column;border-radius:18px 18px 0 0}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sheet-head h3{flex:1}
+.sheet-body{padding:6px 18px 18px;overflow-y:auto}
+.sheet-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.x{font:inherit;font-size:22px;line-height:1;background:transparent;border:0;color:var(--muted);cursor:pointer;padding:2px 6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#E9FFF5;color:#04150D;font-weight:650;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.2s;z-index:60;max-width:92vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:#FFE3E3;color:#3A0000}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--em);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+
+@media (min-width:760px){.modal{align-items:center;padding:20px}.sheet{border-radius:18px}}
+@media (max-width:860px){
+  .side{display:none}
+  .mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:57px;z-index:4;scrollbar-width:none}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav button{font:inherit;font-size:12.5px;font-weight:650;flex:none;border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 12px;cursor:pointer}
+  .mobile-nav button.on{background:var(--emSoft);color:var(--em);border-color:var(--emLine)}
+  .top{padding:10px 14px}
+  #topMark{display:grid;width:32px;height:32px;font-size:16px;border-radius:10px;flex:none}
+  .who{display:none}
+  .view{padding:14px}
+  .two{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:21px}
+  .kv{grid-template-columns:120px 1fr}
+  .item{flex-direction:column}
+  .item .acts{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login hidden">
+  <div class="login-card">
+    <div class="row" style="justify-content:space-between">
+      <div class="brand"><div class="mark">B</div><div><div class="name">BARNO <b>AI</b></div><div class="sub" data-i18n="adminPanel"></div></div></div>
+      <div class="langsw" data-langsw></div>
+    </div>
+    <form id="loginForm" style="margin-top:22px">
+      <label class="f" data-i18n="email"></label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label class="f" data-i18n="password"></label>
+      <input id="pass" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn primary wide" style="margin-top:18px" id="btnLogin" data-i18n="login"></button>
+      <div class="err" id="loginErr"></div>
+    </form>
+    <div class="note" style="margin-top:6px" data-i18n-html="loginHelp"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside class="side">
+    <div class="brand"><div class="mark">B</div><div><div class="name">BARNO <b>AI</b></div><div class="sub" data-i18n="adminPanel"></div></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">@AI_Barno_bot · v3</div>
+  </aside>
+  <main>
+    <header class="top">
+      <div class="mark" id="topMark">B</div>
+      <h1 id="pageTitle"></h1>
+      <span class="who" id="who"></span>
+      <div class="langsw" data-langsw></div>
+      <button class="btn sm ghost" id="btnOut" data-i18n="logout"></button>
+    </header>
+    <div class="mobile-nav" id="mnav"></div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="mTitle"></h3><button class="x" id="mClose" aria-label="Close">×</button></div>
+    <div class="sheet-body" id="mBody"></div>
+    <div class="sheet-foot" id="mFoot"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ===================== CONFIG =====================
+const SUPABASE_URL = 'https://yrxjaxfkmivvqwojsppo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_pQ-JEZUbDJpMGJqXScK9gQ_20tgW5MZ'; // public "publishable" key: safe in a web page
+const BOT_URL = SUPABASE_URL + '/functions/v1/barno-bot';
+// ==================================================
+
+const LANGS = [['om', 'Afaan Oromoo'], ['en', 'English'], ['am', 'አማርኛ'], ['so', 'Af-Soomaali'], ['ti', 'ትግርኛ'], ['sid', 'Sidaamu Afoo']];
+const LANG_NAME = Object.fromEntries(LANGS);
+
+// ---------- UI words (Afaan Oromoo, English, Amharic) ----------
+const I18N = {
+  om: {
+    adminPanel: 'Gabatee admin', email: 'Imeelii', password: 'Jecha icciitii', login: 'Seeni', logout: "Ba'i",
+    loginHelp: "Imeelii fi jecha icciitii Supabase (Authentication → Users) irratti uumte fayyadami. Imeeliin kee tarree admin keessa jiraachuu qaba.",
+    badLogin: 'Imeelii ykn jecha icciitii dogoggora.', notAdmin: 'Imeeliin kun admin miti. Admin biraa si dabaluu qaba.',
+    nav_overview: 'Waliigala', nav_payments: 'Kaffaltii', nav_users: 'Barattoota', nav_questions: 'Gaaffilee', nav_invites: 'Affeerraa',
+    nav_broadcast: 'Ergaa hundaaf', nav_channel: 'Chaanaalii', nav_texts: 'Afaan fi barreeffama', nav_settings: "Qindaa'ina", nav_admins: 'Adminoota',
+    users: 'Barattoota', newToday: 'Haaraa har’a', activeToday: "Har'a kan shaakalan", premium: 'Premium', trial: 'Yaalii bilisaa', free: 'Bilisa', banned: 'Dhorkame',
+    pendingPay: 'Kaffaltii eeggatu', revMonth: "Galii ji'a kanaa", revTotal: 'Galii waliigalaa', answersToday: "Deebii har'aa", answersTotal: 'Deebii waliigalaa',
+    qLive: 'Gaaffilee hojii irra', qReview: 'Ilaalamuu qaban', reports: 'Gabaasa banaa', aiToday: "AI har'a", paidUsers: 'Kan kaffalan', invited: 'Affeerraan dhufan',
+    birr: 'birrii', last14: 'Guyyoota 14 darban', newUsers: 'Haaraa', active: 'Kan shaakalan', revenue: 'Galii (birrii)', byLang: 'Afaaniin', byStream: 'Dameen',
+    natural: 'Uumamaa', social: 'Hawaasaa', subjects: 'Gosa barnootaa', live: 'Hojii irra', total: 'Waliigala', todo: 'Hojii eeggatu', nothingTodo: 'Hojiin eeggatu hin jiru ✓',
+    refresh: 'Haaromsi', all: 'Hunda', pending: 'Eeggachaa', approved: "Mirkanaa'e", rejected: 'Didame', approve: 'Mirkaneessi', reject: 'Didi',
+    plan: 'Karoora', month1: "Ji'a 1", month10: "Ji'a 10", amount: 'Hanga', txid: 'Transaction ID', copy: 'Koppii', copied: 'Koppii ta’eera ✓',
+    confirmApprove: 'Kaffaltii #{id} ({amount} birrii) mirkaneessuu? Dura Telebirr keessatti maallaqni seenuu isaa mirkaneessi.',
+    confirmReject: 'Kaffaltii #{id} diduu?', doneApprove: "Mirkanaa'e ✓ Barataan ergaa argata.", doneReject: 'Dideera. Barataan ergaa argata.', notPending: "Kaffaltiin kun duraan murtaa'eera.",
+    search: 'Barbaadi', searchUsers: 'Maqaa, @username ykn Telegram ID', joined: "Galmaa'e", lastActive: 'Dhuma irratti', answers: 'Deebii', accuracy: 'Sirrii', invites: 'Affeerraa', paid: 'Kaffale',
+    manage: "To'adhu", giftPremium: 'Premium kenni', days: 'Guyyoota', removePremium: 'Premium haqi', trialEnd: 'Yaaliin dhumu', setTrial: 'Yaalii jijjiiri', trialDaysFromNow: "Har'a irraa guyyaa meeqa?",
+    ban: 'Dhorki', unban: 'Dhorkaa kaasi', message: 'Ergaa', sendMessage: 'Ergaa ergi', send: 'Ergi', sending: 'Ergamaa jira…', sent: "Ergameera ✓", notSent: 'Hin ergamne',
+    status: 'Haala', premiumUntil: 'Premium hanga', none: '—', lang: 'Afaan', stream: 'Damee', id: 'ID', saved: 'Kuufameera ✓', cancel: 'Dhiisi', save: "Olkaa'i", close: 'Cufi', edit: 'Gulaali', add: 'Dabali', remove: 'Haqi',
+    confirmBan: '{name} dhorkuu? Bot fayyadamuu hin danda’u.', giftDone: 'Premium kennameera ✓ (barataan ergaa argata)',
+    subject: 'Gosa barnootaa', topic: 'Mata duree', grade: 'Kutaa', question: 'Gaaffii', answer: 'Deebii', explEn: 'Ibsa (English)', explOm: 'Ibsa (Afaan Oromoo)',
+    verified: "Mirkanaa'e", needsReview: 'Ilaalamuu qaba', hidden: 'Dhokfame', reported: 'Gabaafame', show: 'Agarsiisi', hide: 'Dhoksi', verify: 'Mirkaneessi', resolve: 'Gabaasa xumuri',
+    newQuestion: 'Gaaffii haaraa', importCsv: 'CSV galchi', template: 'Fakkeenya CSV', aiFlag: "AI'n deebii shakke", markResolved: 'Gabaasa isaa xumuri',
+    translations: 'Hiikkaa (AI)', translationsHint: "Ibsi Afaan Amaaraa, Somaalee, Tigiree fi Sidaamaa AI'n hiikamee kuufama. Asitti sirreessuu dandeessa.",
+    importHelp: "Faayilii CSV mataduree kana qabu filadhu: subject, grade, topic, question, option_a, option_b, option_c, option_d, answer, explanation_en, explanation_om, source. Gaaffileen haaraan 'ilaalamuu qaba' ta'anii galu.",
+    rowsOk: 'sirrii', rowsBad: 'dogoggora', importNow: 'Galchi', imported: 'Galeera', markVerified: "Akka mirkanaa'etti galchi",
+    from: 'Irraa', to: 'Hanga', rank: '#', active2: 'Shaakalan', inviteRule: 'Badhaasa: hiriyaan tokko gaaffii {after} yoo deebise, affeeraan guyyaa {days} Premium argata.',
+    audience: 'Eenyuuf', aud_all: 'Hunda', aud_premium: 'Premium qofa', aud_trial: 'Yaalii irra jiran', aud_free: 'Bilisa (kan hin kaffalin)', aud_natural: 'Saayinsii Uumamaa', aud_social: 'Saayinsii Hawaasaa',
+    willReach: 'Nama {n} bira ga’a', chars: 'qubee', confirmBroadcast: 'Ergaa kana nama {n}f erguu?', broadcastStarted: "Ergamuu jalqabeera. Bot'n yeroo xumuru Telegram irratti sitti hima.",
+    broadcastHelp: "Ergaan akkuma barreessitetti ergama (HTML hin hojjetu). Nama 25 sekondii tokkotti: nama 1000f daqiiqaa 1 fudhata.",
+    channelStatus: 'Haala chaanaalii', connected: 'Wal qabateera', notConnected: 'Hin qabanne', welcomePhoto: 'Suuraa welcome', set: 'Jira', notSet: 'Hin jiru', lastPost: 'Post dhumaa',
+    dailyPost: 'Post guyyaa guyyaa (19:00)', channelBank: 'Gaaffilee chaanaalii', postedSoFar: 'maxxanfaman', nextPost: 'Kan itti aanu', scheduled: "Qindaa'eera", notScheduled: "Hin qindoofne", postNow: 'Gaaffii amma maxxansi', posted: 'Maxxanfameera ✓', recentPosts: 'Postiiwwan dhihoo',
+    channelHelp: "<b>Chaanaalii wal qabsiisuuf:</b> bot'n chaanaalii keessatti admin godhi, achiis bot irratti <b>/channel @maqaa</b> ergi.<br><b>Suuraa welcome:</b> suuraa bot irratti caption <b>/welcomephoto</b> waliin ergi; achiis button ilaalchaatiin mirkaneessi.<br><b>Post guyyaa:</b> gaaffiin haaraan guyyaa guyyaan sa'aatii 19:00 (sa'aatii Finfinnee) ofumaan maxxanfama.",
+    languages: 'Afaanota bot', languagesHint: "Afaan cufte barattoota haaraaf hin mul'atu.", translationStatus: 'Hiikkaa ibsaa', translateNow: 'Amma hiiki (AI)',
+    translateStarted: "Hiikkaan jalqabeera. Bot'n yeroo xumuru Telegram irratti sitti hima.", needsKey: 'ANTHROPIC_API_KEY barbaachisa.',
+    texts: 'Barreeffama bot', textsHint: "Jecha kamiyyuu afaan kamiinuu jijjiiruu dandeessa. Iddoo {1}, {2} fi {number}, {name}, {ai} bot'n lakkoofsa ykn maqaa itti guuta: hin haqin. <b>…</b> qubee furdaa godha. Duwwaa yoo dhiifte, isa jalqabaatti deebi'a.",
+    defaultText: 'Kan jalqabaa', yourText: 'Kan kee', reset: "Jalqabatti deebisi", changed: 'Jijjiirame', filter: 'Calleessi', textsUnavailable: "Barreeffamni jalqabaa hin dhufne: bot haaraan (v3) amma iyyuu hin deploy-amne.",
+    sec_trial: 'Yaalii bilisaa fi affeerraa', trial_days: 'Guyyoota yaalii bilisaa', invite_reward_days: 'Badhaasa affeerraa (guyyaa)', invite_reward_after: 'Hiriyaan gaaffii meeqa erga deebisee',
+    sec_price: 'Gatii (birrii)', price_month: "Ji'a 1", price_year: "Ji'a 10 (bara barnootaa)",
+    sec_limits: 'Daangaa', free_daily: 'Gaaffii bilisaa guyyaatti', ai_daily: 'Gaaffii AI guyyaatti', mock_questions: 'Gaaffilee qormaata fakkeessaa', mock_seconds: 'Sekondii gaaffii tokkoof',
+    sec_pay: 'Kaffaltii Telebirr', pay_number: 'Lakkoofsa Telebirr', pay_name: 'Maqaa account Telebirr', pay_name_hint: "Barataan osoo hin ergin dura maqaa kana mirkaneessa.", support_contact: 'Gargaarsaaf qunnamtii',
+    sec_ai: 'AI', ai_enabled: 'AI barsiisaa fi hiikkaa banaa', sec_other: 'Kan biroo', dashboard_url: 'Linkii dashboard kanaa (/dashboard irratti mul’ata)',
+    saveSettings: "Qindaa'ina olkaa'i", noChanges: 'Jijjiirraan hin jiru', runSetup: "Bot irra deebi'ii qindeessi", runSetupHint: 'Webhook, menu fi ibsa bot haaromsa. Rakkoon yoo jiraate fayyadami.', setupResult: "Bu'aa qindaa'inaa",
+    waiting: 'Eeggachaa…', noAnswer: "Bot'n hin deebisne. Booda irra deebi'ii yaali.",
+    admins: 'Adminoota dashboard', adminsHint: "Admin haaraa: (1) asitti imeelii fi Telegram ID isaa dabali, (2) Supabase → Authentication → Users → Add user irratti login uumi. Telegram ID qabu admin bot'n ta’a (kaffaltii mirkaneessuu danda’a).",
+    telegramId: 'Telegram ID', addAdmin: 'Admin dabali', confirmRemoveAdmin: '{email} admin irraa haquu?', you: 'Ati',
+    error: 'Rakkoo', retry: "Irra deebi'ii yaali", noData: 'Odeeffannoon hin jiru', welcomePreview: 'Welcome Telegram koo irratti ilaali', previewSent: 'Telegram kee irratti ergameera ✓', noTelegramId: 'Telegram ID kee tarree admin keessa hin jiru (Adminoota keessatti dabali).',
+    loadMore: 'Kan biroo', lastUpdated: 'Haaromfame',
+  },
+  en: {
+    adminPanel: 'Admin dashboard', email: 'Email', password: 'Password', login: 'Log in', logout: 'Log out',
+    loginHelp: 'Use the email and password you created in Supabase (Authentication → Users). Your email must be on the admin list.',
+    badLogin: 'Wrong email or password.', notAdmin: 'This email is not an admin. Another admin has to add you.',
+    nav_overview: 'Overview', nav_payments: 'Payments', nav_users: 'Students', nav_questions: 'Questions', nav_invites: 'Invites',
+    nav_broadcast: 'Broadcast', nav_channel: 'Channel', nav_texts: 'Languages & texts', nav_settings: 'Settings', nav_admins: 'Admins',
+    users: 'Students', newToday: 'New today', activeToday: 'Practised today', premium: 'Premium', trial: 'On free trial', free: 'Free plan', banned: 'Blocked',
+    pendingPay: 'Payments waiting', revMonth: 'Revenue this month', revTotal: 'Total revenue', answersToday: 'Answers today', answersTotal: 'All answers',
+    qLive: 'Live questions', qReview: 'Need review', reports: 'Open reports', aiToday: 'AI questions today', paidUsers: 'Paying students', invited: 'Came by invite',
+    birr: 'birr', last14: 'Last 14 days', newUsers: 'New', active: 'Practised', revenue: 'Revenue (birr)', byLang: 'By language', byStream: 'By stream',
+    natural: 'Natural', social: 'Social', subjects: 'Subjects', live: 'Live', total: 'Total', todo: 'Waiting for you', nothingTodo: 'Nothing waiting ✓',
+    refresh: 'Refresh', all: 'All', pending: 'Pending', approved: 'Approved', rejected: 'Rejected', approve: 'Approve', reject: 'Reject',
+    plan: 'Plan', month1: '1 month', month10: '10 months', amount: 'Amount', txid: 'Transaction ID', copy: 'Copy', copied: 'Copied ✓',
+    confirmApprove: 'Approve payment #{id} ({amount} birr)? First check in Telebirr that the money arrived.',
+    confirmReject: 'Reject payment #{id}?', doneApprove: 'Approved ✓ The student gets a message.', doneReject: 'Rejected. The student gets a message.', notPending: 'This payment was already decided.',
+    search: 'Search', searchUsers: 'Name, @username or Telegram ID', joined: 'Joined', lastActive: 'Last active', answers: 'Answers', accuracy: 'Correct', invites: 'Invites', paid: 'Paid',
+    manage: 'Manage', giftPremium: 'Gift Premium', days: 'Days', removePremium: 'Remove Premium', trialEnd: 'Trial ends', setTrial: 'Change trial', trialDaysFromNow: 'Days from today?',
+    ban: 'Block', unban: 'Unblock', message: 'Message', sendMessage: 'Send a message', send: 'Send', sending: 'Sending…', sent: 'Sent ✓', notSent: 'Not sent',
+    status: 'Status', premiumUntil: 'Premium until', none: '—', lang: 'Language', stream: 'Stream', id: 'ID', saved: 'Saved ✓', cancel: 'Cancel', save: 'Save', close: 'Close', edit: 'Edit', add: 'Add', remove: 'Remove',
+    confirmBan: 'Block {name}? They will not be able to use the bot.', giftDone: 'Premium given ✓ (the student gets a message)',
+    subject: 'Subject', topic: 'Topic', grade: 'Grade', question: 'Question', answer: 'Answer', explEn: 'Explanation (English)', explOm: 'Explanation (Afaan Oromoo)',
+    verified: 'Verified', needsReview: 'Needs review', hidden: 'Hidden', reported: 'Reported', show: 'Show', hide: 'Hide', verify: 'Verify', resolve: 'Resolve reports',
+    newQuestion: 'New question', importCsv: 'Import CSV', template: 'CSV template', aiFlag: 'AI doubts the answer key', markResolved: 'Mark its reports as handled',
+    translations: 'Translations (AI)', translationsHint: 'Amharic, Somali, Tigrinya and Sidama explanations are translated by AI and saved. You can correct them here.',
+    importHelp: "Pick a CSV file with these columns: subject, grade, topic, question, option_a, option_b, option_c, option_d, answer, explanation_en, explanation_om, source. New questions come in as 'needs review'.",
+    rowsOk: 'valid', rowsBad: 'with errors', importNow: 'Import', imported: 'Imported', markVerified: 'Import as verified',
+    from: 'From', to: 'To', rank: '#', active2: 'Practised', inviteRule: 'Reward: when a friend answers {after} questions, the inviter gets {days} day(s) of Premium.',
+    audience: 'Audience', aud_all: 'Everyone', aud_premium: 'Premium only', aud_trial: 'On free trial', aud_free: 'Free plan (not paying)', aud_natural: 'Natural Science', aud_social: 'Social Science',
+    willReach: 'Reaches {n} students', chars: 'characters', confirmBroadcast: 'Send this message to {n} students?', broadcastStarted: 'Sending started. The bot will tell you on Telegram when it is done.',
+    broadcastHelp: 'The message is sent exactly as written (no HTML). About 25 per second: 1000 students take about a minute.',
+    channelStatus: 'Channel status', connected: 'Connected', notConnected: 'Not connected', welcomePhoto: 'Welcome photo', set: 'Set', notSet: 'Not set', lastPost: 'Last post',
+    dailyPost: 'Daily post (19:00)', channelBank: 'Channel questions', postedSoFar: 'posted', nextPost: 'Next one', scheduled: 'Scheduled', notScheduled: 'Not scheduled', postNow: 'Post a question now', posted: 'Posted ✓', recentPosts: 'Recent posts',
+    channelHelp: "<b>Connect the channel:</b> make the bot an admin of the channel, then send <b>/channel @name</b> to the bot.<br><b>Welcome photo:</b> send a photo to the bot with the caption <b>/welcomephoto</b>, then check it with the preview button.<br><b>Daily post:</b> a new question is posted automatically every day at 19:00 (Addis Ababa time).",
+    languages: 'Bot languages', languagesHint: 'A language you switch off is no longer offered to new students.', translationStatus: 'Translated explanations', translateNow: 'Translate now (AI)',
+    translateStarted: 'Translation started. The bot will tell you on Telegram when it is done.', needsKey: 'Needs ANTHROPIC_API_KEY.',
+    texts: 'Bot wording', textsHint: 'Change any wording in any language. Keep the blanks {1}, {2} and {number}, {name}, {ai}: the bot fills in numbers and names there. <b>…</b> makes bold text. Leave it empty to go back to the default.',
+    defaultText: 'Default', yourText: 'Yours', reset: 'Back to default', changed: 'Changed', filter: 'Filter', textsUnavailable: 'Default wording did not load: the new bot (v3) is not deployed yet.',
+    sec_trial: 'Free trial & invites', trial_days: 'Free trial days', invite_reward_days: 'Invite reward (days)', invite_reward_after: 'After the friend answers … questions',
+    sec_price: 'Prices (birr)', price_month: '1 month', price_year: '10 months (school year)',
+    sec_limits: 'Limits', free_daily: 'Free questions per day', ai_daily: 'AI questions per day', mock_questions: 'Questions per mock exam', mock_seconds: 'Seconds per question',
+    sec_pay: 'Telebirr payment', pay_number: 'Telebirr number', pay_name: 'Telebirr account name', pay_name_hint: 'Students check this name before they send money.', support_contact: 'Support contact',
+    sec_ai: 'AI', ai_enabled: 'AI tutor and translations on', sec_other: 'Other', dashboard_url: 'Link of this dashboard (shown by /dashboard)',
+    saveSettings: 'Save settings', noChanges: 'Nothing changed', runSetup: 'Re-run bot setup', runSetupHint: 'Refreshes the webhook, menu and bot descriptions. Use it if something looks wrong.', setupResult: 'Setup result',
+    waiting: 'Waiting…', noAnswer: 'The bot did not answer. Try again later.',
+    admins: 'Dashboard admins', adminsHint: 'New admin: (1) add their email and Telegram ID here, (2) create their login in Supabase → Authentication → Users → Add user. With a Telegram ID they are also a bot admin (can approve payments).',
+    telegramId: 'Telegram ID', addAdmin: 'Add admin', confirmRemoveAdmin: 'Remove {email} from the admins?', you: 'You',
+    error: 'Problem', retry: 'Try again', noData: 'No data', welcomePreview: 'Preview the welcome on my Telegram', previewSent: 'Sent to your Telegram ✓', noTelegramId: 'Your Telegram ID is not on the admin list (add it under Admins).',
+    loadMore: 'More', lastUpdated: 'Updated',
+  },
+  am: {
+    adminPanel: "የአስተዳዳሪ ዳሽቦርድ",
+    email: "ኢሜይል",
+    password: "የይለፍ ቃል",
+    login: "ግባ",
+    logout: "ውጣ",
+    loginHelp: "በSupabase (Authentication → Users) የፈጠሩትን ኢሜይል እና የይለፍ ቃል ይጠቀሙ። ኢሜይልዎ በአስተዳዳሪዎች ዝርዝር ውስጥ መሆን አለበት።",
+    badLogin: "ኢሜይል ወይም የይለፍ ቃል ተሳስቷል።",
+    notAdmin: "ይህ ኢሜይል አስተዳዳሪ አይደለም። ሌላ አስተዳዳሪ ሊጨምርዎ ይገባል።",
+    nav_overview: "አጠቃላይ",
+    nav_payments: "ክፍያዎች",
+    nav_users: "ተማሪዎች",
+    nav_questions: "ጥያቄዎች",
+    nav_invites: "ግብዣዎች",
+    nav_broadcast: "ለሁሉም መልእክት",
+    nav_channel: "ቻናል",
+    nav_texts: "ቋንቋዎች እና ጽሑፎች",
+    nav_settings: "ቅንብሮች",
+    nav_admins: "አስተዳዳሪዎች",
+    users: "ተማሪዎች",
+    newToday: "ዛሬ አዲስ",
+    activeToday: "ዛሬ የተለማመዱ",
+    premium: "ፕሪሚየም",
+    trial: "በነጻ ሙከራ ላይ",
+    free: "ነጻ ዕቅድ",
+    banned: "የታገዱ",
+    pendingPay: "የሚጠባበቁ ክፍያዎች",
+    revMonth: "የዚህ ወር ገቢ",
+    revTotal: "አጠቃላይ ገቢ",
+    answersToday: "የዛሬ መልሶች",
+    answersTotal: "ሁሉም መልሶች",
+    qLive: "ንቁ ጥያቄዎች",
+    qReview: "መታየት ያለባቸው",
+    reports: "ክፍት ሪፖርቶች",
+    aiToday: "የዛሬ AI ጥያቄዎች",
+    paidUsers: "የከፈሉ ተማሪዎች",
+    invited: "በግብዣ የመጡ",
+    birr: "ብር",
+    last14: "ያለፉት 14 ቀናት",
+    newUsers: "አዲስ",
+    active: "የተለማመዱ",
+    revenue: "ገቢ (ብር)",
+    byLang: "በቋንቋ",
+    byStream: "በዘርፍ",
+    natural: "የተፈጥሮ",
+    social: "የማኅበራዊ",
+    subjects: "የትምህርት ዓይነቶች",
+    live: "ንቁ",
+    total: "ጠቅላላ",
+    todo: "እርስዎን የሚጠብቁ",
+    nothingTodo: "የሚጠብቅ ነገር የለም ✓",
+    refresh: "አድስ",
+    all: "ሁሉም",
+    pending: "በመጠባበቅ ላይ",
+    approved: "ጸድቋል",
+    rejected: "ውድቅ ተደርጓል",
+    approve: "አጽድቅ",
+    reject: "ውድቅ አድርግ",
+    plan: "ዕቅድ",
+    month1: "1 ወር",
+    month10: "10 ወር",
+    amount: "መጠን",
+    txid: "Transaction ID",
+    copy: "ቅዳ",
+    copied: "ተቀድቷል ✓",
+    confirmApprove: "ክፍያ #{id} ({amount} ብር) ይጽደቅ? በመጀመሪያ ገንዘቡ በቴሌብር መግባቱን ያረጋግጡ።",
+    confirmReject: "ክፍያ #{id} ውድቅ ይደረግ?",
+    doneApprove: "ጸድቋል ✓ ተማሪው መልእክት ይደርሰዋል።",
+    doneReject: "ውድቅ ተደርጓል። ተማሪው መልእክት ይደርሰዋል።",
+    notPending: "ይህ ክፍያ ቀድሞ ውሳኔ ተሰጥቶበታል።",
+    search: "ፈልግ",
+    searchUsers: "ስም፣ @username ወይም Telegram ID",
+    joined: "የተመዘገበበት",
+    lastActive: "መጨረሻ የታየበት",
+    answers: "መልሶች",
+    accuracy: "ትክክል",
+    invites: "ግብዣዎች",
+    paid: "የከፈለ",
+    manage: "አስተዳድር",
+    giftPremium: "ፕሪሚየም ስጥ",
+    days: "ቀናት",
+    removePremium: "ፕሪሚየም አንሳ",
+    trialEnd: "ሙከራው የሚያበቃበት",
+    setTrial: "ሙከራ ቀይር",
+    trialDaysFromNow: "ከዛሬ ጀምሮ ስንት ቀን?",
+    ban: "አግድ",
+    unban: "እገዳ አንሳ",
+    message: "መልእክት",
+    sendMessage: "መልእክት ላክ",
+    send: "ላክ",
+    sending: "በመላክ ላይ…",
+    sent: "ተልኳል ✓",
+    notSent: "አልተላከም",
+    status: "ሁኔታ",
+    premiumUntil: "ፕሪሚየም እስከ",
+    none: "—",
+    lang: "ቋንቋ",
+    stream: "ዘርፍ",
+    id: "ID",
+    saved: "ተቀምጧል ✓",
+    cancel: "ተው",
+    save: "አስቀምጥ",
+    close: "ዝጋ",
+    edit: "አስተካክል",
+    add: "ጨምር",
+    remove: "አስወግድ",
+    confirmBan: "{name} ይታገድ? ቦቱን መጠቀም አይችልም።",
+    giftDone: "ፕሪሚየም ተሰጥቷል ✓ (ተማሪው መልእክት ይደርሰዋል)",
+    subject: "የትምህርት ዓይነት",
+    topic: "ርዕስ",
+    grade: "ክፍል",
+    question: "ጥያቄ",
+    answer: "መልስ",
+    explEn: "ማብራሪያ (English)",
+    explOm: "ማብራሪያ (Afaan Oromoo)",
+    verified: "የተረጋገጠ",
+    needsReview: "መታየት ያለበት",
+    hidden: "የተደበቀ",
+    reported: "ሪፖርት የተደረገ",
+    show: "አሳይ",
+    hide: "ደብቅ",
+    verify: "አረጋግጥ",
+    resolve: "ሪፖርቶቹን ዝጋ",
+    newQuestion: "አዲስ ጥያቄ",
+    importCsv: "CSV አስገባ",
+    template: "የCSV ናሙና",
+    aiFlag: "AI መልሱን ተጠራጥሯል",
+    markResolved: "ሪፖርቶቹ እንደተፈቱ ምልክት አድርግ",
+    translations: "ትርጉሞች (AI)",
+    translationsHint: "የአማርኛ፣ የሶማሊኛ፣ የትግርኛ እና የሲዳምኛ ማብራሪያዎች በAI ተተርጉመው ይቀመጣሉ። እዚህ ማስተካከል ይችላሉ።",
+    importHelp: "እነዚህ ዓምዶች ያሉት የCSV ፋይል ይምረጡ፦ subject, grade, topic, question, option_a, option_b, option_c, option_d, answer, explanation_en, explanation_om, source። አዳዲስ ጥያቄዎች «መታየት ያለበት» ሆነው ይገባሉ።",
+    rowsOk: "ትክክል",
+    rowsBad: "ስህተት ያለባቸው",
+    importNow: "አስገባ",
+    imported: "ገብቷል",
+    markVerified: "እንደተረጋገጠ አስገባ",
+    from: "ከ",
+    to: "እስከ",
+    rank: "#",
+    active2: "የተለማመዱ",
+    inviteRule: "ሽልማት፦ ጓደኛ {after} ጥያቄዎችን ሲመልስ፣ ጋባዡ {days} ቀን ፕሪሚየም ያገኛል።",
+    audience: "ለማን",
+    aud_all: "ለሁሉም",
+    aud_premium: "ፕሪሚየም ብቻ",
+    aud_trial: "በነጻ ሙከራ ላይ ያሉ",
+    aud_free: "ነጻ ዕቅድ (ያልከፈሉ)",
+    aud_natural: "የተፈጥሮ ሳይንስ",
+    aud_social: "የማኅበራዊ ሳይንስ",
+    willReach: "ለ{n} ተማሪዎች ይደርሳል",
+    chars: "ፊደላት",
+    confirmBroadcast: "ይህ መልእክት ለ{n} ተማሪዎች ይላክ?",
+    broadcastStarted: "መላክ ተጀምሯል። ሲያልቅ ቦቱ በቴሌግራም ያሳውቅዎታል።",
+    broadcastHelp: "መልእክቱ እንደጻፉት ይላካል (HTML አይሠራም)። በሰከንድ 25 ገደማ፦ 1000 ተማሪዎች አንድ ደቂቃ ገደማ ይወስዳሉ።",
+    channelStatus: "የቻናሉ ሁኔታ",
+    connected: "ተገናኝቷል",
+    notConnected: "አልተገናኘም",
+    welcomePhoto: "የእንኳን ደህና መጡ ፎቶ",
+    set: "አለ",
+    notSet: "የለም",
+    lastPost: "የመጨረሻ ልጥፍ",
+    dailyPost: "የዕለት ልጥፍ (19:00)",
+    channelBank: "የቻናል ጥያቄዎች",
+    postedSoFar: "ተለጥፈዋል",
+    nextPost: "ቀጣዩ",
+    scheduled: "ታቅዷል",
+    notScheduled: "አልታቀደም",
+    postNow: "አሁን ጥያቄ ለጥፍ",
+    posted: "ተለጥፏል ✓",
+    recentPosts: "የቅርብ ጊዜ ልጥፎች",
+    channelHelp: "<b>ቻናሉን ለማገናኘት፦</b> ቦቱን የቻናሉ አስተዳዳሪ ያድርጉት፣ ከዚያ <b>/channel @name</b> ለቦቱ ይላኩ።<br><b>የእንኳን ደህና መጡ ፎቶ፦</b> ፎቶውን <b>/welcomephoto</b> በሚል መግለጫ ለቦቱ ይላኩ፤ ከዚያ በቅድመ እይታ ቁልፉ ያረጋግጡ።<br><b>የዕለት ልጥፍ፦</b> አዲስ ጥያቄ በየቀኑ 19:00 (በአዲስ አበባ ሰዓት) በራሱ ይለጠፋል።",
+    languages: "የቦቱ ቋንቋዎች",
+    languagesHint: "ያጠፉት ቋንቋ ለአዲስ ተማሪዎች አይቀርብም።",
+    translationStatus: "የተተረጎሙ ማብራሪያዎች",
+    translateNow: "አሁን ተርጉም (AI)",
+    translateStarted: "ትርጉሙ ተጀምሯል። ሲያልቅ ቦቱ በቴሌግራም ያሳውቅዎታል።",
+    needsKey: "ANTHROPIC_API_KEY ያስፈልጋል።",
+    texts: "የቦቱ ጽሑፎች",
+    textsHint: "ማንኛውንም ጽሑፍ በማንኛውም ቋንቋ መቀየር ይችላሉ። {1}፣ {2} እና {number}፣ {name}፣ {ai} የሚሉትን ቦታዎች አያጥፉ፦ ቦቱ ቁጥሮችንና ስሞችን እዚያ ይሞላል። <b>…</b> ደማቅ ጽሑፍ ያደርጋል። ባዶ ከተዉት ወደ መጀመሪያው ይመለሳል።",
+    defaultText: "የመጀመሪያው",
+    yourText: "የእርስዎ",
+    reset: "ወደ መጀመሪያው መልስ",
+    changed: "የተቀየረ",
+    filter: "አጣራ",
+    textsUnavailable: "የመጀመሪያዎቹ ጽሑፎች አልመጡም፦ አዲሱ ቦት ገና አልተጫነም።",
+    sec_trial: "ነጻ ሙከራ እና ግብዣዎች",
+    trial_days: "የነጻ ሙከራ ቀናት",
+    invite_reward_days: "የግብዣ ሽልማት (ቀናት)",
+    invite_reward_after: "ጓደኛው ስንት ጥያቄ ከመለሰ በኋላ",
+    sec_price: "ዋጋዎች (ብር)",
+    price_month: "1 ወር",
+    price_year: "10 ወር (የትምህርት ዓመት)",
+    sec_limits: "ገደቦች",
+    free_daily: "በቀን ነጻ ጥያቄዎች",
+    ai_daily: "በቀን የAI ጥያቄዎች",
+    mock_questions: "በሞዴል ፈተና ጥያቄዎች",
+    mock_seconds: "ለአንድ ጥያቄ ሰከንዶች",
+    sec_pay: "የቴሌብር ክፍያ",
+    pay_number: "የቴሌብር ቁጥር",
+    pay_name: "የቴሌብር አካውንት ስም",
+    pay_name_hint: "ተማሪዎች ገንዘብ ከመላካቸው በፊት ይህን ስም ያረጋግጣሉ።",
+    support_contact: "የእርዳታ አድራሻ",
+    sec_ai: "AI",
+    ai_enabled: "AI አስጠኚ እና ትርጉም ክፍት",
+    sec_other: "ሌሎች",
+    dashboard_url: "የዚህ ዳሽቦርድ ሊንክ (በ/dashboard ይታያል)",
+    saveSettings: "ቅንብሮችን አስቀምጥ",
+    noChanges: "ምንም አልተቀየረም",
+    runSetup: "የቦቱን ዝግጅት እንደገና አሂድ",
+    runSetupHint: "webhookን፣ ምናሌውን እና የቦቱን መግለጫዎች ያድሳል። የሆነ ነገር ከተበላሸ ይጠቀሙበት።",
+    setupResult: "የዝግጅቱ ውጤት",
+    waiting: "በመጠባበቅ ላይ…",
+    noAnswer: "ቦቱ አልመለሰም። ቆይተው እንደገና ይሞክሩ።",
+    admins: "የዳሽቦርድ አስተዳዳሪዎች",
+    adminsHint: "አዲስ አስተዳዳሪ፦ (1) ኢሜይሉን እና Telegram IDውን እዚህ ይጨምሩ፣ (2) በSupabase → Authentication → Users → Add user መግቢያ ይፍጠሩለት። Telegram ID ካለው የቦቱም አስተዳዳሪ ይሆናል (ክፍያዎችን ማጽደቅ ይችላል)።",
+    telegramId: "Telegram ID",
+    addAdmin: "አስተዳዳሪ ጨምር",
+    confirmRemoveAdmin: "{email} ከአስተዳዳሪዎች ይወገድ?",
+    you: "እርስዎ",
+    error: "ችግር",
+    retry: "እንደገና ሞክር",
+    noData: "መረጃ የለም",
+    loadMore: "ተጨማሪ",
+    lastUpdated: "የታደሰ",
+    welcomePreview: "የእንኳን ደህና መጡ መልእክቱን በቴሌግራሜ እይ",
+    previewSent: "ወደ ቴሌግራምዎ ተልኳል ✓",
+    noTelegramId: "የቴሌግራም መታወቂያዎ በአስተዳዳሪዎች ዝርዝር ውስጥ የለም (በአስተዳዳሪዎች ገጽ ይጨምሩት)።",
+  },
+};
+let UI = 'om';
+try { UI = localStorage.getItem('barno_ui') || 'om'; } catch (e) {}
+const t = (k, vars) => {
+  let s = (I18N[UI] && I18N[UI][k]) ?? I18N.en[k] ?? k;
+  if (vars) for (const [a, b] of Object.entries(vars)) s = s.split('{' + a + '}').join(String(b));
+  return s;
+};
+
+// ---------- helpers ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n) => Number(n || 0).toLocaleString('en-US');
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const dt = (iso) => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' }); };
+const dday = (iso) => { if (!iso) return '—'; const d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Africa/Addis_Ababa' }); };
+const future = (iso) => iso && new Date(iso) > new Date();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const who = (u) => `${esc(u.first_name || '—')}${u.username ? ' <span class="muted">@' + esc(u.username) + '</span>' : ''}`;
+
+function toast(msg, bad = false) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (bad ? ' bad' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (el.className = 'toast' + (bad ? ' bad' : '')), bad ? 5200 : 2800);
+}
+
+// ---------- Supabase (auth + RPC) without any library ----------
+const api = {
+  KEY: 'barno_admin_session',
+  session: null,
+  load() { try { this.session = JSON.parse(localStorage.getItem(this.KEY) || 'null'); } catch (e) { this.session = null; } },
+  save(s) { this.session = s; try { s ? localStorage.setItem(this.KEY, JSON.stringify(s)) : localStorage.removeItem(this.KEY); } catch (e) {} },
+  async auth(grant, body) {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+      method: 'POST', headers: { apikey: SUPABASE_KEY, 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error_description || j.msg || j.message || 'HTTP ' + r.status); e.status = r.status; throw e; }
+    j.expires_at = j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600);
+    this.save(j);
+    return j;
+  },
+  login(email, password) { return this.auth('password', { email, password }); },
+  async token() {
+    if (!this.session) throw Object.assign(new Error('login'), { status: 401 });
+    if ((this.session.expires_at || 0) - 60 < Date.now() / 1000) {
+      try { await this.auth('refresh_token', { refresh_token: this.session.refresh_token }); }
+      catch (e) { this.save(null); throw Object.assign(new Error('login'), { status: 401 }); }
+    }
+    return this.session.access_token;
+  },
+  async rpc(fn, args = {}) {
+    const tok = await this.token();
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + tok, 'content-type': 'application/json' },
+      body: JSON.stringify(args),
+    });
+    const text = await r.text();
+    let j = null;
+    try { j = text ? JSON.parse(text) : null; } catch (e) {}
+    if (r.status === 401) { this.save(null); showLogin(); throw Object.assign(new Error('login'), { status: 401 }); }
+    if (!r.ok) { const e = new Error((j && (j.message || j.hint)) || 'HTTP ' + r.status); e.code = j && j.code; throw e; }
+    return j;
+  },
+  async logout() {
+    try { if (this.session) await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SUPABASE_KEY, authorization: 'Bearer ' + this.session.access_token } }); } catch (e) {}
+    this.save(null);
+  },
+};
+
+// Messages the database asks the bot to send come back here (pg_net keeps the bot's answer).
+async function waitForBot(requestId, maxMs = 30000) {
+  if (!requestId) return null;
+  const start = Date.now();
+  while (Date.now() - start < maxMs) {
+    await sleep(1300);
+    const r = await api.rpc('qai_dash_http_result', { p_request: requestId }).catch(() => null);
+    if (r) {
+      let body = null;
+      try { body = r.body ? JSON.parse(r.body) : null; } catch (e) { body = { raw: r.body }; }
+      return { status: r.status, body, error: r.error };
+    }
+  }
+  return null;
+}
+
+function errMsg(e) {
+  const m = String((e && e.message) || e || '');
+  if (/not_admin/.test(m)) return t('notAdmin');
+  return m || t('error');
+}
+
+// ---------- modal ----------
+const modal = {
+  open(title, bodyHtml, buttons = []) {
+    $('#mTitle').textContent = title;
+    $('#mBody').innerHTML = bodyHtml;
+    const foot = $('#mFoot');
+    foot.innerHTML = '';
+    for (const b of buttons) {
+      const el = document.createElement('button');
+      el.className = 'btn ' + (b.cls || '');
+      el.textContent = b.label;
+      el.onclick = b.onClick;
+      foot.appendChild(el);
+    }
+    foot.classList.toggle('hidden', !buttons.length);
+    $('#modal').classList.remove('hidden');
+  },
+  close() { $('#modal').classList.add('hidden'); $('#mBody').innerHTML = ''; },
+};
+$('#mClose').onclick = () => modal.close();
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') modal.close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.close(); });
+
+function ask(message, okLabel, danger = false) {
+  return new Promise((resolve) => {
+    modal.open(okLabel, `<p style="margin-top:12px;white-space:pre-wrap">${esc(message)}</p>`, [
+      { label: t('cancel'), cls: 'ghost', onClick: () => { modal.close(); resolve(false); } },
+      { label: okLabel, cls: danger ? 'danger' : 'primary', onClick: () => { modal.close(); resolve(true); } },
+    ]);
+  });
+}
+
+async function busy(btn, fn) {
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>';
+  try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = old; }
+}
+
+// ---------- language switch ----------
+function paintLangSwitches() {
+  for (const box of $$('[data-langsw]')) {
+    box.innerHTML = ['om', 'en', 'am'].map((l) => `<button data-ui="${l}" class="${l === UI ? 'on' : ''}">${({ om: 'OM', en: 'EN', am: 'አማ' })[l]}</button>`).join('');
+  }
+  $$('[data-ui]').forEach((b) => (b.onclick = () => { UI = b.dataset.ui; try { localStorage.setItem('barno_ui', UI); } catch (e) {} applyI18n(); if (state.authed) render(); }));
+}
+function applyI18n() {
+  document.documentElement.lang = UI;
+  $$('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$('[data-i18n-html]').forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  paintLangSwitches();
+  if (state.authed) paintNav();
+}
+
+// ---------- navigation ----------
+const VIEWS = [
+  ['overview', '📊'], ['payments', '💳'], ['users', '👥'], ['questions', '📝'], ['invites', '🤝'],
+  ['broadcast', '📣'], ['channel', '📢'], ['texts', '🌐'], ['settings', '⚙️'], ['admins', '🔐'],
+];
+const state = { authed: false, view: 'overview', stats: null, settings: null, email: '' };
+
+function paintNav() {
+  const pending = Number(state.stats?.pending_payments || 0);
+  const html = VIEWS.map(([v, ic]) =>
+    `<button data-v="${v}" class="${v === state.view ? 'on' : ''}"><span class="ic">${ic}</span>${esc(t('nav_' + v))}${v === 'payments' && pending ? `<span class="count">${pending}</span>` : ''}</button>`).join('');
+  $('#nav').innerHTML = html;
+  $('#mnav').innerHTML = VIEWS.map(([v, ic]) => `<button data-v="${v}" class="${v === state.view ? 'on' : ''}">${ic} ${esc(t('nav_' + v))}${v === 'payments' && pending ? ' (' + pending + ')' : ''}</button>`).join('');
+  $$('[data-v]').forEach((b) => (b.onclick = () => go(b.dataset.v)));
+}
+function go(v) {
+  state.view = VIEWS.some(([x]) => x === v) ? v : 'overview';
+  if (location.hash !== '#' + state.view) history.replaceState(null, '', '#' + state.view);
+  render();
+}
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (state.authed && v && v !== state.view) go(v); });
+
+async function render() {
+  paintNav();
+  $('#pageTitle').textContent = t('nav_' + state.view);
+  const view = $('#view');
+  view.innerHTML = '<div class="loading"><span class="spin"></span></div>';
+  try {
+    await VIEW_FN[state.view](view);
+  } catch (e) {
+    if (e.status === 401) return;
+    view.innerHTML = `<div class="card"><b class="red">${esc(t('error'))}:</b> ${esc(errMsg(e))}<div style="margin-top:12px"><button class="btn" id="retry">${esc(t('retry'))}</button></div></div>`;
+    $('#retry').onclick = render;
+  }
+}
+
+// ---------- charts ----------
+function barChart(days, series, height = 170) {
+  const W = 640, H = height, pad = 26, n = days.length || 1;
+  const max = Math.max(1, ...days.flatMap((d) => series.map((s) => Number(d[s.key] || 0))));
+  const slot = (W - pad) / n, bw = Math.max(4, (slot - 6) / series.length);
+  let bars = '';
+  days.forEach((d, i) => {
+    series.forEach((s, j) => {
+      const v = Number(d[s.key] || 0), h = Math.round(((H - 34) * v) / max);
+      const x = pad + i * slot + 3 + j * bw, y = H - 20 - h;
+      bars += `<rect x="${x.toFixed(1)}" y="${y}" width="${(bw - 2).toFixed(1)}" height="${Math.max(h, v ? 2 : 0)}" rx="2" fill="${s.color}"><title>${esc(d.day)} · ${esc(s.label)}: ${v}</title></rect>`;
+    });
+    if (i % 2 === 0 || n <= 8) bars += `<text x="${(pad + i * slot + slot / 2).toFixed(1)}" y="${H - 5}" fill="#5F7383" font-size="10" text-anchor="middle">${esc(String(d.day).slice(8, 10))}</text>`;
+  });
+  const grid = [0.5, 1].map((f) => { const y = H - 20 - Math.round((H - 34) * f); return `<line x1="${pad}" x2="${W}" y1="${y}" y2="${y}" stroke="#23323F" stroke-dasharray="3 4"/><text x="${pad - 5}" y="${y + 4}" fill="#5F7383" font-size="10" text-anchor="end">${Math.round(max * f)}</text>`; }).join('');
+  const legend = `<div class="legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('')}</div>`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img">${grid}<line x1="${pad}" x2="${W}" y1="${H - 20}" y2="${H - 20}" stroke="#2C3E4D"/>${bars}</svg>${legend}</div>`;
+}
+function hbars(rows) {
+  const max = Math.max(1, ...rows.map((r) => r[1]));
+  return rows.map(([label, v]) => `<div style="margin-top:9px"><div class="row" style="justify-content:space-between"><span>${esc(label)}</span><b>${num(v)}</b></div><div class="bar" style="margin-top:4px"><i style="width:${Math.round((100 * v) / max)}%"></i></div></div>`).join('');
+}
+
+// ===================== VIEWS =====================
+const VIEW_FN = {};
+
+// ---- Overview ----
+VIEW_FN.overview = async (el) => {
+  const s = await api.rpc('qai_dash_stats');
+  state.stats = s;
+  paintNav();
+  const k = (label, value, sub = '', cls = '', attrs = '') => `<div class="kpi ${cls}" ${attrs}><div class="l">${esc(label)}</div><div class="v">${value}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  const todo = [];
+  if (s.pending_payments) todo.push(`<a href="#payments">💳 ${esc(t('pendingPay'))}: <b>${num(s.pending_payments)}</b></a>`);
+  if (s.questions_review) todo.push(`<a href="#questions">📝 ${esc(t('qReview'))}: <b>${num(s.questions_review)}</b></a>`);
+  if (s.open_reports) todo.push(`<a href="#questions">⚠️ ${esc(t('reports'))}: <b>${num(s.open_reports)}</b></a>`);
+  const langs = LANGS.map(([c, n]) => [n, Number((s.langs || {})[c] || 0)]);
+  el.innerHTML = `
+    <div class="kpis">
+      ${k(t('users'), num(s.users), `+${num(s.new_today)} ${esc(t('newToday').toLowerCase())}`, 'hl')}
+      ${k(t('activeToday'), num(s.active_today), `${num(s.answers_today)} ${esc(t('answers').toLowerCase())}`)}
+      ${k(t('premium'), num(s.premium), `${num(s.paid_users)} ${esc(t('paidUsers').toLowerCase())}`)}
+      ${k(t('trial'), num(s.trial))}
+      ${k(t('pendingPay'), num(s.pending_payments), '', s.pending_payments ? 'alert' : '', s.pending_payments ? 'data-go="payments"' : '')}
+      ${k(t('revMonth'), num(s.revenue_month) + ' <span class="small muted">' + esc(t('birr')) + '</span>', `${esc(t('revTotal'))}: ${num(s.revenue_total)}`)}
+      ${k(t('qLive'), num(s.questions_live), `${num(s.questions_review)} ${esc(t('qReview').toLowerCase())}`)}
+      ${k(t('reports'), num(s.open_reports), '', s.open_reports ? 'alert' : '', s.open_reports ? 'data-go="questions"' : '')}
+      ${k(t('invited'), num(s.invited))}
+      ${k(t('aiToday'), num(s.ai_today))}
+    </div>
+    <div class="card" style="margin-top:14px"><div class="card-head"><h2>${esc(t('todo'))}</h2><button class="btn sm" id="ovRefresh">↻ ${esc(t('refresh'))}</button></div>
+      ${todo.length ? `<div class="row" style="gap:18px">${todo.join('')}</div>` : `<div class="muted">${esc(t('nothingTodo'))}</div>`}</div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><div class="card-head"><h2>${esc(t('last14'))}</h2></div>${barChart(s.days || [], [{ key: 'new_users', label: t('newUsers'), color: '#00C878' }, { key: 'active', label: t('active'), color: '#5AA9FF' }])}</div>
+      <div class="card"><div class="card-head"><h2>${esc(t('revenue'))}</h2></div>${barChart(s.days || [], [{ key: 'revenue', label: t('revenue'), color: '#F5B942' }])}</div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h2>${esc(t('byLang'))}</h2>${hbars(langs)}</div>
+      <div class="card"><h2>${esc(t('byStream'))}</h2>${hbars([[t('natural'), Number(s.natural || 0)], [t('social'), Number(s.social || 0)]])}
+        <h2 style="margin-top:18px">${esc(t('subjects'))}</h2>
+        <div class="scroll"><table style="margin-top:6px"><tr><th>${esc(t('subject'))}</th><th class="num">${esc(t('live'))}</th><th class="num">${esc(t('total'))}</th></tr>
+        ${(s.subjects || []).map((x) => `<tr><td>${esc(x.name)} <span class="faint small">${esc(x.stream)}</span></td><td class="num em">${num(x.live)}</td><td class="num">${num(x.total)}</td></tr>`).join('')}</table></div>
+      </div>
+    </div>
+    <div class="faint small" style="margin-top:12px">${esc(t('lastUpdated'))}: ${dt(new Date().toISOString())}</div>`;
+  $('#ovRefresh').onclick = render;
+  $$('[data-go]', el).forEach((c) => (c.onclick = () => go(c.dataset.go)));
+};
+
+// ---- Payments ----
+let payFilter = 'pending';
+VIEW_FN.payments = async (el) => {
+  const rows = await api.rpc('qai_dash_payments', { p_status: payFilter, p_limit: 300 });
+  const chips = ['pending', 'approved', 'rejected', 'all'].map((f) => `<button class="chip ${f === payFilter ? 'on' : ''}" data-pf="${f}">${esc(t(f))}</button>`).join('');
+  const badge = (st) => st === 'approved' ? `<span class="badge em">${esc(t('approved'))}</span>` : st === 'rejected' ? `<span class="badge red">${esc(t('rejected'))}</span>` : `<span class="badge warn">${esc(t('pending'))}</span>`;
+  el.innerHTML = `
+    <div class="card"><div class="card-head"><div class="chips">${chips}</div><button class="btn sm" id="payRefresh">↻ ${esc(t('refresh'))}</button></div>
+      <div class="list">${rows.length ? rows.map((p) => `
+        <div class="item">
+          <div class="main">
+            <div class="title">#${p.id} · ${who(p)} ${badge(p.status)}</div>
+            <div class="meta"><span>${esc(t('plan'))}: <b>${esc(p.plan === 'year' ? t('month10') : t('month1'))}</b></span><span>${esc(t('amount'))}: <b class="em">${num(p.amount)} ${esc(t('birr'))}</b></span><span>${dt(p.created_at)}</span><span class="faint">ID ${p.user_id}</span></div>
+            <div class="meta"><span>${esc(t('txid'))}: <b class="mono">${esc(p.tx_ref)}</b></span> <button class="btn sm ghost" data-copy="${esc(p.tx_ref)}">${esc(t('copy'))}</button></div>
+          </div>
+          ${p.status === 'pending' ? `<div class="acts"><button class="btn ok" data-ok="${p.id}" data-amount="${p.amount}">✓ ${esc(t('approve'))}</button><button class="btn danger" data-no="${p.id}">✕ ${esc(t('reject'))}</button></div>` : `<div class="acts small muted">${dt(p.reviewed_at)}</div>`}
+        </div>`).join('') : `<div class="empty">${esc(t('noData'))}</div>`}</div>
+    </div>`;
+  $$('[data-pf]', el).forEach((b) => (b.onclick = () => { payFilter = b.dataset.pf; render(); }));
+  $('#payRefresh').onclick = render;
+  $$('[data-copy]', el).forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast(t('copied')); } catch (e) { toast(b.dataset.copy); } }));
+  const decide = async (id, approve, btn) => {
+    const ok = await ask(approve ? t('confirmApprove', { id, amount: btn.dataset.amount || '' }) : t('confirmReject', { id }), approve ? t('approve') : t('reject'), !approve);
+    if (!ok) return;
+    await busy(btn, async () => {
+      try {
+        const r = await api.rpc('qai_dash_decide_payment', { p_payment: Number(id), p_approve: approve });
+        if (r && r.error) toast(t('notPending'), true);
+        else toast(approve ? t('doneApprove') : t('doneReject'));
+      } catch (e) { toast(errMsg(e), true); }
+    });
+    state.stats = null;
+    render();
+  };
+  $$('[data-ok]', el).forEach((b) => (b.onclick = () => decide(b.dataset.ok, true, b)));
+  $$('[data-no]', el).forEach((b) => (b.onclick = () => decide(b.dataset.no, false, b)));
+};
+
+// ---- Students ----
+let userQuery = '', userFilter = 'all';
+VIEW_FN.users = async (el) => {
+  const rows = await api.rpc('qai_dash_users', { p_search: userQuery, p_filter: userFilter, p_limit: 200 });
+  const chips = ['all', 'premium', 'trial', 'free', 'banned'].map((f) => `<button class="chip ${f === userFilter ? 'on' : ''}" data-uf="${f}">${esc(f === 'all' ? t('all') : t(f))}</button>`).join('');
+  el.innerHTML = `
+    <div class="card">
+      <form class="row" id="uSearch"><input class="grow" id="uq" placeholder="${esc(t('searchUsers'))}" value="${esc(userQuery)}"><button class="btn primary">${esc(t('search'))}</button></form>
+      <div class="chips" style="margin-top:12px">${chips}</div>
+    </div>
+    <div class="card"><div class="list">${rows.length ? rows.map((u) => `
+      <div class="item">
+        <div class="main">
+          <div class="title">${who(u)} ${statusBadge(u)}</div>
+          <div class="meta"><span>${esc(LANG_NAME[u.lang] || u.lang)}</span><span>${esc(u.stream ? t(u.stream) : '—')}</span><span>${esc(t('joined'))} ${dday(u.created_at)}</span><span>${esc(t('lastActive'))} ${esc(u.last_active_date || '—')}</span></div>
+          <div class="meta"><span>${esc(t('answers'))}: <b>${num(u.answers)}</b> (${pct(u.correct, u.answers)}% ✓)</span><span>🔥 ${num(u.streak_days)}</span><span>${esc(t('invites'))}: ${num(u.invited_active)}/${num(u.invited)}</span>${u.paid ? `<span class="em">${esc(t('paid'))}: ${num(u.paid)} ${esc(t('birr'))}</span>` : ''}<span class="faint mono">${u.telegram_id}</span></div>
+        </div>
+        <div class="acts"><button class="btn sm" data-manage="${u.telegram_id}">⚙️ ${esc(t('manage'))}</button></div>
+      </div>`).join('') : `<div class="empty">${esc(t('noData'))}</div>`}</div></div>`;
+  $('#uSearch').onsubmit = (e) => { e.preventDefault(); userQuery = $('#uq').value.trim(); render(); };
+  $$('[data-uf]', el).forEach((b) => (b.onclick = () => { userFilter = b.dataset.uf; render(); }));
+  $$('[data-manage]', el).forEach((b) => (b.onclick = () => manageUser(rows.find((u) => String(u.telegram_id) === b.dataset.manage))));
+};
+function statusBadge(u) {
+  if (u.banned) return `<span class="badge red">${esc(t('banned'))}</span>`;
+  if (future(u.premium_until)) return `<span class="badge em">⭐ ${esc(t('premium'))}</span>`;
+  if (future(u.trial_ends_at)) return `<span class="badge blue">${esc(t('trial'))}</span>`;
+  return `<span class="badge">${esc(t('free'))}</span>`;
+}
+function manageUser(u) {
+  if (!u) return;
+  const body = `
+    <div class="kv" style="margin-top:12px">
+      <div>${esc(t('id'))}</div><div class="mono">${u.telegram_id}</div>
+      <div>${esc(t('status'))}</div><div>${statusBadge(u)}</div>
+      <div>${esc(t('premiumUntil'))}</div><div>${dt(u.premium_until)}</div>
+      <div>${esc(t('trialEnd'))}</div><div>${dt(u.trial_ends_at)}</div>
+    </div>
+    <label class="f">⭐ ${esc(t('giftPremium'))} (${esc(t('days'))})</label>
+    <div class="row"><input id="mGiftDays" type="number" min="1" max="366" value="7" style="max-width:110px"><button class="btn ok" id="mGift">${esc(t('giftPremium'))}</button>${future(u.premium_until) ? `<button class="btn danger" id="mNoPrem">${esc(t('removePremium'))}</button>` : ''}</div>
+    <label class="f">🎁 ${esc(t('setTrial'))}: ${esc(t('trialDaysFromNow'))}</label>
+    <div class="row"><input id="mTrialDays" type="number" min="0" max="90" value="5" style="max-width:110px"><button class="btn" id="mTrial">${esc(t('setTrial'))}</button></div>
+    <label class="f">✉️ ${esc(t('sendMessage'))}</label>
+    <textarea id="mMsg" maxlength="3500"></textarea>
+    <div class="row end" style="margin-top:8px"><span class="small muted" id="mMsgState"></span><button class="btn primary" id="mSend">${esc(t('send'))}</button></div>
+    <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px" class="row">
+      ${u.banned ? `<button class="btn ok" id="mBan">${esc(t('unban'))}</button>` : `<button class="btn danger" id="mBan">⛔ ${esc(t('ban'))}</button>`}
+    </div>`;
+  modal.open(`${u.first_name || ''} ${u.username ? '@' + u.username : ''}`.trim() || String(u.telegram_id), body);
+  const after = () => { modal.close(); render(); };
+  $('#mGift').onclick = (e) => busy(e.currentTarget, async () => {
+    try { const r = await api.rpc('qai_dash_gift_premium', { p_user: u.telegram_id, p_days: Number($('#mGiftDays').value) }); if (r && r.error) throw new Error(r.error); toast(t('giftDone')); after(); } catch (er) { toast(errMsg(er), true); }
+  });
+  if ($('#mNoPrem')) $('#mNoPrem').onclick = (e) => busy(e.currentTarget, async () => {
+    try { await api.rpc('qai_dash_set_user', { p_user: u.telegram_id, p: { premium_until: '' } }); toast(t('saved')); after(); } catch (er) { toast(errMsg(er), true); }
+  });
+  $('#mTrial').onclick = (e) => busy(e.currentTarget, async () => {
+    const d = Math.max(0, Number($('#mTrialDays').value || 0));
+    try { await api.rpc('qai_dash_set_user', { p_user: u.telegram_id, p: { trial_ends_at: new Date(Date.now() + d * 86400000).toISOString() } }); toast(t('saved')); after(); } catch (er) { toast(errMsg(er), true); }
+  });
+  $('#mSend').onclick = (e) => busy(e.currentTarget, async () => {
+    const text = $('#mMsg').value.trim();
+    if (!text) return;
+    $('#mMsgState').textContent = t('sending');
+    try {
+      const r = await api.rpc('qai_dash_message_user', { p_user: u.telegram_id, p_text: text });
+      const res = await waitForBot(r && r.request_id);
+      const ok = res && res.body && res.body.ok;
+      $('#mMsgState').textContent = ok ? t('sent') : `${t('notSent')}: ${(res && res.body && res.body.error) || t('noAnswer')}`;
+      if (ok) { $('#mMsg').value = ''; toast(t('sent')); }
+    } catch (er) { $('#mMsgState').textContent = errMsg(er); }
+  });
+  $('#mBan').onclick = async (e) => {
+    const banning = !u.banned;
+    if (banning && !(await ask(t('confirmBan', { name: u.first_name || u.telegram_id }), t('ban'), true))) return;
+    try { await api.rpc('qai_dash_set_user', { p_user: u.telegram_id, p: { banned: banning } }); toast(t('saved')); after(); } catch (er) { toast(errMsg(er), true); }
+  };
+}
+
+// ---- Questions ----
+let qSubject = '', qFilter = 'all', qSearch = '';
+VIEW_FN.questions = async (el) => {
+  if (!state.stats) state.stats = await api.rpc('qai_dash_stats');
+  const subjects = state.stats.subjects || [];
+  const rows = await api.rpc('qai_dash_questions', { p_subject: qSubject, p_filter: qFilter, p_search: qSearch, p_limit: 150 });
+  const chips = ['all', 'live', 'review', 'hidden', 'reported'].map((f) => `<button class="chip ${f === qFilter ? 'on' : ''}" data-qf="${f}">${esc({ all: t('all'), live: t('live'), review: t('needsReview'), hidden: t('hidden'), reported: t('reported') }[f])}</button>`).join('');
+  el.innerHTML = `
+    <div class="card">
+      <div class="row">
+        <select id="qs" style="max-width:240px"><option value="">${esc(t('subjects'))}: ${esc(t('all'))}</option>${subjects.map((s) => `<option value="${esc(s.code)}" ${s.code === qSubject ? 'selected' : ''}>${esc(s.name)} (${s.live})</option>`).join('')}</select>
+        <form class="row grow" id="qForm"><input class="grow" id="qq" placeholder="${esc(t('search'))}: ID, ${esc(t('question').toLowerCase())}, ${esc(t('topic').toLowerCase())}" value="${esc(qSearch)}"><button class="btn">${esc(t('search'))}</button></form>
+      </div>
+      <div class="row" style="margin-top:12px;justify-content:space-between"><div class="chips">${chips}</div>
+        <div class="row"><button class="btn primary" id="qNew">＋ ${esc(t('newQuestion'))}</button><button class="btn" id="qImport">⬆ ${esc(t('importCsv'))}</button></div></div>
+    </div>
+    <div class="card"><div class="list">${rows.length ? rows.map((q) => `
+      <div class="item">
+        <div class="main">
+          <div class="meta" style="margin:0 0 4px"><b class="mono">#${q.id}</b><span>${esc((subjects.find((s) => s.code === q.subject) || {}).name || q.subject)}</span>${q.topic ? `<span>${esc(q.topic)}</span>` : ''}
+            ${!q.active ? `<span class="badge red">${esc(t('hidden'))}</span>` : q.verified ? `<span class="badge em">${esc(t('verified'))}</span>` : `<span class="badge warn">${esc(t('needsReview'))}</span>`}
+            ${q.reports ? `<span class="badge red">⚠ ${q.reports}</span>` : ''}${q.ai_flag ? `<span class="badge warn" title="${esc(q.ai_flag)}">🤖 ${esc(t('aiFlag'))}</span>` : ''}</div>
+          <div class="qtext">${esc(q.question)}</div>
+          <div class="meta"><span>A) ${esc(q.option_a)}</span><span>B) ${esc(q.option_b)}</span><span>C) ${esc(q.option_c)}</span><span>D) ${esc(q.option_d)}</span><span class="em">✓ ${esc(q.answer)}</span></div>
+        </div>
+        <div class="acts">
+          <button class="btn sm" data-qe="${q.id}">✎ ${esc(t('edit'))}</button>
+          ${q.active && !q.verified ? `<button class="btn sm ok" data-qv="${q.id}">✓ ${esc(t('verify'))}</button>` : ''}
+          ${q.active ? `<button class="btn sm danger" data-qh="${q.id}">${esc(t('hide'))}</button>` : `<button class="btn sm ok" data-qshow="${q.id}">${esc(t('show'))}</button>`}
+        </div>
+      </div>`).join('') : `<div class="empty">${esc(t('noData'))}</div>`}</div></div>`;
+  $('#qs').onchange = () => { qSubject = $('#qs').value; render(); };
+  $('#qForm').onsubmit = (e) => { e.preventDefault(); qSearch = $('#qq').value.trim(); render(); };
+  $$('[data-qf]', el).forEach((b) => (b.onclick = () => { qFilter = b.dataset.qf; render(); }));
+  const patch = async (id, p, btn) => busy(btn, async () => { try { await api.rpc('qai_dash_save_question', { p_id: Number(id), p }); toast(t('saved')); state.stats = null; render(); } catch (e) { toast(errMsg(e), true); } });
+  $$('[data-qv]', el).forEach((b) => (b.onclick = () => patch(b.dataset.qv, { verified: true, resolve: true }, b)));
+  $$('[data-qh]', el).forEach((b) => (b.onclick = () => patch(b.dataset.qh, { active: false, resolve: true }, b)));
+  $$('[data-qshow]', el).forEach((b) => (b.onclick = () => patch(b.dataset.qshow, { active: true }, b)));
+  $$('[data-qe]', el).forEach((b) => (b.onclick = () => editQuestion(rows.find((q) => String(q.id) === b.dataset.qe), subjects)));
+  $('#qNew').onclick = () => editQuestion(null, subjects);
+  $('#qImport').onclick = () => importCsv(subjects);
+};
+async function editQuestion(q, subjects) {
+  const v = q || { subject: qSubject || (subjects[0] || {}).code, answer: 'A', verified: true, active: true };
+  const opt = (k) => `<label class="f">${k.slice(-1).toUpperCase()})</label><input id="e_${k}" value="${esc(v[k] || '')}">`;
+  const body = `
+    <div class="grid-form">
+      <div><label class="f">${esc(t('subject'))}</label><select id="e_subject">${subjects.map((s) => `<option value="${esc(s.code)}" ${s.code === v.subject ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
+      <div><label class="f">${esc(t('topic'))}</label><input id="e_topic" value="${esc(v.topic || '')}"></div>
+      <div><label class="f">${esc(t('grade'))}</label><input id="e_grade" type="number" min="9" max="12" value="${esc(v.grade || '')}"></div>
+    </div>
+    <label class="f">${esc(t('question'))}</label><textarea id="e_question">${esc(v.question || '')}</textarea>
+    <div class="grid-form">${['option_a', 'option_b', 'option_c', 'option_d'].map((k) => `<div>${opt(k)}</div>`).join('')}</div>
+    <div class="grid-form"><div><label class="f">${esc(t('answer'))}</label><select id="e_answer">${['A', 'B', 'C', 'D'].map((x) => `<option ${x === v.answer ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+    <label class="f">${esc(t('explEn'))}</label><textarea id="e_explanation_en">${esc(v.explanation_en || '')}</textarea>
+    <label class="f">${esc(t('explOm'))}</label><textarea id="e_explanation_om">${esc(v.explanation_om || '')}</textarea>
+    ${q && q.ai_flag ? `<div class="note" style="margin-top:12px">🤖 <b>${esc(t('aiFlag'))}:</b> ${esc(q.ai_flag)}</div>` : ''}
+    <div class="switch"><input type="checkbox" id="e_verified" ${v.verified ? 'checked' : ''}> <label for="e_verified">${esc(t('verified'))}</label></div>
+    ${q ? `<div class="switch"><input type="checkbox" id="e_active" ${v.active ? 'checked' : ''}> <label for="e_active">${esc(t('show'))}</label></div>` : ''}
+    ${q && q.reports ? `<div class="switch"><input type="checkbox" id="e_resolve" checked> <label for="e_resolve">${esc(t('markResolved'))} (${q.reports})</label></div>` : ''}
+    ${q ? `<h3 style="margin-top:20px">🌐 ${esc(t('translations'))}</h3><div class="hint">${esc(t('translationsHint'))}</div><div id="e_tr"><div class="loading"><span class="spin"></span></div></div>` : ''}`;
+  modal.open(q ? `${t('edit')} #${q.id}` : t('newQuestion'), body, [
+    { label: t('cancel'), cls: 'ghost', onClick: () => modal.close() },
+    { label: t('save'), cls: 'primary', onClick: saveIt },
+  ]);
+  let tr = {};
+  if (q) {
+    tr = await api.rpc('qai_dash_explanations', { p_question: q.id }).catch(() => ({})) || {};
+    const box = $('#e_tr');
+    if (box) box.innerHTML = ['am', 'so', 'ti', 'sid'].map((l) => `<label class="f">${esc(LANG_NAME[l])}</label><textarea id="e_tr_${l}" placeholder="${esc(t('none'))}">${esc(tr[l] || '')}</textarea>`).join('');
+  }
+  async function saveIt(ev) {
+    const btn = ev.currentTarget;
+    const p = {};
+    for (const k of ['subject', 'topic', 'grade', 'question', 'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation_en', 'explanation_om']) {
+      const val = $('#e_' + k).value.trim();
+      p[k] = val === '' && ['topic', 'grade', 'explanation_en', 'explanation_om'].includes(k) ? null : val;
+    }
+    if (!p.question || !p.option_a || !p.option_b || !p.option_c || !p.option_d) { toast(t('question') + '?', true); return; }
+    p.verified = $('#e_verified').checked;
+    if (q) { p.active = $('#e_active').checked; if ($('#e_resolve')) p.resolve = $('#e_resolve').checked; }
+    await busy(btn, async () => {
+      try {
+        const saved = await api.rpc('qai_dash_save_question', { p_id: q ? q.id : null, p });
+        // A new English explanation clears the old translations (they are made again from it).
+        const englishChanged = (p.explanation_en || '') !== (q ? q.explanation_en || '' : '');
+        if (q && !englishChanged) {
+          for (const l of ['am', 'so', 'ti', 'sid']) {
+            const box = $('#e_tr_' + l);
+            if (box && box.value.trim() !== (tr[l] || '')) await api.rpc('qai_dash_save_explanation', { p_question: q.id, p_lang: l, p_text: box.value.trim() });
+          }
+        }
+        toast(t('saved') + (saved && saved.id ? ' #' + saved.id : ''));
+        modal.close();
+        state.stats = null;
+        render();
+      } catch (e) { toast(errMsg(e), true); }
+    });
+  }
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((x) => x.trim() !== ''));
+}
+const CSV_COLS = ['subject', 'grade', 'topic', 'question', 'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation_en', 'explanation_om', 'source'];
+function importCsv(subjects) {
+  const tpl = CSV_COLS.join(',') + '\n' + 'physics,12,Motion,"A car moves 100 m in 20 s. What is its average speed?",2 m/s,5 m/s,20 m/s,2000 m/s,B,"Speed = distance / time = 100 / 20 = 5 m/s.","Saffisa = fageenya / yeroo = 100 / 20 = 5 m/s.",my school' + '\n';
+  const url = URL.createObjectURL(new Blob([tpl], { type: 'text/csv' }));
+  modal.open(t('importCsv'), `
+    <p class="note" style="margin-top:12px">${esc(t('importHelp'))}</p>
+    <div class="row" style="margin-top:12px"><a class="btn sm" href="${url}" download="barno-questions-template.csv">⬇ ${esc(t('template'))}</a></div>
+    <label class="f">CSV</label><input type="file" id="csvFile" accept=".csv,text/csv">
+    <div class="switch"><input type="checkbox" id="csvVerified"> <label for="csvVerified">${esc(t('markVerified'))}</label></div>
+    <div id="csvInfo" style="margin-top:12px"></div>`, [
+    { label: t('cancel'), cls: 'ghost', onClick: () => modal.close() },
+    { label: t('importNow'), cls: 'primary', onClick: doImport },
+  ]);
+  let good = [];
+  $('#csvFile').onchange = async () => {
+    const f = $('#csvFile').files[0];
+    if (!f) return;
+    const rows = parseCsv(await f.text());
+    const head = (rows.shift() || []).map((h) => h.trim().toLowerCase());
+    const codes = new Set(subjects.map((s) => s.code));
+    const bad = [];
+    good = [];
+    rows.forEach((r, i) => {
+      const o = {};
+      head.forEach((h, j) => (o[h] = (r[j] || '').trim()));
+      o.answer = (o.answer || '').toUpperCase();
+      const why = !codes.has(o.subject) ? 'subject' : !o.question ? 'question' : !(o.option_a && o.option_b && o.option_c && o.option_d) ? 'options' : !/^[ABCD]$/.test(o.answer) ? 'answer' : '';
+      if (why) bad.push(`${i + 2}: ${why}`);
+      else good.push({ ...o, grade: o.grade ? Number(o.grade) || null : null });
+    });
+    $('#csvInfo').innerHTML = `<div><b class="em">${good.length}</b> ${esc(t('rowsOk'))} · <b class="${bad.length ? 'red' : ''}">${bad.length}</b> ${esc(t('rowsBad'))}</div>${bad.length ? `<div class="pre" style="margin-top:8px">${esc(bad.slice(0, 20).join('\n'))}</div>` : ''}`;
+  };
+  async function doImport(ev) {
+    if (!good.length) return;
+    const verified = $('#csvVerified').checked;
+    await busy(ev.currentTarget, async () => {
+      try {
+        let n = 0;
+        for (let i = 0; i < good.length; i += 200) {
+          const r = await api.rpc('qai_dash_import_questions', { p: good.slice(i, i + 200).map((x) => ({ ...x, verified })) });
+          n += Number((r && r.inserted) || 0);
+        }
+        toast(`${t('imported')}: ${n}`);
+        modal.close();
+        state.stats = null;
+        render();
+      } catch (e) { toast(errMsg(e), true); }
+    });
+  }
+}
+
+// ---- Invites ----
+let invFrom = '', invTo = '';
+VIEW_FN.invites = async (el) => {
+  if (!state.settings) state.settings = await api.rpc('qai_dash_settings');
+  const s = state.settings;
+  const rows = await api.rpc('qai_dash_top_inviters', { p_from: invFrom ? new Date(invFrom).toISOString() : null, p_to: invTo ? new Date(invTo).toISOString() : null, p_limit: 100 });
+  el.innerHTML = `
+    <div class="card">
+      <div class="note">🎁 ${esc(t('inviteRule', { after: s.invite_reward_after || 20, days: s.invite_reward_days ?? 1 }))} <a href="#settings">⚙️ ${esc(t('nav_settings'))}</a></div>
+      <form class="row" id="invForm" style="margin-top:12px">
+        <label class="small muted">${esc(t('from'))} <input type="date" id="invFrom" value="${esc(invFrom)}"></label>
+        <label class="small muted">${esc(t('to'))} <input type="date" id="invTo" value="${esc(invTo)}"></label>
+        <button class="btn primary" style="align-self:flex-end">${esc(t('search'))}</button>
+      </form>
+    </div>
+    <div class="card scroll">${rows.length ? `<table><tr><th>${esc(t('rank'))}</th><th>${esc(t('users'))}</th><th class="num">${esc(t('invites'))}</th><th class="num">${esc(t('active2'))}</th><th></th></tr>
+      ${rows.map((r) => `<tr><td>${Number(r.rank) <= 3 ? ['🥇', '🥈', '🥉'][Number(r.rank) - 1] : r.rank}</td><td>${who(r)}<div class="faint small mono">${r.telegram_id}</div></td><td class="num">${num(r.invited)}</td><td class="num em">${num(r.active)}</td><td class="num"><button class="btn sm ok" data-gift="${r.telegram_id}">⭐ ${esc(t('giftPremium'))}</button></td></tr>`).join('')}</table>` : `<div class="empty">${esc(t('noData'))}</div>`}</div>`;
+  $('#invForm').onsubmit = (e) => { e.preventDefault(); invFrom = $('#invFrom').value; invTo = $('#invTo').value; render(); };
+  $$('[data-gift]', el).forEach((b) => (b.onclick = async () => {
+    const r = rows.find((x) => String(x.telegram_id) === b.dataset.gift);
+    modal.open(`⭐ ${t('giftPremium')}`, `<p style="margin-top:12px">${who(r)}</p><label class="f">${esc(t('days'))}</label><input id="gDays" type="number" min="1" max="366" value="7">`, [
+      { label: t('cancel'), cls: 'ghost', onClick: () => modal.close() },
+      { label: t('giftPremium'), cls: 'primary', onClick: (ev) => busy(ev.currentTarget, async () => {
+        try { await api.rpc('qai_dash_gift_premium', { p_user: Number(b.dataset.gift), p_days: Number($('#gDays').value) }); toast(t('giftDone')); modal.close(); } catch (e) { toast(errMsg(e), true); }
+      }) },
+    ]);
+  }));
+};
+
+// ---- Broadcast ----
+VIEW_FN.broadcast = async (el) => {
+  const auds = [['all', t('aud_all')], ['premium', t('aud_premium')], ['trial', t('aud_trial')], ['free', t('aud_free')], ['stream:natural', t('aud_natural')], ['stream:social', t('aud_social')], ...LANGS.map(([c, n]) => ['lang:' + c, n])];
+  el.innerHTML = `
+    <div class="card">
+      <label class="f" style="margin-top:0">${esc(t('audience'))}</label>
+      <div class="row"><select id="bAud" style="max-width:320px">${auds.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select><span class="badge em" id="bCount"><span class="spin"></span></span></div>
+      <label class="f">${esc(t('message'))}</label>
+      <textarea id="bText" maxlength="3500" style="min-height:160px"></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="small faint" id="bChars">0 / 3500 ${esc(t('chars'))}</span><button class="btn primary" id="bSend">📣 ${esc(t('send'))}</button></div>
+      <div class="note" style="margin-top:12px">${esc(t('broadcastHelp'))}</div>
+    </div>`;
+  let count = 0;
+  const upd = async () => {
+    $('#bCount').innerHTML = '<span class="spin"></span>';
+    try { count = Number(await api.rpc('qai_dash_audience_count', { p_audience: $('#bAud').value })); $('#bCount').textContent = t('willReach', { n: num(count) }); } catch (e) { $('#bCount').textContent = errMsg(e); }
+  };
+  $('#bAud').onchange = upd;
+  $('#bText').oninput = () => ($('#bChars').textContent = `${$('#bText').value.length} / 3500 ${t('chars')}`);
+  await upd();
+  $('#bSend').onclick = async (e) => {
+    const btn = e.currentTarget; // read it now: it is gone after the question below
+    const text = $('#bText').value.trim();
+    if (text.length < 2) return;
+    if (!(await ask(t('confirmBroadcast', { n: num(count) }) + '\n\n' + text.slice(0, 300), t('send')))) return;
+    await busy(btn, async () => {
+      try { const r = await api.rpc('qai_dash_broadcast', { p_text: text, p_audience: $('#bAud').value }); if (!r || !r.request_id) throw new Error(t('noAnswer')); toast(t('broadcastStarted')); $('#bText').value = ''; } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+};
+
+// ---- Channel ----
+VIEW_FN.channel = async (el) => {
+  const [s, posts, bank] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_channel_posts', { p_limit: 30 }), api.rpc('qai_dash_channel_bank').catch(() => null)]);
+  state.settings = s;
+  const yes = (b, a, c) => (b ? `<span class="badge em">${esc(a)}</span>` : `<span class="badge warn">${esc(c)}</span>`);
+  el.innerHTML = `
+    <div class="two">
+      <div class="card"><h2>${esc(t('channelStatus'))}</h2>
+        <div class="kv" style="margin-top:12px">
+          <div>📢</div><div>${s.channel ? `${yes(true, t('connected'))} <b>${esc(s.channel_title || '')}</b> ${s.channel_link ? `<a href="${esc(s.channel_link)}" target="_blank" rel="noopener">${esc(s.channel_username || s.channel_link)}</a>` : ''}` : yes(false, '', t('notConnected'))}</div>
+          <div>${esc(t('welcomePhoto'))}</div><div>${yes(s.welcome_photo, t('set'), t('notSet'))}</div>
+          <div>${esc(t('dailyPost'))}</div><div>${yes(s.daily_post_scheduled, t('scheduled'), t('notScheduled'))}</div>
+          <div>${esc(t('lastPost'))}</div><div>${dt(s.last_post)}</div>
+          ${bank ? `<div>${esc(t('channelBank'))}</div><div><b>${num(bank.posted)}</b> / ${num(bank.total)} ${esc(t('postedSoFar'))}</div>
+          ${bank.next ? `<div>${esc(t('nextPost'))}</div><div><span class="faint mono">#${esc(bank.next.day_no ?? '')}</span> ${esc(bank.next.question)}</div>` : ''}` : ''}
+        </div>
+        <div style="margin-top:14px"><button class="btn primary" id="cPost" ${s.channel ? '' : 'disabled'}>🧠 ${esc(t('postNow'))}</button> <button class="btn" id="cWelcome">👋 ${esc(t('welcomePreview'))}</button> <span class="small muted" id="cState"></span></div>
+      </div>
+      <div class="card"><div class="note" style="border:0;background:transparent;padding:0">${t('channelHelp')}</div></div>
+    </div>
+    <div class="card scroll"><h2>${esc(t('recentPosts'))}</h2>${posts.length ? `<table style="margin-top:8px"><tr><th>${esc(t('lastPost'))}</th><th>${esc(t('question'))}</th><th class="num">${esc(t('answers'))}</th><th class="num">✓</th></tr>
+      ${posts.map((p) => `<tr><td class="small">${dt(p.created_at)}</td><td><span class="faint mono">#${p.question_id}</span> ${esc(String(p.question).slice(0, 110))}</td><td class="num">${num(p.answers)}</td><td class="num em">${pct(p.correct, p.answers)}%</td></tr>`).join('')}</table>` : `<div class="empty">${esc(t('noData'))}</div>`}</div>`;
+  $('#cWelcome').onclick = (e) => busy(e.currentTarget, async () => {
+    $('#cState').textContent = t('waiting');
+    try {
+      const r = await api.rpc('qai_dash_welcome_preview');
+      const res = await waitForBot(r && r.request_id);
+      if (res && res.body && res.body.ok) { $('#cState').textContent = ''; toast(t('previewSent')); }
+      else $('#cState').textContent = (res && res.body && res.body.error) || t('noAnswer');
+    } catch (er) { $('#cState').textContent = /no_telegram_id/.test(String(er && er.message)) ? t('noTelegramId') : errMsg(er); }
+  });
+  $('#cPost').onclick = (e) => busy(e.currentTarget, async () => {
+    $('#cState').textContent = t('waiting');
+    try {
+      const r = await api.rpc('qai_dash_post_now');
+      const res = await waitForBot(r && r.request_id);
+      if (res && res.body && res.body.ok) { toast(t('posted')); render(); }
+      else $('#cState').textContent = (res && res.body && res.body.error) || t('noAnswer');
+    } catch (er) { $('#cState').textContent = errMsg(er); }
+  });
+};
+
+// ---- Languages & texts ----
+let txLang = 'om', txFilter = '', txOnlyChanged = false, txDefaults = null;
+VIEW_FN.texts = async (el) => {
+  const [s, status, overrides] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_translation_status'), api.rpc('qai_dash_texts')]);
+  state.settings = s;
+  if (!txDefaults) txDefaults = await fetch(BOT_URL + '?texts=1').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const on = String(s.languages || 'om,en,am,so,ti,sid').split(',');
+  const ov = {};
+  for (const o of overrides || []) (ov[o.lang] ||= {})[o.key] = o.value;
+  const total = Number(status.with_explanation || 0);
+  el.innerHTML = `
+    <div class="two">
+      <div class="card"><h2>${esc(t('languages'))}</h2><div class="hint">${esc(t('languagesHint'))}</div>
+        <div style="margin-top:8px">${LANGS.map(([c, n]) => `<div class="switch"><input type="checkbox" data-lon="${c}" ${on.includes(c) ? 'checked' : ''} ${c === 'om' ? 'disabled' : ''}> <label>${esc(n)}</label></div>`).join('')}</div>
+        <button class="btn primary" id="lSave" style="margin-top:14px">${esc(t('save'))}</button>
+      </div>
+      <div class="card"><h2>${esc(t('translationStatus'))}</h2>
+        ${['am', 'so', 'ti', 'sid'].map((l) => { const d = Number((status.done || {})[l] || 0); return `<div style="margin-top:10px"><div class="row" style="justify-content:space-between"><span>${esc(LANG_NAME[l])}</span><b>${num(d)} / ${num(total)}</b></div><div class="bar" style="margin-top:4px"><i style="width:${pct(d, total)}%"></i></div></div>`; }).join('')}
+        <div class="row" style="margin-top:14px"><button class="btn" id="trNow">🌐 ${esc(t('translateNow'))}</button><span class="small faint">${esc(t('needsKey'))}</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>${esc(t('texts'))}</h2></div>
+      <div class="note">${t('textsHint')}</div>
+      <div class="row" style="margin-top:12px">
+        <div class="chips">${LANGS.map(([c, n]) => `<button class="chip ${c === txLang ? 'on' : ''}" data-tl="${c}">${esc(n)}${ov[c] ? ` · ${Object.keys(ov[c]).length}` : ''}</button>`).join('')}</div>
+      </div>
+      <div class="row" style="margin-top:10px"><input class="grow" id="txf" placeholder="${esc(t('filter'))}…" value="${esc(txFilter)}"><label class="switch" style="margin:0"><input type="checkbox" id="txc" ${txOnlyChanged ? 'checked' : ''}> ${esc(t('changed'))}</label></div>
+      <div class="list" id="txList" style="margin-top:8px"></div>
+    </div>`;
+  $$('[data-tl]', el).forEach((b) => (b.onclick = () => { txLang = b.dataset.tl; render(); }));
+  $('#lSave').onclick = (e) => busy(e.currentTarget, async () => {
+    const list = $$('[data-lon]', el).filter((c) => c.checked).map((c) => c.dataset.lon);
+    try { state.settings = await api.rpc('qai_dash_save_settings', { p: { languages: list.join(',') } }); toast(t('saved')); } catch (er) { toast(errMsg(er), true); }
+  });
+  $('#trNow').onclick = (e) => busy(e.currentTarget, async () => {
+    try { const r = await api.rpc('qai_dash_translate', { p_langs: 'am,so,ti,sid' }); if (!r || !r.request_id) throw new Error(t('noAnswer')); toast(t('translateStarted')); } catch (er) { toast(errMsg(er), true); }
+  });
+  const paint = () => {
+    const box = $('#txList');
+    if (!txDefaults || !txDefaults.defaults) { box.innerHTML = `<div class="empty">${esc(t('textsUnavailable'))}</div>`; return; }
+    const defs = txDefaults.defaults[txLang] || {};
+    const mine = ov[txLang] || {};
+    const f = txFilter.toLowerCase();
+    const keys = (txDefaults.keys || Object.keys(defs)).filter((k) => (!txOnlyChanged || mine[k]) && (!f || k.toLowerCase().includes(f) || String(defs[k] || '').toLowerCase().includes(f) || String(mine[k] || '').toLowerCase().includes(f)));
+    box.innerHTML = keys.map((k) => `
+      <div class="item" style="flex-direction:column">
+        <div class="row" style="justify-content:space-between;width:100%"><b class="mono small">${esc(k)}</b>${mine[k] ? `<span class="badge em">${esc(t('changed'))}</span>` : ''}</div>
+        <div class="small muted" style="width:100%">${esc(t('defaultText'))}:</div>
+        <div class="pre" style="width:100%">${esc(defs[k] || '')}</div>
+        <textarea data-tk="${esc(k)}" placeholder="${esc(t('yourText'))}…" style="min-height:${String(defs[k] || '').length > 120 ? 120 : 60}px">${esc(mine[k] || '')}</textarea>
+        <div class="row end" style="width:100%">${mine[k] ? `<button class="btn sm ghost" data-treset="${esc(k)}">${esc(t('reset'))}</button>` : ''}<button class="btn sm primary" data-tsave="${esc(k)}">${esc(t('save'))}</button></div>
+      </div>`).join('') || `<div class="empty">${esc(t('noData'))}</div>`;
+    const saveText = (k, value, btn) => busy(btn, async () => {
+      try {
+        await api.rpc('qai_dash_save_text', { p_lang: txLang, p_key: k, p_value: value });
+        (ov[txLang] ||= {});
+        if (value.trim()) ov[txLang][k] = value; else delete ov[txLang][k];
+        toast(t('saved'));
+        paint();
+      } catch (er) { toast(errMsg(er), true); }
+    });
+    $$('[data-tsave]', box).forEach((b) => (b.onclick = () => saveText(b.dataset.tsave, $(`[data-tk="${CSS.escape(b.dataset.tsave)}"]`, box).value, b)));
+    $$('[data-treset]', box).forEach((b) => (b.onclick = () => saveText(b.dataset.treset, '', b)));
+  };
+  $('#txf').oninput = () => { txFilter = $('#txf').value; paint(); };
+  $('#txc').onchange = () => { txOnlyChanged = $('#txc').checked; paint(); };
+  paint();
+};
+
+// ---- Settings ----
+const SETTINGS = [
+  ['sec_trial', [['trial_days', 'number', 0, 90], ['invite_reward_days', 'number', 0, 90], ['invite_reward_after', 'number', 1, 500]]],
+  ['sec_price', [['price_month', 'number', 1, 100000], ['price_year', 'number', 1, 1000000]]],
+  ['sec_pay', [['pay_number', 'text'], ['pay_name', 'text'], ['support_contact', 'text']]],
+  ['sec_limits', [['free_daily', 'number', 0, 1000], ['ai_daily', 'number', 0, 200], ['mock_questions', 'number', 5, 100], ['mock_seconds', 'number', 15, 600]]],
+  ['sec_other', [['dashboard_url', 'text']]],
+];
+// What the bot uses when a setting was never saved.
+const SETTING_DEFAULTS = {
+  trial_days: '5', invite_reward_days: '1', invite_reward_after: '20', price_month: '199', price_year: '1799',
+  free_daily: '10', ai_daily: '10', mock_questions: '20', mock_seconds: '90',
+  pay_number: '+251935065813', pay_name: 'Kena', support_contact: '+251935065813', dashboard_url: '',
+};
+const settingValue = (s, k) => String(s[k] ?? SETTING_DEFAULTS[k] ?? '');
+VIEW_FN.settings = async (el) => {
+  const s = await api.rpc('qai_dash_settings');
+  state.settings = s;
+  el.innerHTML = `
+    <form id="setForm" class="stack">
+      ${SETTINGS.map(([sec, fields]) => `<div class="card"><h2>${esc(t(sec))}</h2><div class="grid-form">${fields.map(([k, type, min, max]) => `
+        <div><label class="f" for="s_${k}">${esc(t(k))}</label><input id="s_${k}" data-k="${k}" type="${type}" ${type === 'number' ? `min="${min}" max="${max}" step="1"` : 'maxlength="200"'} value="${esc(settingValue(s, k))}">${k === 'pay_name' ? `<div class="hint">${esc(t('pay_name_hint'))}</div>` : ''}</div>`).join('')}</div>
+        ${sec === 'sec_limits' ? `<div class="switch"><input type="checkbox" id="s_ai_enabled" ${String(s.ai_enabled) !== 'false' ? 'checked' : ''}> <label for="s_ai_enabled">🤖 ${esc(t('ai_enabled'))}</label></div>` : ''}
+      </div>`).join('')}
+      <div class="row end"><button class="btn primary" id="setSave">💾 ${esc(t('saveSettings'))}</button></div>
+    </form>
+    <div class="card"><h2>🔧 ${esc(t('runSetup'))}</h2><div class="hint">${esc(t('runSetupHint'))}</div><div class="row" style="margin-top:12px"><button class="btn" id="setup">${esc(t('runSetup'))}</button><span class="small muted" id="setupState"></span></div><div id="setupOut"></div></div>`;
+  $('#setForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const p = {};
+    for (const inp of $$('[data-k]', el)) { const v = inp.value.trim(); if (v !== String(s[inp.dataset.k] ?? '') && !(s[inp.dataset.k] === undefined && v === settingValue(s, inp.dataset.k))) p[inp.dataset.k] = v; }
+    const ai = $('#s_ai_enabled').checked ? 'true' : 'false';
+    if (ai !== String(s.ai_enabled ?? 'true')) p.ai_enabled = ai;
+    if (!Object.keys(p).length) { toast(t('noChanges')); return; }
+    await busy($('#setSave'), async () => {
+      try { state.settings = await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+  $('#setup').onclick = (e) => busy(e.currentTarget, async () => {
+    $('#setupState').textContent = t('waiting');
+    try {
+      const r = await api.rpc('qai_dash_run_setup');
+      if (r && r.error) throw new Error(r.error);
+      const res = await waitForBot(r && r.request_id, 40000);
+      $('#setupState').textContent = '';
+      if (!res) { $('#setupState').textContent = t('noAnswer'); return; }
+      const b = res.body || {};
+      const rows = Object.entries(b).filter(([k]) => k !== 'missing_settings').map(([k, v]) => `<div>${esc(k)}</div><div>${typeof v === 'boolean' ? (v ? '✅' : '❌') : esc(typeof v === 'object' ? JSON.stringify(v) : v)}</div>`).join('');
+      $('#setupOut').innerHTML = `<h3 style="margin-top:14px">${esc(t('setupResult'))}</h3><div class="kv" style="margin-top:8px">${rows}</div>`;
+    } catch (er) { $('#setupState').textContent = errMsg(er); }
+  });
+};
+
+// ---- Admins ----
+VIEW_FN.admins = async (el) => {
+  const rows = await api.rpc('qai_dash_admins');
+  el.innerHTML = `
+    <div class="card"><div class="note">${esc(t('adminsHint'))}</div>
+      <form class="row" id="aForm" style="margin-top:12px"><input class="grow" type="email" id="aEmail" placeholder="${esc(t('email'))}" required><input id="aTg" type="number" placeholder="${esc(t('telegramId'))}" style="max-width:200px"><button class="btn primary">＋ ${esc(t('addAdmin'))}</button></form>
+    </div>
+    <div class="card"><div class="list">${rows.map((a) => `
+      <div class="item"><div class="main"><div class="title">${esc(a.email)} ${a.email === state.email ? `<span class="badge em">${esc(t('you'))}</span>` : ''}</div><div class="meta"><span>${esc(t('telegramId'))}: <span class="mono">${esc(a.telegram_id || '—')}</span></span><span>${dday(a.created_at)}</span></div></div>
+      <div class="acts">${a.email === state.email ? '' : `<button class="btn sm danger" data-arm="${esc(a.email)}">${esc(t('remove'))}</button>`}</div></div>`).join('')}</div></div>`;
+  $('#aForm').onsubmit = async (e) => {
+    e.preventDefault();
+    try { await api.rpc('qai_dash_add_admin', { p_email: $('#aEmail').value.trim(), p_telegram_id: $('#aTg').value ? Number($('#aTg').value) : null }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+  };
+  $$('[data-arm]', el).forEach((b) => (b.onclick = async () => {
+    if (!(await ask(t('confirmRemoveAdmin', { email: b.dataset.arm }), t('remove'), true))) return;
+    try { await api.rpc('qai_dash_remove_admin', { p_email: b.dataset.arm }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+  }));
+};
+
+// ===================== START =====================
+function showLogin() {
+  state.authed = false;
+  $('#app').classList.add('hidden');
+  $('#login').classList.remove('hidden');
+}
+async function enter() {
+  const isAdmin = await api.rpc('qai_is_admin').catch(() => false);
+  if (!isAdmin) {
+    await api.logout();
+    showLogin();
+    $('#loginErr').textContent = t('notAdmin');
+    return;
+  }
+  state.authed = true;
+  state.email = String((api.session.user && api.session.user.email) || '').toLowerCase();
+  $('#who').textContent = state.email;
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  applyI18n();
+  go(location.hash.slice(1) || 'overview');
+}
+$('#loginForm').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#loginErr').textContent = '';
+  await busy($('#btnLogin'), async () => {
+    try { await api.login($('#email').value.trim(), $('#pass').value); await enter(); }
+    catch (er) { $('#loginErr').textContent = er.status === 400 || er.status === 401 ? t('badLogin') : errMsg(er); }
+  });
+};
+$('#btnOut').onclick = async () => { await api.logout(); showLogin(); };
+
+applyI18n();
+api.load();
+if (api.session) enter().catch(() => showLogin());
+else showLogin();
+</script>
+</body>
+</html>
