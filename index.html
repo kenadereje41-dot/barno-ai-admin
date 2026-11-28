@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#101820">
+<meta name="author" content="KYVAREN Labs PLC">
 <title>BARNO AI · Admin</title>
 <style>
 :root{
@@ -70,7 +71,10 @@ label.f{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:1
 .nav button:hover{color:var(--text);background:var(--card)}
 .nav button.on{color:var(--text);background:var(--emSoft);box-shadow:inset 3px 0 0 var(--em)}
 .nav .count{margin-left:auto;background:var(--warn);color:#1C1300;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
-.side .foot{margin-top:auto;font-size:11px;color:var(--faint)}
+.side .foot{margin-top:auto;font-size:11px;color:var(--faint);line-height:1.6}
+.made{font-size:11.5px;color:var(--faint);text-align:center;letter-spacing:.2px}.made b{color:var(--muted);font-weight:700}
+.login .made{margin-top:18px}
+main>.made{padding:18px 16px 26px}
 main{flex:1;min-width:0}
 .top{position:sticky;top:0;z-index:5;background:rgba(10,16,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:12px}
 .top h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -181,6 +185,7 @@ td.num,th.num{text-align:right}
       <div class="err" id="loginErr"></div>
     </form>
     <div class="note" style="margin-top:6px" data-i18n-html="loginHelp"></div>
+    <div class="made" data-i18n-html="madeBy"></div>
   </div>
 </div>
 
@@ -189,7 +194,7 @@ td.num,th.num{text-align:right}
   <aside class="side">
     <div class="brand"><div class="mark">B</div><div><div class="name">BARNO <b>AI</b></div><div class="sub" data-i18n="adminPanel"></div></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="foot">@AI_Barno_bot · v3</div>
+    <div class="foot">@AI_Barno_bot · v7<br>© 2026 <b>KYVAREN Labs PLC</b></div>
   </aside>
   <main>
     <header class="top">
@@ -201,6 +206,7 @@ td.num,th.num{text-align:right}
     </header>
     <div class="mobile-nav" id="mnav"></div>
     <div class="view" id="view"></div>
+    <footer class="made" data-i18n-html="madeBy"></footer>
   </main>
 </div>
 
@@ -227,6 +233,7 @@ const LANG_NAME = Object.fromEntries(LANGS);
 // ---------- UI words (Afaan Oromoo, English, Amharic) ----------
 const I18N = {
   om: {
+    madeBy: 'BARNO AI · <b>KYVAREN Labs PLC</b> dhaan hojjetame',
     adminPanel: 'Gabatee admin', email: 'Imeelii', password: 'Jecha icciitii', login: 'Seeni', logout: "Ba'i",
     loginHelp: "Imeelii fi jecha icciitii Supabase (Authentication → Users) irratti uumte fayyadami. Imeeliin kee tarree admin keessa jiraachuu qaba.",
     badLogin: 'Imeelii ykn jecha icciitii dogoggora.', notAdmin: 'Imeeliin kun admin miti. Admin biraa si dabaluu qaba.',
@@ -276,6 +283,7 @@ const I18N = {
     loadMore: 'Kan biroo', lastUpdated: 'Haaromfame',
   },
   en: {
+    madeBy: 'BARNO AI · Made by <b>KYVAREN Labs PLC</b>',
     adminPanel: 'Admin dashboard', email: 'Email', password: 'Password', login: 'Log in', logout: 'Log out',
     loginHelp: 'Use the email and password you created in Supabase (Authentication → Users). Your email must be on the admin list.',
     badLogin: 'Wrong email or password.', notAdmin: 'This email is not an admin. Another admin has to add you.',
@@ -325,6 +333,7 @@ const I18N = {
     loadMore: 'More', lastUpdated: 'Updated',
   },
   am: {
+    madeBy: "BARNO AI · በ<b>KYVAREN Labs PLC</b> የተሰራ",
     adminPanel: "የአስተዳዳሪ ዳሽቦርድ",
     email: "ኢሜይል",
     password: "የይለፍ ቃል",

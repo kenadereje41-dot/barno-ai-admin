@@ -1,5 +1,7 @@
 # BARNO AI — Admin dashboard
 
+_Made by **KYVAREN Labs PLC** · KYVAREN Labs PLC dhaan hojjetame · በKYVAREN Labs PLC የተሰራ_
+
 Admin dashboard for the Telegram exam-prep bot **@AI_Barno_bot** (Ethiopian Grade 12 national exam).
 Interface in **Afaan Oromoo · English · አማርኛ**.
 
@@ -12,3 +14,7 @@ Interface in **Afaan Oromoo · English · አማርኛ**.
 **Afaan Oromoo:** Gabatee admin bot BARNO AI. Email fi password Supabase irratti uumteen seeni.
 
 **አማርኛ፦** የBARNO AI ቦት የአስተዳዳሪ ዳሽቦርድ። በSupabase በፈጠሩት ኢሜይል እና የይለፍ ቃል ይግቡ።
+
+---
+
+© 2026 KYVAREN Labs PLC. All rights reserved.
