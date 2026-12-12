@@ -15,6 +15,9 @@ Interface in **Afaan Oromoo · English · አማርኛ**.
 
 **አማርኛ፦** የBARNO AI ቦት የአስተዳዳሪ ዳሽቦርድ። በSupabase በፈጠሩት ኢሜይል እና የይለፍ ቃል ይግቡ።
 
+
+**Source code:** this dashboard is part of the open-source BARNO AI project: https://github.com/kenadereje41-dot/barno-ai (MIT licence).
+
 ---
 
-© 2026 KYVAREN Labs PLC. All rights reserved.
+© 2026 KYVAREN Labs PLC. MIT licence.

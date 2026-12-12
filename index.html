@@ -194,7 +194,7 @@ td.num,th.num{text-align:right}
   <aside class="side">
     <div class="brand"><div class="mark">B</div><div><div class="name">BARNO <b>AI</b></div><div class="sub" data-i18n="adminPanel"></div></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="foot">@AI_Barno_bot · v7<br>© 2026 <b>KYVAREN Labs PLC</b></div>
+    <div class="foot">@AI_Barno_bot · v9 · <a href="https://github.com/kenadereje41-dot/barno-ai" target="_blank" rel="noopener" style="color:inherit">open-source</a><br>© 2026 <b>KYVAREN Labs PLC</b></div>
   </aside>
   <main>
     <header class="top">
@@ -274,7 +274,7 @@ const I18N = {
     sec_price: 'Gatii (birrii)', price_month: "Ji'a 1", price_year: "Ji'a 10 (bara barnootaa)",
     sec_limits: 'Daangaa', free_daily: 'Gaaffii bilisaa guyyaatti', ai_daily: 'Gaaffii AI guyyaatti', mock_questions: 'Gaaffilee qormaata fakkeessaa', mock_seconds: 'Sekondii gaaffii tokkoof',
     sec_pay: 'Kaffaltii Telebirr', pay_number: 'Lakkoofsa Telebirr', pay_name: 'Maqaa account Telebirr', pay_name_hint: "Barataan osoo hin ergin dura maqaa kana mirkaneessa.", support_contact: 'Gargaarsaaf qunnamtii',
-    sec_ai: 'AI', ai_enabled: 'AI barsiisaa fi hiikkaa banaa', sec_other: 'Kan biroo', dashboard_url: 'Linkii dashboard kanaa (/dashboard irratti mul’ata)',
+    sec_ai: 'AI', ai_enabled: 'AI barsiisaa fi hiikkaa banaa', free_for_all: 'BARNO AI barattoota hundaaf bilisa (kaffaltii malee)', sec_other: 'Kan biroo', dashboard_url: 'Linkii dashboard kanaa (/dashboard irratti mul’ata)',
     saveSettings: "Qindaa'ina olkaa'i", noChanges: 'Jijjiirraan hin jiru', runSetup: "Bot irra deebi'ii qindeessi", runSetupHint: 'Webhook, menu fi ibsa bot haaromsa. Rakkoon yoo jiraate fayyadami.', setupResult: "Bu'aa qindaa'inaa",
     waiting: 'Eeggachaa…', noAnswer: "Bot'n hin deebisne. Booda irra deebi'ii yaali.",
     admins: 'Adminoota dashboard', adminsHint: "Admin haaraa: (1) asitti imeelii fi Telegram ID isaa dabali, (2) Supabase → Authentication → Users → Add user irratti login uumi. Telegram ID qabu admin bot'n ta’a (kaffaltii mirkaneessuu danda’a).",
@@ -324,7 +324,7 @@ const I18N = {
     sec_price: 'Prices (birr)', price_month: '1 month', price_year: '10 months (school year)',
     sec_limits: 'Limits', free_daily: 'Free questions per day', ai_daily: 'AI questions per day', mock_questions: 'Questions per mock exam', mock_seconds: 'Seconds per question',
     sec_pay: 'Telebirr payment', pay_number: 'Telebirr number', pay_name: 'Telebirr account name', pay_name_hint: 'Students check this name before they send money.', support_contact: 'Support contact',
-    sec_ai: 'AI', ai_enabled: 'AI tutor and translations on', sec_other: 'Other', dashboard_url: 'Link of this dashboard (shown by /dashboard)',
+    sec_ai: 'AI', ai_enabled: 'AI tutor and translations on', free_for_all: 'BARNO AI free for every student (no payments)', sec_other: 'Other', dashboard_url: 'Link of this dashboard (shown by /dashboard)',
     saveSettings: 'Save settings', noChanges: 'Nothing changed', runSetup: 'Re-run bot setup', runSetupHint: 'Refreshes the webhook, menu and bot descriptions. Use it if something looks wrong.', setupResult: 'Setup result',
     waiting: 'Waiting…', noAnswer: 'The bot did not answer. Try again later.',
     admins: 'Dashboard admins', adminsHint: 'New admin: (1) add their email and Telegram ID here, (2) create their login in Supabase → Authentication → Users → Add user. With a Telegram ID they are also a bot admin (can approve payments).',
@@ -536,6 +536,7 @@ const I18N = {
     support_contact: "የእርዳታ አድራሻ",
     sec_ai: "AI",
     ai_enabled: "AI አስጠኚ እና ትርጉም ክፍት",
+    free_for_all: "BARNO AI ለሁሉም ተማሪዎች ነጻ (ያለ ክፍያ)",
     sec_other: "ሌሎች",
     dashboard_url: "የዚህ ዳሽቦርድ ሊንክ (በ/dashboard ይታያል)",
     saveSettings: "ቅንብሮችን አስቀምጥ",
@@ -1280,7 +1281,7 @@ const SETTINGS = [
 const SETTING_DEFAULTS = {
   trial_days: '5', invite_reward_days: '1', invite_reward_after: '20', price_month: '199', price_year: '1799',
   free_daily: '10', ai_daily: '10', mock_questions: '20', mock_seconds: '90',
-  pay_number: '+251935065813', pay_name: 'Kena', support_contact: '+251935065813', dashboard_url: '',
+  pay_number: '', pay_name: '', support_contact: '@Barno_Ai', dashboard_url: '',
 };
 const settingValue = (s, k) => String(s[k] ?? SETTING_DEFAULTS[k] ?? '');
 VIEW_FN.settings = async (el) => {
@@ -1290,7 +1291,7 @@ VIEW_FN.settings = async (el) => {
     <form id="setForm" class="stack">
       ${SETTINGS.map(([sec, fields]) => `<div class="card"><h2>${esc(t(sec))}</h2><div class="grid-form">${fields.map(([k, type, min, max]) => `
         <div><label class="f" for="s_${k}">${esc(t(k))}</label><input id="s_${k}" data-k="${k}" type="${type}" ${type === 'number' ? `min="${min}" max="${max}" step="1"` : 'maxlength="200"'} value="${esc(settingValue(s, k))}">${k === 'pay_name' ? `<div class="hint">${esc(t('pay_name_hint'))}</div>` : ''}</div>`).join('')}</div>
-        ${sec === 'sec_limits' ? `<div class="switch"><input type="checkbox" id="s_ai_enabled" ${String(s.ai_enabled) !== 'false' ? 'checked' : ''}> <label for="s_ai_enabled">🤖 ${esc(t('ai_enabled'))}</label></div>` : ''}
+        ${sec === 'sec_limits' ? `<div class="switch"><input type="checkbox" id="s_free_for_all" ${String(s.free_for_all) !== 'false' ? 'checked' : ''}> <label for="s_free_for_all">🆓 ${esc(t('free_for_all'))}</label></div><div class="switch"><input type="checkbox" id="s_ai_enabled" ${String(s.ai_enabled) !== 'false' ? 'checked' : ''}> <label for="s_ai_enabled">🤖 ${esc(t('ai_enabled'))}</label></div>` : ''}
       </div>`).join('')}
       <div class="row end"><button class="btn primary" id="setSave">💾 ${esc(t('saveSettings'))}</button></div>
     </form>
@@ -1301,6 +1302,8 @@ VIEW_FN.settings = async (el) => {
     for (const inp of $$('[data-k]', el)) { const v = inp.value.trim(); if (v !== String(s[inp.dataset.k] ?? '') && !(s[inp.dataset.k] === undefined && v === settingValue(s, inp.dataset.k))) p[inp.dataset.k] = v; }
     const ai = $('#s_ai_enabled').checked ? 'true' : 'false';
     if (ai !== String(s.ai_enabled ?? 'true')) p.ai_enabled = ai;
+    const free = $('#s_free_for_all').checked ? 'true' : 'false';
+    if (free !== String(s.free_for_all ?? 'true')) p.free_for_all = free;
     if (!Object.keys(p).length) { toast(t('noChanges')); return; }
     await busy($('#setSave'), async () => {
       try { state.settings = await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
