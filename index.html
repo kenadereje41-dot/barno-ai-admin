@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="om">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -194,7 +194,7 @@ td.num,th.num{text-align:right}
   <aside class="side">
     <div class="brand"><div class="mark">B</div><div><div class="name">BARNO <b>AI</b></div><div class="sub" data-i18n="adminPanel"></div></div></div>
     <nav class="nav" id="nav"></nav>
-    <div class="foot">@AI_Barno_bot · v9 · <a href="https://github.com/kenadereje41-dot/barno-ai" target="_blank" rel="noopener" style="color:inherit">open-source</a><br>© 2026 <b>KYVAREN Labs PLC</b></div>
+    <div class="foot">@AI_Barno_bot · v10<br>© 2026 <a href="https://t.me/kyvaren_labs" target="_blank" rel="noopener" style="color:inherit"><b>KYVAREN Labs PLC</b></a></div>
   </aside>
   <main>
     <header class="top">
@@ -233,7 +233,7 @@ const LANG_NAME = Object.fromEntries(LANGS);
 // ---------- UI words (Afaan Oromoo, English, Amharic) ----------
 const I18N = {
   om: {
-    madeBy: 'BARNO AI · <b>KYVAREN Labs PLC</b> dhaan hojjetame',
+    madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
     adminPanel: 'Gabatee admin', email: 'Imeelii', password: 'Jecha icciitii', login: 'Seeni', logout: "Ba'i",
     loginHelp: "Imeelii fi jecha icciitii Supabase (Authentication → Users) irratti uumte fayyadami. Imeeliin kee tarree admin keessa jiraachuu qaba.",
     badLogin: 'Imeelii ykn jecha icciitii dogoggora.', notAdmin: 'Imeeliin kun admin miti. Admin biraa si dabaluu qaba.',
@@ -283,7 +283,7 @@ const I18N = {
     loadMore: 'Kan biroo', lastUpdated: 'Haaromfame',
   },
   en: {
-    madeBy: 'BARNO AI · Made by <b>KYVAREN Labs PLC</b>',
+    madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
     adminPanel: 'Admin dashboard', email: 'Email', password: 'Password', login: 'Log in', logout: 'Log out',
     loginHelp: 'Use the email and password you created in Supabase (Authentication → Users). Your email must be on the admin list.',
     badLogin: 'Wrong email or password.', notAdmin: 'This email is not an admin. Another admin has to add you.',
@@ -333,7 +333,7 @@ const I18N = {
     loadMore: 'More', lastUpdated: 'Updated',
   },
   am: {
-    madeBy: "BARNO AI · በ<b>KYVAREN Labs PLC</b> የተሰራ",
+    madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
     adminPanel: "የአስተዳዳሪ ዳሽቦርድ",
     email: "ኢሜይል",
     password: "የይለፍ ቃል",
@@ -562,8 +562,8 @@ const I18N = {
     noTelegramId: "የቴሌግራም መታወቂያዎ በአስተዳዳሪዎች ዝርዝር ውስጥ የለም (በአስተዳዳሪዎች ገጽ ይጨምሩት)።",
   },
 };
-let UI = 'om';
-try { UI = localStorage.getItem('barno_ui') || 'om'; } catch (e) {}
+let UI = 'en';
+try { UI = localStorage.getItem('barno_ui') || 'en'; } catch (e) {}
 const t = (k, vars) => {
   let s = (I18N[UI] && I18N[UI][k]) ?? I18N.en[k] ?? k;
   if (vars) for (const [a, b] of Object.entries(vars)) s = s.split('{' + a + '}').join(String(b));
