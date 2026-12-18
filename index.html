@@ -100,6 +100,7 @@ main{flex:1;min-width:0}
 .badge.em{background:var(--emSoft);color:var(--em);border-color:var(--emLine)}
 .badge.warn{background:var(--warnSoft);color:var(--warn);border-color:rgba(245,185,66,.4)}
 .badge.red{background:var(--redSoft);color:#FF9C9C;border-color:rgba(255,99,99,.4)}
+#aiStatus .badge{white-space:normal;line-height:1.45;display:inline-block;max-width:100%}
 .badge.blue{background:var(--blueSoft);color:var(--blue);border-color:rgba(90,169,255,.4)}
 
 /* lists */
@@ -281,6 +282,55 @@ const I18N = {
     telegramId: 'Telegram ID', addAdmin: 'Admin dabali', confirmRemoveAdmin: '{email} admin irraa haquu?', you: 'Ati',
     error: 'Rakkoo', retry: "Irra deebi'ii yaali", noData: 'Odeeffannoon hin jiru', welcomePreview: 'Welcome Telegram koo irratti ilaali', previewSent: 'Telegram kee irratti ergameera ✓', noTelegramId: 'Telegram ID kee tarree admin keessa hin jiru (Adminoota keessatti dabali).',
     loadMore: 'Kan biroo', lastUpdated: 'Haaromfame',
+    nav_ai: "VYREXIS (AI)",
+    ai_title: "VYREXIS: gargaaraa barnootaa AI",
+    ai_intro: "Barattoonni bot keessatti waa'ee barnootaa waan barbaadan VYREXIS gaafatu: button 🤖 tuquun, ykn gaaffii barreessuun ykn suuraa erguun. Wanta hunda asii to'atta; jijjiirraan daqiiqaa tokko keessatti hojjeta, deploy malee.",
+    ai_status: "Haala",
+    ai_on: "Gargaaraan banaa dha (/gen fi hiikkaafis fayyada)",
+    ai_inUse: "{provider} · {model} waliin hojjechaa jira",
+    ai_none: "Hin hojjetu: tajaajila filatameef API key hin jiru. API keys jalatti galchi.",
+    ai_offNow: "Cufameera",
+    ai_sec_settings: "Qindaa'ina",
+    ai_name: "Maqaa",
+    ai_provider: "Tajaajila AI",
+    prov_auto: "Ofumaan (tajaajila key qabu kan jalqabaa: Gemini, Claude, OpenAI-compatible)",
+    prov_gemini: "Google Gemini (free tier)",
+    prov_claude: "Anthropic Claude",
+    prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
+    ai_model: "Moodela",
+    ai_model_hint: "Duwwaa = isa jalqabaa: Gemini'f gemini-3.5-flash, Claude'f claude-haiku-5-5. OpenAI-compatible maqaa moodelaa barbaada.",
+    ai_base_url: "Teessoo tajaajila OpenAI-compatible",
+    ai_base_url_hint: "OpenAI-compatible qofaaf. Fakkeenya: https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
+    ai_style: "Deebii",
+    style_full: "Deebii guutuu (furmaata guutuu fi deebii dhumaa)",
+    style_guide: "Dura qajeelchi (tarkaanfiidhaan, yoo gaafatan deebii guutuu)",
+    ai_length: "Dheerina deebii",
+    len_short: "Gabaabaa",
+    len_normal: "Giddu-galeessa",
+    len_long: "Dheeraa",
+    ai_daily2: "Gaaffii barataa tokkoo guyyaatti (0 = hin jiru)",
+    ai_memory: "Ergaa haasawa keessatti yaadatu",
+    ai_photos: "Barattoonni suuraa gaaffii erguu danda’u",
+    ai_instructions: "Qajeelfama dabalataa VYREXIS",
+    ai_instructions_hint: "Haasawa hunda dura VYREXIS’n wanta itti himamu irratti dabalama. Fakkeenya: Yeroo hunda jajjabeessa gabaabaan xumuri.",
+    ai_save: "Qindaa'ina AI olkaa'i",
+    ai_keys: "API keys",
+    ai_keys_hint: "Key maxxansiitii Save tuqi. Key'n server irra tura: namni tokkollee asitti deebisee dubbisuu hin danda'u, qubee 4 dhumaa qofa argita. Key chat keessatti gonkumaa hin ergin.",
+    key_gemini_api_key: "Key Google Gemini",
+    key_anthropic_api_key: "Key Anthropic Claude",
+    key_openai_api_key: "Key OpenAI-compatible",
+    key_get: "Key argadhu",
+    key_set: "Olkaa'ameera ••••{last4}",
+    key_notset: "Hin jiru",
+    key_paste: "Key asitti maxxansi",
+    key_save: "Olkaa'i",
+    key_remove: "Haqi",
+    key_confirmRemove: "Key kana haquu? VYREXIS'n itti fayyadamuu dhaba.",
+    ai_test: "Yaali",
+    ai_test_hint: "Key fi moodela mirkaneessuuf VYREXIS asitti gaafadhu.",
+    ai_test_prompt: "Ati eenyu? Hima lamaan deebisi.",
+    ai_test_btn: "Gaafadhu",
+    ai_test_took: "{provider} · {model} · {ms} ms",
   },
   en: {
     madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
@@ -331,6 +381,55 @@ const I18N = {
     telegramId: 'Telegram ID', addAdmin: 'Add admin', confirmRemoveAdmin: 'Remove {email} from the admins?', you: 'You',
     error: 'Problem', retry: 'Try again', noData: 'No data', welcomePreview: 'Preview the welcome on my Telegram', previewSent: 'Sent to your Telegram ✓', noTelegramId: 'Your Telegram ID is not on the admin list (add it under Admins).',
     loadMore: 'More', lastUpdated: 'Updated',
+    nav_ai: "VYREXIS (AI)",
+    ai_title: "VYREXIS: the AI study assistant",
+    ai_intro: "Students ask VYREXIS anything about school in the bot: the 🤖 button, or they just type a question or send a photo. You control everything here; changes work within a minute, without a redeploy.",
+    ai_status: "Status",
+    ai_on: "Assistant on (also used for /gen and translations)",
+    ai_inUse: "Working with {provider} · {model}",
+    ai_none: "Not working: no API key for the chosen service. Add one under API keys.",
+    ai_offNow: "Switched off",
+    ai_sec_settings: "Settings",
+    ai_name: "Name",
+    ai_provider: "AI service",
+    prov_auto: "Automatic (the first service with a key: Gemini, Claude, OpenAI-compatible)",
+    prov_gemini: "Google Gemini (free tier)",
+    prov_claude: "Anthropic Claude",
+    prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
+    ai_model: "Model",
+    ai_model_hint: "Empty = default: gemini-3.5-flash for Gemini, claude-haiku-5-5 for Claude. An OpenAI-compatible service needs its model name.",
+    ai_base_url: "Address of the OpenAI-compatible service",
+    ai_base_url_hint: "Only for OpenAI-compatible. Examples: https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
+    ai_style: "Answers",
+    style_full: "Full answers (complete solution and final answer)",
+    style_guide: "Guide first (step by step, full answer when asked)",
+    ai_length: "Answer length",
+    len_short: "Short",
+    len_normal: "Normal",
+    len_long: "Long",
+    ai_daily2: "Questions per student per day (0 = none)",
+    ai_memory: "Messages remembered in a chat",
+    ai_photos: "Students can send photos of questions",
+    ai_instructions: "Extra instructions for VYREXIS",
+    ai_instructions_hint: "Added to what VYREXIS is told before every chat. Example: Always end with a short motivation.",
+    ai_save: "Save AI settings",
+    ai_keys: "API keys",
+    ai_keys_hint: "Paste a key and press Save. Keys stay on the server: nobody can read them back here, you only see the last 4 characters. Never send a key in a chat.",
+    key_gemini_api_key: "Google Gemini key",
+    key_anthropic_api_key: "Anthropic Claude key",
+    key_openai_api_key: "OpenAI-compatible key",
+    key_get: "Get a key",
+    key_set: "Saved ••••{last4}",
+    key_notset: "Not set",
+    key_paste: "Paste the key here",
+    key_save: "Save",
+    key_remove: "Remove",
+    key_confirmRemove: "Remove this key? VYREXIS stops using it.",
+    ai_test: "Test",
+    ai_test_hint: "Ask VYREXIS a question here to check the key and the model.",
+    ai_test_prompt: "Who are you? Answer in two sentences.",
+    ai_test_btn: "Ask",
+    ai_test_took: "{provider} · {model} · {ms} ms",
   },
   am: {
     madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
@@ -560,6 +659,56 @@ const I18N = {
     welcomePreview: "የእንኳን ደህና መጡ መልእክቱን በቴሌግራሜ እይ",
     previewSent: "ወደ ቴሌግራምዎ ተልኳል ✓",
     noTelegramId: "የቴሌግራም መታወቂያዎ በአስተዳዳሪዎች ዝርዝር ውስጥ የለም (በአስተዳዳሪዎች ገጽ ይጨምሩት)።",
+
+    nav_ai: "VYREXIS (AI)",
+    ai_title: "VYREXIS፦ የAI የጥናት ረዳት",
+    ai_intro: "ተማሪዎች በቦቱ ውስጥ ስለ ትምህርት ማንኛውንም ነገር VYREXISን ይጠይቃሉ፦ የ🤖 ቁልፉን በመንካት፣ ወይም ጥያቄ በመጻፍ ወይም ፎቶ በመላክ። ሁሉንም ነገር እዚህ ይቆጣጠራሉ፤ ለውጦች በአንድ ደቂቃ ውስጥ ይሰራሉ።",
+    ai_status: "ሁኔታ",
+    ai_on: "ረዳቱ ክፍት ነው (ለ/gen እና ለትርጉምም ያገለግላል)",
+    ai_inUse: "በ{provider} · {model} እየሰራ ነው",
+    ai_none: "አይሰራም፦ ለተመረጠው አገልግሎት API key የለም። ከAPI keys ስር ይጨምሩ።",
+    ai_offNow: "ጠፍቷል",
+    ai_sec_settings: "ቅንብሮች",
+    ai_name: "ስም",
+    ai_provider: "የAI አገልግሎት",
+    prov_auto: "በራሱ (key ያለው የመጀመሪያው አገልግሎት፦ Gemini, Claude, OpenAI-compatible)",
+    prov_gemini: "Google Gemini (free tier)",
+    prov_claude: "Anthropic Claude",
+    prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
+    ai_model: "ሞዴል",
+    ai_model_hint: "ባዶ = ነባሪ፦ ለGemini gemini-3.5-flash፣ ለClaude claude-haiku-5-5። OpenAI-compatible የሞዴል ስም ያስፈልገዋል።",
+    ai_base_url: "የOpenAI-compatible አገልግሎት አድራሻ",
+    ai_base_url_hint: "ለOpenAI-compatible ብቻ። ምሳሌ፦ https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
+    ai_style: "መልሶች",
+    style_full: "ሙሉ መልስ (ሙሉ መፍትሔ እና የመጨረሻ መልስ)",
+    style_guide: "መጀመሪያ መምራት (ደረጃ በደረጃ፣ ሲጠየቅ ሙሉ መልስ)",
+    ai_length: "የመልስ ርዝመት",
+    len_short: "አጭር",
+    len_normal: "መካከለኛ",
+    len_long: "ረጅም",
+    ai_daily2: "በቀን ለአንድ ተማሪ የጥያቄዎች ብዛት (0 = የለም)",
+    ai_memory: "በውይይት የሚያስታውሳቸው መልእክቶች",
+    ai_photos: "ተማሪዎች የጥያቄ ፎቶ መላክ ይችላሉ",
+    ai_instructions: "ለVYREXIS ተጨማሪ መመሪያ",
+    ai_instructions_hint: "ከእያንዳንዱ ውይይት በፊት VYREXIS ከሚነገረው ጋር ይጨመራል።",
+    ai_save: "የAI ቅንብሮችን አስቀምጥ",
+    ai_keys: "API keys",
+    ai_keys_hint: "key ለጥፈው Save ይንኩ። keyዎች በሰርቨሩ ላይ ይቀመጣሉ፦ እዚህ መልሶ ማንበብ አይቻልም፣ የመጨረሻዎቹን 4 ፊደሎች ብቻ ያያሉ። key በቻት በፍጹም አይላኩ።",
+    key_gemini_api_key: "Google Gemini key",
+    key_anthropic_api_key: "Anthropic Claude key",
+    key_openai_api_key: "OpenAI-compatible key",
+    key_get: "key ያግኙ",
+    key_set: "ተቀምጧል ••••{last4}",
+    key_notset: "የለም",
+    key_paste: "key እዚህ ይለጥፉ",
+    key_save: "አስቀምጥ",
+    key_remove: "አስወግድ",
+    key_confirmRemove: "ይህ key ይወገድ? VYREXIS መጠቀሙን ያቆማል።",
+    ai_test: "ሙከራ",
+    ai_test_hint: "key እና ሞዴሉን ለማረጋገጥ VYREXISን እዚህ ይጠይቁ።",
+    ai_test_prompt: "አንተ ማን ነህ? በሁለት ዓረፍተ ነገር መልስ።",
+    ai_test_btn: "ጠይቅ",
+    ai_test_took: "{provider} · {model} · {ms} ms",
   },
 };
 let UI = 'en';
@@ -714,7 +863,7 @@ function applyI18n() {
 // ---------- navigation ----------
 const VIEWS = [
   ['overview', '📊'], ['payments', '💳'], ['users', '👥'], ['questions', '📝'], ['invites', '🤝'],
-  ['broadcast', '📣'], ['channel', '📢'], ['texts', '🌐'], ['settings', '⚙️'], ['admins', '🔐'],
+  ['broadcast', '📣'], ['channel', '📢'], ['ai', '🤖'], ['texts', '🌐'], ['settings', '⚙️'], ['admins', '🔐'],
 ];
 const state = { authed: false, view: 'overview', stats: null, settings: null, email: '' };
 
@@ -1274,7 +1423,7 @@ const SETTINGS = [
   ['sec_trial', [['trial_days', 'number', 0, 90], ['invite_reward_days', 'number', 0, 90], ['invite_reward_after', 'number', 1, 500]]],
   ['sec_price', [['price_month', 'number', 1, 100000], ['price_year', 'number', 1, 1000000]]],
   ['sec_pay', [['pay_number', 'text'], ['pay_name', 'text'], ['support_contact', 'text']]],
-  ['sec_limits', [['free_daily', 'number', 0, 1000], ['ai_daily', 'number', 0, 200], ['mock_questions', 'number', 5, 100], ['mock_seconds', 'number', 15, 600]]],
+  ['sec_limits', [['free_daily', 'number', 0, 1000], ['mock_questions', 'number', 5, 100], ['mock_seconds', 'number', 15, 600]]],
   ['sec_other', [['dashboard_url', 'text']]],
 ];
 // What the bot uses when a setting was never saved.
@@ -1291,7 +1440,7 @@ VIEW_FN.settings = async (el) => {
     <form id="setForm" class="stack">
       ${SETTINGS.map(([sec, fields]) => `<div class="card"><h2>${esc(t(sec))}</h2><div class="grid-form">${fields.map(([k, type, min, max]) => `
         <div><label class="f" for="s_${k}">${esc(t(k))}</label><input id="s_${k}" data-k="${k}" type="${type}" ${type === 'number' ? `min="${min}" max="${max}" step="1"` : 'maxlength="200"'} value="${esc(settingValue(s, k))}">${k === 'pay_name' ? `<div class="hint">${esc(t('pay_name_hint'))}</div>` : ''}</div>`).join('')}</div>
-        ${sec === 'sec_limits' ? `<div class="switch"><input type="checkbox" id="s_free_for_all" ${String(s.free_for_all) !== 'false' ? 'checked' : ''}> <label for="s_free_for_all">🆓 ${esc(t('free_for_all'))}</label></div><div class="switch"><input type="checkbox" id="s_ai_enabled" ${String(s.ai_enabled) !== 'false' ? 'checked' : ''}> <label for="s_ai_enabled">🤖 ${esc(t('ai_enabled'))}</label></div>` : ''}
+        ${sec === 'sec_limits' ? `<div class="switch"><input type="checkbox" id="s_free_for_all" ${String(s.free_for_all) !== 'false' ? 'checked' : ''}> <label for="s_free_for_all">🆓 ${esc(t('free_for_all'))}</label></div>` : ''}
       </div>`).join('')}
       <div class="row end"><button class="btn primary" id="setSave">💾 ${esc(t('saveSettings'))}</button></div>
     </form>
@@ -1300,8 +1449,6 @@ VIEW_FN.settings = async (el) => {
     e.preventDefault();
     const p = {};
     for (const inp of $$('[data-k]', el)) { const v = inp.value.trim(); if (v !== String(s[inp.dataset.k] ?? '') && !(s[inp.dataset.k] === undefined && v === settingValue(s, inp.dataset.k))) p[inp.dataset.k] = v; }
-    const ai = $('#s_ai_enabled').checked ? 'true' : 'false';
-    if (ai !== String(s.ai_enabled ?? 'true')) p.ai_enabled = ai;
     const free = $('#s_free_for_all').checked ? 'true' : 'false';
     if (free !== String(s.free_for_all ?? 'true')) p.free_for_all = free;
     if (!Object.keys(p).length) { toast(t('noChanges')); return; }
@@ -1322,6 +1469,99 @@ VIEW_FN.settings = async (el) => {
       $('#setupOut').innerHTML = `<h3 style="margin-top:14px">${esc(t('setupResult'))}</h3><div class="kv" style="margin-top:8px">${rows}</div>`;
     } catch (er) { $('#setupState').textContent = errMsg(er); }
   });
+};
+
+// ---- VYREXIS: the AI study assistant ----
+const AI_KEYS = [
+  ['gemini_api_key', 'https://aistudio.google.com/apikey'],
+  ['anthropic_api_key', 'https://console.anthropic.com/settings/keys'],
+  ['openai_api_key', 'https://console.groq.com/keys'],
+];
+VIEW_FN.ai = async (el) => {
+  const [s, keys] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_secrets')]);
+  const v = (k, d) => String(s[k] ?? d);
+  const on = v('ai_enabled', 'true') !== 'false';
+  const prov = v('ai_provider', 'auto');
+  const hasKey = (k) => Boolean(keys && keys[k] && keys[k].set);
+  const keyFor = { gemini: 'gemini_api_key', claude: 'anthropic_api_key', openai: 'openai_api_key' };
+  const using = prov === 'auto' ? ['gemini', 'claude', 'openai'].find((x) => hasKey(keyFor[x])) : (hasKey(keyFor[prov]) ? prov : '');
+  const model = v('ai_model', '') || ({ gemini: 'gemini-3.5-flash', claude: 'claude-haiku-5-5', openai: '' }[using] || '');
+  const status = !on ? `<span class="badge">${esc(t('ai_offNow'))}</span>`
+    : using ? `<span class="badge em">✓ ${esc(t('ai_inUse', { provider: using, model: model || '?' }))}</span>`
+    : `<span class="badge red">${esc(t('ai_none'))}</span>`;
+  const opt = (val, cur, label) => `<option value="${val}" ${val === cur ? 'selected' : ''}>${esc(label)}</option>`;
+  el.innerHTML = `
+    <div class="card"><h2>🤖 ${esc(t('ai_title'))}</h2><div class="hint">${esc(t('ai_intro'))}</div>
+      <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:10px"><b>${esc(t('ai_status'))}:</b> <span id="aiStatus">${status}</span></div>
+    </div>
+    <form id="aiForm" class="card"><h2>⚙️ ${esc(t('ai_sec_settings'))}</h2>
+      <div class="switch"><input type="checkbox" id="ai_enabled" ${on ? 'checked' : ''}> <label for="ai_enabled">${esc(t('ai_on'))}</label></div>
+      <div class="grid-form" style="margin-top:12px">
+        <div><label class="f" for="ai_name">${esc(t('ai_name'))}</label><input id="ai_name" maxlength="40" value="${esc(v('ai_name', 'VYREXIS'))}"></div>
+        <div><label class="f" for="ai_provider">${esc(t('ai_provider'))}</label><select id="ai_provider">${opt('auto', prov, t('prov_auto'))}${opt('gemini', prov, t('prov_gemini'))}${opt('claude', prov, t('prov_claude'))}${opt('openai', prov, t('prov_openai'))}</select></div>
+        <div><label class="f" for="ai_model">${esc(t('ai_model'))}</label><input id="ai_model" maxlength="100" list="aiModels" placeholder="gemini-3.5-flash" value="${esc(v('ai_model', ''))}"><datalist id="aiModels"><option value="gemini-3.5-flash"><option value="gemini-3.1-flash-lite"><option value="gemini-2.5-flash"><option value="claude-haiku-5-5"><option value="claude-sonnet-5-5"></datalist><div class="hint">${esc(t('ai_model_hint'))}</div></div>
+        <div><label class="f" for="ai_base_url">${esc(t('ai_base_url'))}</label><input id="ai_base_url" maxlength="200" placeholder="https://api.openai.com/v1" value="${esc(v('ai_base_url', ''))}"><div class="hint">${esc(t('ai_base_url_hint'))}</div></div>
+        <div><label class="f" for="ai_style">${esc(t('ai_style'))}</label><select id="ai_style">${opt('full', v('ai_style', 'full'), t('style_full'))}${opt('guide', v('ai_style', 'full'), t('style_guide'))}</select></div>
+        <div><label class="f" for="ai_length">${esc(t('ai_length'))}</label><select id="ai_length">${opt('short', v('ai_length', 'normal'), t('len_short'))}${opt('normal', v('ai_length', 'normal'), t('len_normal'))}${opt('long', v('ai_length', 'normal'), t('len_long'))}</select></div>
+        <div><label class="f" for="ai_daily">${esc(t('ai_daily2'))}</label><input id="ai_daily" type="number" min="0" max="1000" step="1" value="${esc(v('ai_daily', '20'))}"></div>
+        <div><label class="f" for="ai_memory">${esc(t('ai_memory'))}</label><input id="ai_memory" type="number" min="0" max="20" step="1" value="${esc(v('ai_memory', '8'))}"></div>
+      </div>
+      <div class="switch"><input type="checkbox" id="ai_photos" ${v('ai_photos', 'true') !== 'false' ? 'checked' : ''}> <label for="ai_photos">📷 ${esc(t('ai_photos'))}</label></div>
+      <label class="f" for="ai_instructions" style="margin-top:12px">${esc(t('ai_instructions'))}</label><textarea id="ai_instructions" maxlength="2000">${esc(v('ai_instructions', ''))}</textarea><div class="hint">${esc(t('ai_instructions_hint'))}</div>
+      <div class="row end" style="margin-top:12px"><button class="btn primary" id="aiSave">💾 ${esc(t('ai_save'))}</button></div>
+    </form>
+    <div class="card"><h2>🔑 ${esc(t('ai_keys'))}</h2><div class="note">${esc(t('ai_keys_hint'))}</div>
+      <div class="list" style="margin-top:12px">${AI_KEYS.map(([k, url]) => {
+        const st = (keys && keys[k]) || { set: false };
+        return `<div class="item"><div class="main"><div class="title">${esc(t('key_' + k))} ${st.set ? `<span class="badge em">${esc(t('key_set', { last4: st.last4 || '' }))}</span>` : `<span class="badge">${esc(t('key_notset'))}</span>`}</div>
+          <div class="meta"><a href="${url}" target="_blank" rel="noopener">↗ ${esc(t('key_get'))}</a>${st.updated_at ? `<span>${dday(st.updated_at)}</span>` : ''}</div>
+          <form class="row" data-keyform="${k}" style="margin-top:8px"><input class="grow" type="password" autocomplete="off" spellcheck="false" data-keyinput="${k}" placeholder="${esc(t('key_paste'))}"><button class="btn primary sm">${esc(t('key_save'))}</button>${st.set ? `<button type="button" class="btn sm danger" data-keyremove="${k}">${esc(t('key_remove'))}</button>` : ''}</form></div></div>`;
+      }).join('')}</div>
+    </div>
+    <div class="card"><h2>🧪 ${esc(t('ai_test'))}</h2><div class="hint">${esc(t('ai_test_hint'))}</div>
+      <form class="row" id="aiTestForm" style="margin-top:12px"><input class="grow" id="aiTestPrompt" maxlength="500" value="${esc(t('ai_test_prompt'))}"><button class="btn" id="aiTestBtn">${esc(t('ai_test_btn'))}</button></form>
+      <div class="small muted" id="aiTestState" style="margin-top:8px"></div><div id="aiTestOut" style="margin-top:8px;white-space:pre-wrap"></div>
+    </div>`;
+
+  $('#aiForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const fields = { ai_name: 'VYREXIS', ai_provider: 'auto', ai_model: '', ai_base_url: '', ai_style: 'full', ai_length: 'normal', ai_daily: '20', ai_memory: '8', ai_instructions: '' };
+    const p = {};
+    for (const [k, d] of Object.entries(fields)) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
+    for (const k of ['ai_enabled', 'ai_photos']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
+    if (!Object.keys(p).length) { toast(t('noChanges')); return; }
+    await busy($('#aiSave'), async () => {
+      try { await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+  $$('[data-keyform]', el).forEach((f) => (f.onsubmit = async (e) => {
+    e.preventDefault();
+    const name = f.dataset.keyform, inp = $('[data-keyinput]', f), val = inp.value.trim();
+    if (!val) { inp.focus(); return; }
+    await busy($('button', f), async () => {
+      try { await api.rpc('qai_dash_set_secret', { p_name: name, p_value: val }); inp.value = ''; toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+    });
+  }));
+  $$('[data-keyremove]', el).forEach((b) => (b.onclick = async () => {
+    if (!(await ask(t('key_confirmRemove'), t('key_remove'), true))) return;
+    try { await api.rpc('qai_dash_set_secret', { p_name: b.dataset.keyremove, p_value: '' }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+  }));
+  $('#aiTestForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await busy($('#aiTestBtn'), async () => {
+      $('#aiTestState').textContent = t('waiting');
+      $('#aiTestOut').textContent = '';
+      try {
+        const r = await api.rpc('qai_dash_ai_test', { p_prompt: $('#aiTestPrompt').value.trim() });
+        const res = await waitForBot(r && r.request_id, 60000);
+        if (!res) { $('#aiTestState').textContent = t('noAnswer'); return; }
+        const b = res.body || {};
+        if (!b.ok) { $('#aiTestState').innerHTML = `<span class="red">${esc(t('error'))}: ${esc(b.error || res.error || res.status)}</span>`; return; }
+        $('#aiTestState').textContent = t('ai_test_took', { provider: b.provider, model: b.model, ms: b.ms });
+        $('#aiTestOut').textContent = b.reply;
+      } catch (er) { $('#aiTestState').textContent = errMsg(er); }
+    });
+  };
 };
 
 // ---- Admins ----
