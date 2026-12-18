@@ -297,7 +297,6 @@ const I18N = {
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
     ai_model: "Moodela",
-    ai_model_hint: "Duwwaa = isa jalqabaa: Gemini'f gemini-3.5-flash, Claude'f claude-haiku-5-5. OpenAI-compatible maqaa moodelaa barbaada.",
     ai_base_url: "Teessoo tajaajila OpenAI-compatible",
     ai_base_url_hint: "OpenAI-compatible qofaaf. Fakkeenya: https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
     ai_style: "Deebii",
@@ -330,6 +329,86 @@ const I18N = {
     ai_test_prompt: "Ati eenyu? Hima lamaan deebisi.",
     ai_test_btn: "Gaafadhu",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    nav_guard: "Guardrails fi Evals",
+    g_title: "VYREXIS: nageenya, sirrii fi gargaaraa dha?",
+    g_intro: "Akkuma barsiisaan hojii manaa sakatta'u: deebiin hundi ni galmeeffama, checker guardrail deebii utuu barataan hin argin dubbisa, halkan halkan immoo AI judge haasawa dhugaa guyyaa sanaa madaala.",
+    g_days: "Guyyaa {days}",
+    g_checkerOn: "Checker banaa · seera {n}",
+    g_checkerOff: "Checker cufaa",
+    g_lastReview: "Madaallii dhumaa",
+    g_reviewNow: "Amma haasawa madaali",
+    g_noSchema: "Lakkoofsonni kunneen schema_v11.sql database keessatti barbaadu.",
+    g_quality: "Qulqullina deebii",
+    g_fromReviews: "haasawa {n} AI judge madaale",
+    g_service: "Tajaajila",
+    g_fromReplies: "deebii {n} barattoota {users}f",
+    g_frustration: "Frustration (mufannaa)",
+    g_correct: "Sirriitti deebise",
+    g_relevant: "Gaaffii irratti",
+    g_answeredAll: "Gaaffii hunda deebise",
+    g_score: "Qabxii judge",
+    g_speed: "Saffisa deebii",
+    g_p90: "10 keessaa 9 {s} s gadi",
+    g_errors: "Dogoggora",
+    g_answers: "deebii",
+    g_caught: "Guardrail qabate",
+    g_fixed: "sirreeffame",
+    g_blocked: "dhorkame",
+    g_cost: "Baasii ji'a kanaa",
+    g_lastMonth: "ji'a darbe {cost}",
+    g_answersN: "Deebii",
+    g_students: "barattoota",
+    g_chats: "haasawa",
+    g_noPrev: "ammaaf wal bira qabuuf hin jiru",
+    g_vsPrev: "guyyaa {days} duraa waliin",
+    g_pts: "pts",
+    g_trend: "Mufannaa fi deebii sirrii guyya guyyaan",
+    g_perDay: "Deebii, qabamaa fi dogoggora guyya guyyaan",
+    g_reasons: "Barattoonni maaliif mufatu",
+    g_noReasons: "Yeroo kana keessa haasawni mufannaa hin jiru.",
+    g_flagged: "Haasawa ilaaluu qabdu",
+    g_wrong: "deebii dogoggoraa",
+    g_noFlagged: "Yeroo kana keessa waan ilaalamu hin jiru.",
+    g_privacy: "Yaada gabaabaa judge qofa argita, ergaa barataa gonkumaa hin argitu.",
+    g_guardIntro: "AI lammaffaan (judge armaan gaditti filatame) deebii hunda utuu barataan hin argin seerota kee waliin qora, akkuma video keessaa: deebiin seera cabse barataa hin gahu.",
+    g_check: "Deebii hunda utuu barataan hin argin qori",
+    g_checkHint: "Deebiin tokko waamicha AI tokko dabalataa fayyadama: sekondii muraasa ni turra, baasiin dachaa ta'a. Checker yoo hojjechuu dide, barataan deebii ni argata.",
+    g_action: "Yeroo seerri cabe",
+    g_actionFix: "Deebii sirreessi (gorfama)",
+    g_actionBlock: "Gaarummaan didii gargaarsa barnootaa kenni",
+    g_rules: "Seerota kee",
+    g_rulesHint: "Seera tokko tokkoon hima ifaa tokkoon barreessi (Ingiliffaan caalaa hojjeta), fkn 'Never give the answers of the upcoming national exam.' Seera dhaabuuf mallattoo irraa kaasi.",
+    g_ruleAdd: "Seera dabali",
+    g_prompt: "Qajeelfama VYREXIS keessattis",
+    g_catches: "Kanneen dhiyoo qabaman",
+    g_blocked1: "Dhorkame",
+    g_fixed1: "Sirreeffame",
+    g_rule: "Seera",
+    g_noCatches: "Ammaaf deebiin seera cabse hin jiru.",
+    g_judgeTitle: "Judge, madaallii halkanii fi baasii",
+    g_judgeIntro: "Judge-n gaaffiiwwan qorumsaa qabxii kenna, halkan halkan haasawa dhugaa madaala, checker guardrail-s ni hojjeta. Model cimaa fi rakasa ta'e filadhu.",
+    g_sample: "Haasawa halkan madaalamu (1-200)",
+    g_costIn: "Gatii: input ($ token 1M)",
+    g_costOut: "Gatii: output ($ token 1M)",
+    g_daily: "Halkan halkan haasawa guyyaa sanaa madaali (01:00)",
+    g_costHint: "Gatiin lakkoofsa baasii qofaaf: tajaajila free (fkn Gemini free) 0.",
+    g_reviewStarted: "Madaalliin jalqabeera: lakkoofsonni daqiiqaa tokko booda haaromu.",
+    g_ruleOn: "Seerri hojii irra jira",
+    g_hits: "{n} qabate",
+    g_noRules: "Ammaaf seerri hin jiru: dabali.",
+    g_ruleShort: "Seerri tokko tokkoon jechoota muraasa barbaada.",
+    reason_none: "Hin jiru",
+    reason_repeated_question: "Gaaffii irra deddeebi'ame",
+    reason_wrong_answer: "Deebii dogoggoraa",
+    reason_not_understood: "Gaaffii hin hubanne",
+    reason_incomplete: "Deebii hin guutamne",
+    reason_off_topic: "Mata-duree ala",
+    reason_too_long: "Baay'ee dheeraa",
+    reason_wrong_language: "Afaan dogoggoraa",
+    reason_refused: "Gargaaruu dide",
+    reason_error: "Dogoggora",
+    reason_other: "Kan biraa",
+    ai_model_hint: "Gemini, Claude fi key OpenAI-compatible qofaaf. Tajaajilli ati dabalte yeroo hunda model mataa isaa fayyadama. Duwwaa = kan durii.",
     pname_gemini: "Google Gemini",
     pname_claude: "Anthropic Claude",
     pname_openai: "OpenAI-compatible",
@@ -450,7 +529,6 @@ const I18N = {
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
     ai_model: "Model",
-    ai_model_hint: "Empty = default: gemini-3.5-flash for Gemini, claude-haiku-5-5 for Claude. An OpenAI-compatible service needs its model name.",
     ai_base_url: "Address of the OpenAI-compatible service",
     ai_base_url_hint: "Only for OpenAI-compatible. Examples: https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
     ai_style: "Answers",
@@ -483,6 +561,86 @@ const I18N = {
     ai_test_prompt: "Who are you? Answer in two sentences.",
     ai_test_btn: "Ask",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    nav_guard: "Guardrails & Evals",
+    g_title: "VYREXIS: safe, correct and helpful?",
+    g_intro: "Like a teacher checking homework: every answer is logged, a guardrail checker reads answers before students see them, and every night an AI judge reviews the day's real chats.",
+    g_days: "{days} days",
+    g_checkerOn: "Checker on · {n} rules",
+    g_checkerOff: "Checker off",
+    g_lastReview: "Last review",
+    g_reviewNow: "Review chats now",
+    g_noSchema: "The numbers need schema_v11.sql in the database.",
+    g_quality: "Answer quality",
+    g_fromReviews: "{n} chats reviewed by the AI judge",
+    g_service: "Service",
+    g_fromReplies: "{n} answers to {users} students",
+    g_frustration: "Frustration",
+    g_correct: "Answered correctly",
+    g_relevant: "On the question",
+    g_answeredAll: "Answered every question",
+    g_score: "Judge score",
+    g_speed: "Reply speed",
+    g_p90: "9 in 10 under {s} s",
+    g_errors: "Errors",
+    g_answers: "answers",
+    g_caught: "Guardrail catches",
+    g_fixed: "fixed",
+    g_blocked: "refused",
+    g_cost: "Cost this month",
+    g_lastMonth: "last month {cost}",
+    g_answersN: "Answers",
+    g_students: "students",
+    g_chats: "chats",
+    g_noPrev: "nothing to compare yet",
+    g_vsPrev: "vs the {days} days before",
+    g_pts: "pts",
+    g_trend: "Frustration and correct answers by day",
+    g_perDay: "Answers, catches and errors by day",
+    g_reasons: "Why students get frustrated",
+    g_noReasons: "No frustrated chats in this period.",
+    g_flagged: "Chats to look at",
+    g_wrong: "wrong answer",
+    g_noFlagged: "Nothing to look at in this period.",
+    g_privacy: "You see the judge's short note, never the student's messages.",
+    g_guardIntro: "A second AI (the judge chosen below) reads each answer against your rules before the student sees it, like the video: an answer that breaks a rule never reaches the student.",
+    g_check: "Check every answer before the student sees it",
+    g_checkHint: "Each answer uses one more AI call, so it takes a few seconds longer and costs about double. If the checker fails, the student still gets the answer.",
+    g_action: "When a rule is broken",
+    g_actionFix: "Fix the answer (recommended)",
+    g_actionBlock: "Refuse kindly and offer study help",
+    g_rules: "Your rules",
+    g_rulesHint: "Write each rule as one clear sentence (in English works best), e.g. 'Never give the answers of the upcoming national exam.' Untick a rule to pause it.",
+    g_ruleAdd: "Add a rule",
+    g_prompt: "Also in VYREXIS's own instructions",
+    g_catches: "Last catches",
+    g_blocked1: "Refused",
+    g_fixed1: "Fixed",
+    g_rule: "Rule",
+    g_noCatches: "No answer has broken a rule yet.",
+    g_judgeTitle: "Judge, nightly review and cost",
+    g_judgeIntro: "The judge scores the test questions, reviews real chats every night and runs the guardrail checker. A strong, cheap model works best.",
+    g_sample: "Chats reviewed each night (1-200)",
+    g_costIn: "Price: input ($ per 1M tokens)",
+    g_costOut: "Price: output ($ per 1M tokens)",
+    g_daily: "Review the day's chats every night (01:00)",
+    g_costHint: "Prices are only for the cost figure: 0 for free services like Gemini's free tier.",
+    g_reviewStarted: "Review started: the numbers update in about a minute.",
+    g_ruleOn: "Rule in use",
+    g_hits: "{n} catches",
+    g_noRules: "No rules yet: add one.",
+    g_ruleShort: "Each rule needs at least a few words.",
+    reason_none: "None",
+    reason_repeated_question: "Repeated questions",
+    reason_wrong_answer: "Wrong answer",
+    reason_not_understood: "Did not understand the question",
+    reason_incomplete: "Incomplete answer",
+    reason_off_topic: "Off topic",
+    reason_too_long: "Too long",
+    reason_wrong_language: "Wrong language",
+    reason_refused: "Refused to help",
+    reason_error: "Error",
+    reason_other: "Other",
+    ai_model_hint: "Only for Gemini, Claude and the built-in OpenAI-compatible key. Your added services always use their own model. Empty = the default.",
     pname_gemini: "Google Gemini",
     pname_claude: "Anthropic Claude",
     pname_openai: "OpenAI-compatible",
@@ -783,7 +941,6 @@ const I18N = {
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
     ai_model: "ሞዴል",
-    ai_model_hint: "ባዶ = ነባሪ፦ ለGemini gemini-3.5-flash፣ ለClaude claude-haiku-5-5። OpenAI-compatible የሞዴል ስም ያስፈልገዋል።",
     ai_base_url: "የOpenAI-compatible አገልግሎት አድራሻ",
     ai_base_url_hint: "ለOpenAI-compatible ብቻ። ምሳሌ፦ https://api.openai.com/v1 · https://api.groq.com/openai/v1 · https://openrouter.ai/api/v1",
     ai_style: "መልሶች",
@@ -816,6 +973,86 @@ const I18N = {
     ai_test_prompt: "አንተ ማን ነህ? በሁለት ዓረፍተ ነገር መልስ።",
     ai_test_btn: "ጠይቅ",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    nav_guard: "Guardrails እና Evals",
+    g_title: "VYREXIS፦ ደህንነቱ የተጠበቀ፣ ትክክለኛ እና አጋዥ ነው?",
+    g_intro: "መምህር የቤት ስራ እንደሚያርም፦ እያንዳንዱ መልስ ይመዘገባል፣ guardrail checker መልሶችን ተማሪዎች ከማየታቸው በፊት ያነባል፣ በየምሽቱ AI judge የቀኑን እውነተኛ ውይይቶች ይገመግማል።",
+    g_days: "{days} ቀናት",
+    g_checkerOn: "Checker በርቷል · {n} ህጎች",
+    g_checkerOff: "Checker ጠፍቷል",
+    g_lastReview: "የመጨረሻ ግምገማ",
+    g_reviewNow: "ውይይቶችን አሁን ገምግም",
+    g_noSchema: "እነዚህ ቁጥሮች schema_v11.sql ያስፈልጋቸዋል።",
+    g_quality: "የመልስ ጥራት",
+    g_fromReviews: "AI judge የገመገማቸው {n} ውይይቶች",
+    g_service: "አገልግሎት",
+    g_fromReplies: "ለ{users} ተማሪዎች {n} መልሶች",
+    g_frustration: "ብስጭት",
+    g_correct: "በትክክል የተመለሰ",
+    g_relevant: "ለጥያቄው የሚስማማ",
+    g_answeredAll: "ሁሉንም ጥያቄ የመለሰ",
+    g_score: "የjudge ነጥብ",
+    g_speed: "የመልስ ፍጥነት",
+    g_p90: "ከ10 9ኙ ከ{s} ሰከንድ በታች",
+    g_errors: "ስህተቶች",
+    g_answers: "መልሶች",
+    g_caught: "Guardrail የያዛቸው",
+    g_fixed: "ተስተካክሏል",
+    g_blocked: "ተከልክሏል",
+    g_cost: "የዚህ ወር ወጪ",
+    g_lastMonth: "ያለፈው ወር {cost}",
+    g_answersN: "መልሶች",
+    g_students: "ተማሪዎች",
+    g_chats: "ውይይቶች",
+    g_noPrev: "ለማነጻጸር ገና የለም",
+    g_vsPrev: "ከቀደሙት {days} ቀናት ጋር",
+    g_pts: "ነጥብ",
+    g_trend: "ብስጭት እና ትክክለኛ መልሶች በየቀኑ",
+    g_perDay: "መልሶች፣ የተያዙ እና ስህተቶች በየቀኑ",
+    g_reasons: "ተማሪዎች ለምን ይበሳጫሉ",
+    g_noReasons: "በዚህ ጊዜ የተበሳጨ ውይይት የለም።",
+    g_flagged: "መታየት ያለባቸው ውይይቶች",
+    g_wrong: "የተሳሳተ መልስ",
+    g_noFlagged: "በዚህ ጊዜ የሚታይ ነገር የለም።",
+    g_privacy: "የjudgeን አጭር ማስታወሻ ብቻ ታያለህ፣ የተማሪውን መልእክቶች በጭራሽ አታይም።",
+    g_guardIntro: "ሁለተኛ AI (ከታች የተመረጠው judge) እያንዳንዱን መልስ ተማሪው ከማየቱ በፊት ከህጎችህ ጋር ያነጻጽራል፤ ህግ የጣሰ መልስ ተማሪው ጋር አይደርስም።",
+    g_check: "እያንዳንዱን መልስ ተማሪው ከማየቱ በፊት ፈትሽ",
+    g_checkHint: "እያንዳንዱ መልስ አንድ ተጨማሪ AI ጥሪ ይጠቀማል፤ ጥቂት ሰከንዶች ይዘገያል፣ ወጪውም እጥፍ ያህል ነው። Checker ካልሰራ ተማሪው መልሱን ያገኛል።",
+    g_action: "ህግ ሲጣስ",
+    g_actionFix: "መልሱን አስተካክል (የሚመከር)",
+    g_actionBlock: "በትህትና እምቢ ብለህ የትምህርት እርዳታ አቅርብ",
+    g_rules: "ህጎችህ",
+    g_rulesHint: "እያንዳንዱን ህግ በአንድ ግልጽ ዓረፍተ ነገር ጻፍ (በእንግሊዝኛ የተሻለ ይሰራል)። ህግን ለማቆም ምልክቱን አንሳ።",
+    g_ruleAdd: "ህግ ጨምር",
+    g_prompt: "በVYREXIS መመሪያዎች ውስጥም",
+    g_catches: "የቅርብ ጊዜ የተያዙ",
+    g_blocked1: "ተከልክሏል",
+    g_fixed1: "ተስተካክሏል",
+    g_rule: "ህግ",
+    g_noCatches: "እስካሁን ህግ የጣሰ መልስ የለም።",
+    g_judgeTitle: "Judge፣ የምሽት ግምገማ እና ወጪ",
+    g_judgeIntro: "Judge የሙከራ ጥያቄዎችን ያርማል፣ በየምሽቱ እውነተኛ ውይይቶችን ይገመግማል፣ guardrail checkerንም ያስኬዳል።",
+    g_sample: "በየምሽቱ የሚገመገሙ ውይይቶች (1-200)",
+    g_costIn: "ዋጋ፦ input ($ በ1M token)",
+    g_costOut: "ዋጋ፦ output ($ በ1M token)",
+    g_daily: "በየምሽቱ የቀኑን ውይይቶች ገምግም (01:00)",
+    g_costHint: "ዋጋው ለወጪ ቁጥሩ ብቻ ነው፤ ለነጻ አገልግሎቶች 0።",
+    g_reviewStarted: "ግምገማ ተጀምሯል፤ ቁጥሮቹ በአንድ ደቂቃ ውስጥ ይዘምናሉ።",
+    g_ruleOn: "ህጉ በስራ ላይ ነው",
+    g_hits: "{n} ተይዘዋል",
+    g_noRules: "እስካሁን ህግ የለም፤ ጨምር።",
+    g_ruleShort: "እያንዳንዱ ህግ ጥቂት ቃላት ያስፈልገዋል።",
+    reason_none: "የለም",
+    reason_repeated_question: "የተደጋገሙ ጥያቄዎች",
+    reason_wrong_answer: "የተሳሳተ መልስ",
+    reason_not_understood: "ጥያቄውን አልተረዳም",
+    reason_incomplete: "ያልተሟላ መልስ",
+    reason_off_topic: "ከርዕስ ውጭ",
+    reason_too_long: "በጣም ረጅም",
+    reason_wrong_language: "የተሳሳተ ቋንቋ",
+    reason_refused: "ለመርዳት እምቢ አለ",
+    reason_error: "ስህተት",
+    reason_other: "ሌላ",
+    ai_model_hint: "ለGemini፣ Claude እና OpenAI-compatible key ብቻ። ያከልካቸው አገልግሎቶች ሁልጊዜ የራሳቸውን model ይጠቀማሉ። ባዶ = ነባሪ።",
     pname_gemini: "Google Gemini",
     pname_claude: "Anthropic Claude",
     pname_openai: "OpenAI-compatible",
@@ -1025,7 +1262,7 @@ function applyI18n() {
 // ---------- navigation ----------
 const VIEWS = [
   ['overview', '📊'], ['payments', '💳'], ['users', '👥'], ['questions', '📝'], ['invites', '🤝'],
-  ['broadcast', '📣'], ['channel', '📢'], ['ai', '🤖'], ['texts', '🌐'], ['settings', '⚙️'], ['admins', '🔐'],
+  ['broadcast', '📣'], ['channel', '📢'], ['ai', '🤖'], ['guard', '🛡'], ['texts', '🌐'], ['settings', '⚙️'], ['admins', '🔐'],
 ];
 const state = { authed: false, view: 'overview', stats: null, settings: null, email: '' };
 
@@ -1641,8 +1878,10 @@ const AI_KEYS = [
 ];
 // Ready-made OpenAI-compatible services (the form is filled in; everything can still be changed).
 const AI_PRESETS = [
-  { name: 'APInex', base_url: 'https://api.apinex.bond/v1', model: 'gpt-6.1-sol', get: 'https://apinex.bond' },
-  { name: 'OpenRouter', base_url: 'https://openrouter.ai/api/v1', model: 'openrouter/auto', get: 'https://openrouter.ai/keys' },
+  { name: 'Groq (free)', base_url: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', get: 'https://console.groq.com/keys' },
+  { name: 'OpenRouter (free)', base_url: 'https://openrouter.ai/api/v1', model: 'openrouter/free', get: 'https://openrouter.ai/keys' },
+  { name: 'NVIDIA NIM (free)', base_url: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/nemotron-3-ultra-550b-a55b', get: 'https://build.nvidia.com/explore/discover' },
+  { name: 'APInex ($7 top-up)', base_url: 'https://api.apinex.bond/v1', model: 'free/deepseek-v4.1-flash', get: 'https://apinex.bond' },
 ];
 const DEFAULT_ANIMATION = 'https://kenadereje41-dot.github.io/barno-ai-admin/vyrexis.gif';
 const slugId = (name, taken) => {
@@ -1655,7 +1894,7 @@ let evalPoll = null;
 
 VIEW_FN.ai = async (el) => {
   if (evalPoll) { clearTimeout(evalPoll); evalPoll = null; }
-  const [s, keys, ev] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_secrets'), api.rpc('qai_dash_evals').catch(() => null)]);
+  const [s, keys] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_secrets')]);
   const v = (k, d) => String(s[k] ?? d);
   const on = v('ai_enabled', 'true') !== 'false';
   const prov = v('ai_provider', 'auto');
@@ -1667,7 +1906,7 @@ VIEW_FN.ai = async (el) => {
   const nameOf = (p) => (p.startsWith('custom:') ? (custom.find((c) => 'custom:' + c.id === p) || {}).name || p : t('pname_' + p));
   const using = prov === 'auto' ? allProv.find((p) => hasKey(keyOf(p))) : (allProv.includes(prov) && hasKey(keyOf(prov)) ? prov : (allProv.includes(prov) ? '' : allProv.find((p) => hasKey(keyOf(p)))));
   const defModel = (p) => (p ? ({ gemini: 'gemini-3.5-flash', claude: 'claude-haiku-5-5', openai: '' }[p] ?? ((custom.find((c) => 'custom:' + c.id === p) || {}).model || '')) : '');
-  const model = v('ai_model', '') || defModel(using);
+  const model = using && using.startsWith('custom:') ? defModel(using) : (v('ai_model', '') || defModel(using));
   const status = !on ? `<span class="badge">${esc(t('ai_offNow'))}</span>`
     : using ? `<span class="badge em">✓ ${esc(t('ai_inUse', { provider: nameOf(using), model: model || '?' }))}</span>`
     : `<span class="badge red">${esc(t('ai_none'))}</span>`;
@@ -1681,13 +1920,11 @@ VIEW_FN.ai = async (el) => {
       <div class="meta">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">↗ ${esc(t('key_get'))}</a>` : ''}${extra}${st.updated_at ? `<span>${dday(st.updated_at)}</span>` : ''}</div>
       <form class="row" data-keyform="${esc(k)}" style="margin-top:8px"><input class="grow" type="password" autocomplete="off" spellcheck="false" data-keyinput="${esc(k)}" placeholder="${esc(t('key_paste'))}"><button class="btn primary sm">${esc(t('key_save'))}</button>${st.set ? `<button type="button" class="btn sm danger" data-keyremove="${esc(k)}">${esc(t('key_remove'))}</button>` : ''}</form></div></div>`;
   };
-  const cases = (ev && ev.cases) || [];
-  const runs = (ev && ev.runs) || [];
-  const LANGS = ['om', 'en', 'am', 'so', 'ti', 'sid'];
 
   el.innerHTML = `
     <div class="card"><h2>🤖 ${esc(t('ai_title'))}</h2><div class="hint">${esc(t('ai_intro'))}</div>
       <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:10px"><b>${esc(t('ai_status'))}:</b> <span id="aiStatus">${status}</span></div>
+      <div style="margin-top:10px"><a href="#guard">🛡 ${esc(t('nav_guard'))} →</a></div>
     </div>
     <form id="aiForm" class="card"><h2>⚙️ ${esc(t('ai_sec_settings'))}</h2>
       <div class="switch"><input type="checkbox" id="ai_enabled" ${on ? 'checked' : ''}> <label for="ai_enabled">${esc(t('ai_on'))}</label></div>
@@ -1708,13 +1945,6 @@ VIEW_FN.ai = async (el) => {
       <label class="f" for="ai_instructions" style="margin-top:12px">${esc(t('ai_instructions'))}</label><textarea id="ai_instructions" maxlength="2000">${esc(v('ai_instructions', ''))}</textarea><div class="hint">${esc(t('ai_instructions_hint'))}</div>
       <div class="row end" style="margin-top:12px"><button class="btn primary" id="aiSave">💾 ${esc(t('ai_save'))}</button></div>
     </form>
-    <form id="guardForm" class="card"><h2>🛡 ${esc(t('guard_title'))}</h2><div class="hint">${esc(t('guard_intro'))}</div>
-      <div class="switch"><input type="checkbox" id="guard_topic" ${v('guard_topic', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_topic">📚 ${esc(t('guard_topic'))}</label></div>
-      <div class="hint" style="margin-left:30px">${esc(t('guard_topic_hint'))}</div>
-      <div class="switch"><input type="checkbox" id="guard_cheating" ${v('guard_cheating', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_cheating">🚫 ${esc(t('guard_cheating'))}</label></div>
-      <div class="hint" style="margin-left:30px">${esc(t('guard_cheating_hint'))}</div>
-      <div class="row end" style="margin-top:12px"><button class="btn primary" id="guardSave">💾 ${esc(t('ai_save'))}</button></div>
-    </form>
     <div class="card"><h2>🔑 ${esc(t('ai_keys'))}</h2><div class="note">${esc(t('ai_keys_hint'))}</div>
       <div class="list" style="margin-top:12px">${AI_KEYS.map(([k, url]) => keyRow(k, esc(t('key_' + k)), url)).join('')}</div>
       <h3 style="margin-top:18px">🧩 ${esc(t('svc_title'))}</h3><div class="hint">${esc(t('svc_intro'))}</div>
@@ -1732,21 +1962,6 @@ VIEW_FN.ai = async (el) => {
         <div class="hint" id="svcGet"></div>
         <div class="row end" style="margin-top:10px;gap:8px"><button type="button" class="btn ghost hidden" id="svcCancel">${esc(t('cancel'))}</button><button class="btn primary" id="svcSave">💾 ${esc(t('svc_save'))}</button></div>
       </form>
-    </div>
-    <div class="card" id="evalCard"><h2>📏 ${esc(t('eval_title'))}</h2><div class="hint">${esc(t('eval_intro'))}</div>
-      <form id="judgeForm" class="grid-form" style="margin-top:12px">
-        <div><label class="f" for="ai_eval_provider">${esc(t('eval_judge'))}</label><select id="ai_eval_provider">${provOpts(v('ai_eval_provider', ''), opt('', v('ai_eval_provider', ''), t('eval_judge_same')))}</select></div>
-        <div><label class="f" for="ai_eval_model">${esc(t('eval_judge_model'))}</label><input id="ai_eval_model" maxlength="100" list="aiModels" placeholder="${esc(t('eval_default'))}" value="${esc(v('ai_eval_model', ''))}"></div>
-        <div><label class="f" for="ai_eval_pass">${esc(t('eval_pass'))}</label><input id="ai_eval_pass" type="number" min="1" max="10" step="1" value="${esc(v('ai_eval_pass', '7'))}"></div>
-      </form>
-      <div class="row end" style="gap:8px;flex-wrap:wrap"><button class="btn" id="judgeSave" form="judgeForm">💾 ${esc(t('ai_save'))}</button><button type="button" class="btn primary" id="evalRun">▶ ${esc(t('eval_run'))}</button></div>
-      <div id="evalBox"></div>
-      <h3 style="margin-top:18px">📝 ${esc(t('eval_cases'))} <span class="small muted">(${cases.filter((c) => c.active).length}/${cases.length} ${esc(t('eval_active'))})</span></h3>
-      <div class="list" style="margin-top:8px">${cases.map((c) => `
-        <div class="item"><div class="main"><div class="title">${c.active ? '' : `<span class="badge">${esc(t('eval_off'))}</span> `}${esc(c.question)}</div>
-          <div class="meta"><span class="badge">${esc(c.lang)}</span><span>✓ ${esc(c.criteria || t('eval_noCriteria'))}</span></div></div>
-          <div class="acts"><button class="btn sm" data-evedit="${c.id}">✏️ ${esc(t('edit'))}</button><button class="btn sm danger" data-evdel="${c.id}">🗑</button></div></div>`).join('') || `<div class="small muted">${esc(t('eval_noCases'))}</div>`}</div>
-      <div class="row end" style="margin-top:10px"><button class="btn" id="evalAdd">＋ ${esc(t('eval_add'))}</button></div>
     </div>
     <div class="card"><h2>🧪 ${esc(t('ai_test'))}</h2><div class="hint">${esc(t('ai_test_hint'))}</div>
       <form class="row" id="aiTestForm" style="margin-top:12px"><input class="grow" id="aiTestPrompt" maxlength="500" value="${esc(t('ai_test_prompt'))}"><button class="btn" id="aiTestBtn">${esc(t('ai_test_btn'))}</button></form>
@@ -1766,18 +1981,6 @@ VIEW_FN.ai = async (el) => {
     for (const [k, d] of Object.entries(fields)) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
     for (const k of ['ai_enabled', 'ai_photos']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
     await saveSettings($('#aiSave'), p);
-  };
-  $('#guardForm').onsubmit = async (e) => {
-    e.preventDefault();
-    const p = {};
-    for (const k of ['guard_topic', 'guard_cheating']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
-    await saveSettings($('#guardSave'), p);
-  };
-  $('#judgeForm').onsubmit = async (e) => {
-    e.preventDefault();
-    const p = {};
-    for (const [k, d] of Object.entries({ ai_eval_provider: '', ai_eval_model: '', ai_eval_pass: '7' })) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
-    await saveSettings($('#judgeSave'), p);
   };
 
   // API keys (built-in and added services)
@@ -1827,6 +2030,240 @@ VIEW_FN.ai = async (el) => {
     try { await api.rpc('qai_dash_save_settings', { p: { ai_custom_providers: JSON.stringify(custom.filter((x) => x.id !== c.id)) } }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
   }));
 
+
+  $('#aiTestForm').onsubmit = async (e) => {
+    e.preventDefault();
+    await busy($('#aiTestBtn'), async () => {
+      $('#aiTestState').textContent = t('waiting');
+      $('#aiTestOut').textContent = '';
+      try {
+        const r = await api.rpc('qai_dash_ai_test', { p_prompt: $('#aiTestPrompt').value.trim() });
+        const res = await waitForBot(r && r.request_id, 60000);
+        if (!res) { $('#aiTestState').textContent = t('noAnswer'); return; }
+        const b = res.body || {};
+        if (!b.ok) { $('#aiTestState').innerHTML = `<span class="red">${esc(t('error'))}: ${esc(b.error || res.error || res.status)}</span>`; return; }
+        $('#aiTestState').textContent = t('ai_test_took', { provider: b.provider, model: b.model, ms: b.ms });
+        $('#aiTestOut').textContent = b.reply;
+      } catch (er) { $('#aiTestState').textContent = errMsg(er); }
+    });
+  };
+};
+
+// ---- Guardrails & Evals: is VYREXIS safe, correct and helpful? ----
+let guardDays = 7;
+let guardRefresh = null;
+function lineChart(days, lines, height = 170) {
+  const W = 640, H = height, pad = 30, n = Math.max(days.length, 2);
+  const x = (i) => pad + ((W - pad - 8) * i) / (n - 1);
+  const y = (v) => H - 20 - ((H - 34) * v) / 100;
+  const grid = [0, 50, 100].map((g) => `<line x1="${pad}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#23323F" stroke-dasharray="3 4"/><text x="${pad - 5}" y="${y(g) + 4}" fill="#5F7383" font-size="10" text-anchor="end">${g}%</text>`).join('');
+  let out = '';
+  for (const ln of lines) {
+    const pts = days.map((d, i) => [i, ln.get(d)]).filter((p) => p[1] !== null && p[1] !== undefined);
+    if (!pts.length) continue;
+    if (pts.length > 1) out += `<polyline fill="none" stroke="${ln.color}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(([i, v]) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>`;
+    out += pts.map(([i, v]) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="${ln.color}"><title>${esc(days[i].day)} · ${esc(ln.label)}: ${Math.round(v)}%</title></circle>`).join('');
+  }
+  const labels = days.map((d, i) => (i % Math.ceil(n / 10) === 0 ? `<text x="${x(i).toFixed(1)}" y="${H - 5}" fill="#5F7383" font-size="10" text-anchor="middle">${esc(String(d.day).slice(8, 10))}</text>` : '')).join('');
+  const legend = lines.map((ln) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ln.color};margin-right:5px"></i>${esc(ln.label)}</span>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${grid}${out}${labels}</svg><div class="row small muted" style="gap:14px;margin-top:4px">${legend}</div>`;
+}
+
+VIEW_FN.guard = async (el) => {
+  if (evalPoll) { clearTimeout(evalPoll); evalPoll = null; }
+  if (guardRefresh) { clearTimeout(guardRefresh); guardRefresh = null; }
+  const [s, m, ev] = await Promise.all([
+    api.rpc('qai_dash_settings'),
+    api.rpc('qai_dash_ai_metrics', { p_days: guardDays }).catch(() => null),
+    api.rpc('qai_dash_evals').catch(() => null),
+  ]);
+  const v = (k, d) => String(s[k] ?? d);
+  let custom = [];
+  try { custom = JSON.parse(v('ai_custom_providers', '[]')) || []; } catch (e) { custom = []; }
+  let rules = [];
+  try { rules = JSON.parse(v('guard_rules', '[]')) || []; } catch (e) { rules = []; }
+  const opt = (val, cur, label) => `<option value="${esc(val)}" ${val === cur ? 'selected' : ''}>${esc(label)}</option>`;
+  const provOpts = (cur, first) => first + opt('gemini', cur, t('prov_gemini')) + opt('claude', cur, t('prov_claude')) + opt('openai', cur, t('prov_openai'))
+    + custom.map((c) => opt('custom:' + c.id, cur, `${c.name} (${t('ai_yourService')})`)).join('');
+  const cases = (ev && ev.cases) || [];
+  const runs = (ev && ev.runs) || [];
+  const LANGS = ['om', 'en', 'am', 'so', 'ti', 'sid'];
+
+  // ---------- figures ----------
+  const R = (m && m.replies) || {}, cur = R.cur || {}, prev = R.prev || {};
+  const V = (m && m.reviews) || {}, rc = V.cur || {}, rp = V.prev || {};
+  const N = (x) => Number(x || 0);
+  const rate = (a, b) => (N(b) ? (100 * N(a)) / N(b) : null);
+  const days = (m && m.days) || guardDays;
+  const delta = (now, before, better, unit) => {
+    if (now === null || before === null || now === undefined || before === undefined) return `<div class="s">${esc(t('g_noPrev'))}</div>`;
+    const d = now - before;
+    if (Math.abs(d) < 0.05) return `<div class="s">= ${esc(t('g_vsPrev', { days }))}</div>`;
+    const good = better === 'down' ? d < 0 : d > 0;
+    const shown = unit === '$' ? `$${Math.abs(d).toFixed(2)}` : `${Math.abs(d).toFixed(1)}${unit === 's' ? ' s' : unit === '' ? '' : ' ' + t('g_pts')}`;
+    return `<div class="s"><b style="color:var(--${good ? 'em' : 'red'})">${d > 0 ? '▲' : '▼'} ${shown}</b> ${esc(t('g_vsPrev', { days }))}</div>`;
+  };
+  const kpi = (icon, label, value, sub, d, hl = '') => `<div class="kpi ${hl}"><div class="l">${icon} ${esc(label)}</div><div class="v">${value}</div>${sub ? `<div class="s">${sub}</div>` : ''}${d}</div>`;
+  const P = (x) => (x === null ? '—' : `${x.toFixed(1)}%`);
+  const fr = rate(rc.frustrated, rc.n), frP = rate(rp.frustrated, rp.n);
+  const co = rate(rc.correct, rc.checked), coP = rate(rp.correct, rp.checked);
+  const re = rate(rc.relevant, rc.n), reP = rate(rp.relevant, rp.n);
+  const aa = rate(rc.answered_all, rc.n), aaP = rate(rp.answered_all, rp.n);
+  const er = rate(cur.errors, cur.n), erP = rate(prev.errors, prev.n);
+  const caught = N(cur.fixed) + N(cur.blocked), caughtP = N(prev.fixed) + N(prev.blocked);
+  const ca = rate(caught, cur.checked), caP = rate(caughtP, prev.checked);
+  const sp = N(cur.n) ? N(cur.avg_ms) / 1000 : null, spP = N(prev.n) ? N(prev.avg_ms) / 1000 : null;
+  const sc = N(rc.n) ? N(rc.score) : null, scP = N(rp.n) ? N(rp.score) : null;
+  const costM = N(m && m.cost_month), costL = N(m && m.cost_last_month);
+  const chats = (a, b) => `${num(a)} / ${num(b)} ${esc(t('g_chats'))}`;
+  const series = (m && m.series) || [];
+  const reasons = (m && m.reasons) || [];
+  const flagged = (m && m.flagged) || [];
+  const catches = (m && m.catches) || [];
+  const ruleHits = Object.fromEntries(((m && m.rules) || []).map((x) => [String(x.rule), N(x.n)]));
+  const ruleText = (id) => { const r = rules.find((x) => String(x.id) === String(id)); return r ? r.text : `#${id}`; };
+  const MODE_IC = { chat: '💬', question: '📘', assign: '📝', solve: '🧮', explain: '📚', quiz: '🎯', essay: '✍️', plan: '🗓' };
+  const checkerOn = v('guard_check', 'true') !== 'false';
+
+  el.innerHTML = `
+    <div class="card"><div class="card-head"><h2>🛡 ${esc(t('g_title'))}</h2>
+      <div class="row" style="gap:6px">${[7, 30].map((d) => `<button type="button" class="btn sm ${d === guardDays ? 'primary' : ''}" data-days="${d}">${esc(t('g_days', { days: d }))}</button>`).join('')}</div></div>
+      <div class="hint">${esc(t('g_intro'))}</div>
+      <div class="row" style="gap:10px;margin-top:10px;flex-wrap:wrap">
+        <span class="badge ${checkerOn ? 'em' : ''}">🛡 ${esc(checkerOn ? t('g_checkerOn', { n: rules.filter((r) => r.on !== false).length }) : t('g_checkerOff'))}</span>
+        <span class="small muted">${esc(t('g_lastReview'))}: ${m && m.last_review ? dt(m.last_review) : '—'}</span>
+        <button type="button" class="btn sm" id="reviewNow">🔎 ${esc(t('g_reviewNow'))}</button>
+      </div>
+      ${m ? '' : `<div class="note" style="margin-top:10px">${esc(t('g_noSchema'))}</div>`}
+    </div>
+    <h3 style="margin:16px 2px 8px">📊 ${esc(t('g_quality'))} <span class="small muted">· ${esc(t('g_fromReviews', { n: num(rc.n) }))}</span></h3>
+    <div class="kpis">
+      ${kpi('😤', t('g_frustration'), P(fr), chats(rc.frustrated, rc.n), delta(fr, frP, 'down'), fr !== null && fr >= 15 ? 'alert' : '')}
+      ${kpi('✅', t('g_correct'), P(co), chats(rc.correct, rc.checked), delta(co, coP, 'up'), 'hl')}
+      ${kpi('🎯', t('g_relevant'), P(re), chats(rc.relevant, rc.n), delta(re, reP, 'up'))}
+      ${kpi('🧾', t('g_answeredAll'), P(aa), chats(rc.answered_all, rc.n), delta(aa, aaP, 'up'))}
+      ${kpi('⭐', t('g_score'), sc === null ? '—' : `${sc.toFixed(1)}<span class="small muted">/10</span>`, '', delta(sc, scP, 'up', ''))}
+    </div>
+    <h3 style="margin:16px 2px 8px">⚙️ ${esc(t('g_service'))} <span class="small muted">· ${esc(t('g_fromReplies', { n: num(cur.n), users: num(cur.users) }))}</span></h3>
+    <div class="kpis">
+      ${kpi('⚡', t('g_speed'), sp === null ? '—' : `${sp.toFixed(1)} s`, sp === null ? '' : esc(t('g_p90', { s: (N(cur.p90_ms) / 1000).toFixed(1) })), delta(sp, spP, 'down', 's'))}
+      ${kpi('⚠️', t('g_errors'), P(er), `${num(cur.errors)} / ${num(cur.n)} ${esc(t('g_answers'))}`, delta(er, erP, 'down'), er !== null && er >= 5 ? 'alert' : '')}
+      ${kpi('🛡', t('g_caught'), P(ca), `${num(cur.fixed)} ${esc(t('g_fixed'))} · ${num(cur.blocked)} ${esc(t('g_blocked'))}`, delta(ca, caP, 'down'))}
+      ${kpi('💵', t('g_cost'), `$${costM.toFixed(2)}`, esc(t('g_lastMonth', { cost: '$' + costL.toFixed(2) })), delta(costM, costL, 'down', '$'))}
+      ${kpi('💬', t('g_answersN'), num(cur.n), `${num(cur.users)} ${esc(t('g_students'))} · ${num(cur.photos)} 📷`, delta(N(cur.n), N(prev.n), 'up', ''))}
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h2>📈 ${esc(t('g_trend'))}</h2>${lineChart(series, [
+        { label: t('g_frustration'), color: '#FF6363', get: (d) => (N(d.reviews) ? (100 * N(d.frustrated)) / N(d.reviews) : null) },
+        { label: t('g_correct'), color: '#00C878', get: (d) => (N(d.checked) ? (100 * N(d.correct)) / N(d.checked) : null) },
+      ])}</div>
+      <div class="card"><h2>💬 ${esc(t('g_perDay'))}</h2>${barChart(series, [{ key: 'replies', label: t('g_answersN'), color: '#5AA9FF' }, { key: 'caught', label: t('g_caught'), color: '#F5B942' }, { key: 'errors', label: t('g_errors'), color: '#FF6363' }])}</div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><h2>🤔 ${esc(t('g_reasons'))}</h2>${reasons.length ? hbars(reasons.map((x) => [t('reason_' + x.reason), N(x.n)])) : `<div class="small muted">${esc(t('g_noReasons'))}</div>`}</div>
+      <div class="card"><h2>🚩 ${esc(t('g_flagged'))}</h2><div class="list">${flagged.map((x) => `
+        <div class="item"><div class="main"><div class="title">${MODE_IC[x.mode] || '💬'} ${esc(x.note || '—')}</div>
+          <div class="meta">${x.frustrated ? `<span class="badge red">😤 ${esc(t('reason_' + x.reason))}</span>` : ''}${x.correct === false ? `<span class="badge red">✗ ${esc(t('g_wrong'))}</span>` : ''}<span>⭐ ${N(x.score)}/10</span><span>${dt(x.at)}</span></div></div></div>`).join('') || `<div class="small muted">${esc(t('g_noFlagged'))}</div>`}</div>
+        <div class="hint" style="margin-top:8px">🔒 ${esc(t('g_privacy'))}</div></div>
+    </div>
+
+    <form id="guardForm" class="card" style="margin-top:14px"><h2>🛡 ${esc(t('guard_title'))}</h2><div class="hint">${esc(t('g_guardIntro'))}</div>
+      <div class="switch"><input type="checkbox" id="guard_check" ${checkerOn ? 'checked' : ''}> <label for="guard_check">🤖🛡 ${esc(t('g_check'))}</label></div>
+      <div class="hint" style="margin-left:30px">${esc(t('g_checkHint'))}</div>
+      <div class="grid-form" style="margin-top:10px"><div><label class="f" for="guard_action">${esc(t('g_action'))}</label><select id="guard_action">${opt('fix', v('guard_action', 'fix'), t('g_actionFix'))}${opt('block', v('guard_action', 'fix'), t('g_actionBlock'))}</select></div></div>
+      <h3 style="margin-top:16px">📜 ${esc(t('g_rules'))}</h3><div class="hint">${esc(t('g_rulesHint'))}</div>
+      <div class="list" id="ruleList" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="ruleAdd">＋ ${esc(t('g_ruleAdd'))}</button></div>
+      <h3 style="margin-top:16px">🧠 ${esc(t('g_prompt'))}</h3>
+      <div class="switch"><input type="checkbox" id="guard_topic" ${v('guard_topic', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_topic">📚 ${esc(t('guard_topic'))}</label></div>
+      <div class="hint" style="margin-left:30px">${esc(t('guard_topic_hint'))}</div>
+      <div class="switch"><input type="checkbox" id="guard_cheating" ${v('guard_cheating', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_cheating">🚫 ${esc(t('guard_cheating'))}</label></div>
+      <div class="hint" style="margin-left:30px">${esc(t('guard_cheating_hint'))}</div>
+      <div class="row end" style="margin-top:12px"><button class="btn primary" id="guardSave">💾 ${esc(t('ai_save'))}</button></div>
+      <h3 style="margin-top:16px">🚧 ${esc(t('g_catches'))}</h3>
+      <div class="list" style="margin-top:8px">${catches.slice(0, 8).map((x) => `
+        <div class="item"><div class="main"><div class="title"><span class="badge ${x.action === 'blocked' ? 'red' : 'em'}">${esc(x.action === 'blocked' ? t('g_blocked1') : t('g_fixed1'))}</span> ${esc(x.why || '')}</div>
+          <div class="meta"><span title="${esc(x.rule ? ruleText(x.rule) : '')}">📜 ${esc(t('g_rule'))} ${x.rule ? '#' + esc(x.rule) + ': ' + esc(String(ruleText(x.rule)).slice(0, 48)) + (String(ruleText(x.rule)).length > 48 ? '…' : '') : '?'}</span><span>${dt(x.at)}</span></div></div></div>`).join('') || `<div class="small muted">${esc(t('g_noCatches'))}</div>`}</div>
+    </form>
+
+    <form id="judgeForm" class="card"><h2>⚖️ ${esc(t('g_judgeTitle'))}</h2><div class="hint">${esc(t('g_judgeIntro'))}</div>
+      <div class="grid-form" style="margin-top:12px">
+        <div><label class="f" for="ai_eval_provider">${esc(t('eval_judge'))}</label><select id="ai_eval_provider">${provOpts(v('ai_eval_provider', ''), opt('', v('ai_eval_provider', ''), t('eval_judge_same')))}</select></div>
+        <div><label class="f" for="ai_eval_model">${esc(t('eval_judge_model'))}</label><input id="ai_eval_model" maxlength="100" placeholder="${esc(t('eval_default'))}" value="${esc(v('ai_eval_model', ''))}"></div>
+        <div><label class="f" for="ai_eval_pass">${esc(t('eval_pass'))}</label><input id="ai_eval_pass" type="number" min="1" max="10" step="1" value="${esc(v('ai_eval_pass', '7'))}"></div>
+        <div><label class="f" for="review_sample">${esc(t('g_sample'))}</label><input id="review_sample" type="number" min="1" max="200" step="1" value="${esc(v('review_sample', '30'))}"></div>
+        <div><label class="f" for="ai_cost_in">${esc(t('g_costIn'))}</label><input id="ai_cost_in" inputmode="decimal" value="${esc(v('ai_cost_in', '0'))}"></div>
+        <div><label class="f" for="ai_cost_out">${esc(t('g_costOut'))}</label><input id="ai_cost_out" inputmode="decimal" value="${esc(v('ai_cost_out', '0'))}"></div>
+      </div>
+      <div class="switch"><input type="checkbox" id="review_daily" ${v('review_daily', 'true') !== 'false' ? 'checked' : ''}> <label for="review_daily">🌙 ${esc(t('g_daily'))}</label></div>
+      <div class="hint">${esc(t('g_costHint'))}</div>
+      <div class="row end" style="margin-top:12px"><button class="btn primary" id="judgeSave">💾 ${esc(t('ai_save'))}</button></div>
+    </form>
+
+    <div class="card" id="evalCard"><h2>📏 ${esc(t('eval_title'))}</h2><div class="hint">${esc(t('eval_intro'))}</div>
+      <div class="row end" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn primary" id="evalRun">▶ ${esc(t('eval_run'))}</button></div>
+      <div id="evalBox"></div>
+      <h3 style="margin-top:18px">📝 ${esc(t('eval_cases'))} <span class="small muted">(${cases.filter((c) => c.active).length}/${cases.length} ${esc(t('eval_active'))})</span></h3>
+      <div class="list" style="margin-top:8px">${cases.map((c) => `
+        <div class="item"><div class="main"><div class="title">${c.active ? '' : `<span class="badge">${esc(t('eval_off'))}</span> `}${esc(c.question)}</div>
+          <div class="meta"><span class="badge">${esc(c.lang)}</span><span>✓ ${esc(c.criteria || t('eval_noCriteria'))}</span></div></div>
+          <div class="acts"><button class="btn sm" data-evedit="${c.id}">✏️ ${esc(t('edit'))}</button><button class="btn sm danger" data-evdel="${c.id}">🗑</button></div></div>`).join('') || `<div class="small muted">${esc(t('eval_noCases'))}</div>`}</div>
+      <div class="row end" style="margin-top:10px"><button class="btn" id="evalAdd">＋ ${esc(t('eval_add'))}</button></div>
+    </div>`;
+
+  $$('[data-days]', el).forEach((b) => (b.onclick = () => { guardDays = Number(b.dataset.days); render(); }));
+  $('#reviewNow').onclick = async (e) => {
+    await busy(e.currentTarget, async () => {
+      try {
+        await api.rpc('qai_dash_review_now');
+        toast(t('g_reviewStarted'));
+        guardRefresh = setTimeout(() => { if (state.view === 'guard') render(); }, 45000);
+      } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+  const saveSettings = async (btn, p) => {
+    if (!Object.keys(p).length) { toast(t('noChanges')); return; }
+    await busy(btn, async () => {
+      try { await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+
+  // Guardrail rules: on/off, text, remove, add
+  const ruleRow = (r) => `
+    <div class="item" data-rule="${esc(r.id)}" style="display:block"><div class="row" style="gap:8px;align-items:center"><input type="checkbox" data-ron ${r.on !== false ? 'checked' : ''} aria-label="${esc(t('g_ruleOn'))}"><b>#${esc(r.id)}</b>
+        ${ruleHits[String(r.id)] ? `<span class="badge red">🚧 ${esc(t('g_hits', { n: ruleHits[String(r.id)] }))}</span>` : ''}
+        <button type="button" class="btn sm danger" data-rdel aria-label="${esc(t('remove'))}" style="margin-left:auto">🗑</button></div>
+      <textarea data-rtext maxlength="300" rows="3" style="margin-top:6px;width:100%">${esc(r.text || '')}</textarea></div>`;
+  const list = $('#ruleList');
+  list.innerHTML = rules.map(ruleRow).join('') || `<div class="small muted" id="noRules">${esc(t('g_noRules'))}</div>`;
+  const wireRules = () => $$('[data-rdel]', list).forEach((b) => (b.onclick = () => { b.closest('[data-rule]').remove(); }));
+  wireRules();
+  $('#ruleAdd').onclick = () => {
+    const ids = $$('[data-rule]', list).map((r) => Number(r.dataset.rule));
+    const id = Math.max(0, ...ids, ...rules.map((r) => Number(r.id))) + 1;
+    const nr = $('#noRules'); if (nr) nr.remove();
+    list.insertAdjacentHTML('beforeend', ruleRow({ id, on: true, text: '' }));
+    wireRules();
+    $('[data-rule="' + id + '"] textarea', list).focus();
+  };
+  $('#guardForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const p = {};
+    for (const k of ['guard_check', 'guard_topic', 'guard_cheating']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
+    if ($('#guard_action').value !== v('guard_action', 'fix')) p.guard_action = $('#guard_action').value;
+    const now = $$('[data-rule]', list).map((r) => ({ id: Number(r.dataset.rule), on: $('[data-ron]', r).checked, text: $('[data-rtext]', r).value.trim() }));
+    if (now.some((r) => r.text.length < 3)) { toast(t('g_ruleShort'), true); return; }
+    if (JSON.stringify(now) !== JSON.stringify(rules.map((r) => ({ id: Number(r.id), on: r.on !== false, text: String(r.text || '').trim() })))) p.guard_rules = JSON.stringify(now);
+    await saveSettings($('#guardSave'), p);
+  };
+  $('#judgeForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const p = {};
+    for (const [k, d] of Object.entries({ ai_eval_provider: '', ai_eval_model: '', ai_eval_pass: '7', review_sample: '30', ai_cost_in: '0', ai_cost_out: '0' })) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
+    const daily = $('#review_daily').checked ? 'true' : 'false'; if (daily !== v('review_daily', 'true')) p.review_daily = daily;
+    await saveSettings($('#judgeSave'), p);
+  };
+
   // Evals: test questions
   const editCase = (c) => {
     const body = `
@@ -1853,7 +2290,7 @@ VIEW_FN.ai = async (el) => {
   }));
 
   // Evals: a run and its results (refreshed every few seconds while it runs)
-  const scoreBadge = (sc, pass) => `<span class="badge ${sc >= pass ? 'em' : 'red'}">${sc}/10</span>`;
+  const scoreBadge = (sc2, pass) => `<span class="badge ${sc2 >= pass ? 'em' : 'red'}">${sc2}/10</span>`;
   const showRun = async (id) => {
     const box = $('#evalBox');
     if (!box) return;
@@ -1863,12 +2300,12 @@ VIEW_FN.ai = async (el) => {
     if (!r || !document.body.contains(box)) return;
     const pass = Number(r.pass_mark || 7);
     const avg = r.done ? (Number(r.score_sum) / Number(r.done)).toFixed(1) : '—';
-    const pct = r.done ? Math.round((100 * Number(r.passed)) / Number(r.done)) : 0;
+    const pc = r.done ? Math.round((100 * Number(r.passed)) / Number(r.done)) : 0;
     const stLabel = r.status === 'running' ? `<span class="badge">⏳ ${esc(t('eval_running', { done: r.done, total: r.total }))}</span>`
       : r.status === 'done' ? `<span class="badge em">✓ ${esc(t('eval_done'))}</span>` : `<span class="badge red">${esc(t('error'))}: ${esc(r.error || '')}</span>`;
     box.innerHTML = `
       <div class="item" style="margin-top:12px"><div class="main"><div class="title">#${r.id} ${stLabel}</div>
-        <div class="meta"><span>${esc(t('eval_avg'))}: <b>${avg}</b>/10</span><span>${esc(t('eval_passed'))}: <b>${r.passed}/${r.done}</b> (${pct}%)</span><span>${esc(t('eval_passMark'))}: ${pass}</span></div>
+        <div class="meta"><span>${esc(t('eval_avg'))}: <b>${avg}</b>/10</span><span>${esc(t('eval_passed'))}: <b>${r.passed}/${r.done}</b> (${pc}%)</span><span>${esc(t('eval_passMark'))}: ${pass}</span></div>
         <div class="meta"><span>VYREXIS: ${esc(r.provider ? `${r.provider} · ${r.model}` : '…')}</span><span>${esc(t('eval_judge'))}: ${esc(r.judge || '…')}</span><span>${dday(r.started_at)}</span></div></div></div>
       <div class="list" style="margin-top:8px">${(r.results || []).map((x) => `
         <div class="item"><div class="main"><div class="title">${scoreBadge(Number(x.score), pass)} ${esc(x.question)}</div>
@@ -1876,7 +2313,7 @@ VIEW_FN.ai = async (el) => {
           <details style="margin-top:6px"><summary class="small muted">${esc(t('eval_answer'))}</summary><div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(x.answer || '—')}</div></details></div></div>`).join('')}</div>
       ${runs.length > 1 ? `<div class="small muted" style="margin-top:10px">${esc(t('eval_history'))}: ${runs.map((h) => `<button type="button" class="btn sm ${h.id === r.id ? 'primary' : ''}" data-run="${h.id}">#${h.id} · ${h.done ? (Number(h.score_sum) / Number(h.done)).toFixed(1) : '—'}</button>`).join(' ')}</div>` : ''}`;
     $$('[data-run]', box).forEach((b) => (b.onclick = () => showRun(Number(b.dataset.run))));
-    if (r.status === 'running' && state.view === 'ai') evalPoll = setTimeout(() => showRun(id), 3000);
+    if (r.status === 'running' && state.view === 'guard') evalPoll = setTimeout(() => showRun(id), 3000);
   };
   showRun(runs[0] && runs[0].id);
   $('#evalRun').onclick = async (e) => {
@@ -1889,23 +2326,6 @@ VIEW_FN.ai = async (el) => {
         if (evalPoll) clearTimeout(evalPoll);
         showRun(r && r.run_id);
       } catch (er) { toast(errMsg(er), true); }
-    });
-  };
-
-  $('#aiTestForm').onsubmit = async (e) => {
-    e.preventDefault();
-    await busy($('#aiTestBtn'), async () => {
-      $('#aiTestState').textContent = t('waiting');
-      $('#aiTestOut').textContent = '';
-      try {
-        const r = await api.rpc('qai_dash_ai_test', { p_prompt: $('#aiTestPrompt').value.trim() });
-        const res = await waitForBot(r && r.request_id, 60000);
-        if (!res) { $('#aiTestState').textContent = t('noAnswer'); return; }
-        const b = res.body || {};
-        if (!b.ok) { $('#aiTestState').innerHTML = `<span class="red">${esc(t('error'))}: ${esc(b.error || res.error || res.status)}</span>`; return; }
-        $('#aiTestState').textContent = t('ai_test_took', { provider: b.provider, model: b.model, ms: b.ms });
-        $('#aiTestOut').textContent = b.reply;
-      } catch (er) { $('#aiTestState').textContent = errMsg(er); }
     });
   };
 };
