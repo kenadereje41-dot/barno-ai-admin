@@ -293,6 +293,9 @@ const I18N = {
     ai_sec_settings: "Qindaa'ina",
     ai_name: "Maqaa",
     ai_provider: "Tajaajila AI",
+    ai_backup: "Tajaajila bakka bu'aa (backup)",
+    ai_backup_none: "Hin jiru",
+    ai_backup_hint: "Yeroo tajaajilli guddaan baay'ee qabame ykn quota free xumure (429, 503), gaaffii barreeffamaa kana deebisa (fkn Groq). Suuraan tajaajila guddaa qofaan deebi'a.",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -525,6 +528,9 @@ const I18N = {
     ai_sec_settings: "Settings",
     ai_name: "Name",
     ai_provider: "AI service",
+    ai_backup: "Backup service",
+    ai_backup_none: "None",
+    ai_backup_hint: "When the main service is busy or out of free quota (429, 503), this one answers text questions (for example Groq). Photos go to the main service only.",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -937,6 +943,9 @@ const I18N = {
     ai_sec_settings: "ቅንብሮች",
     ai_name: "ስም",
     ai_provider: "የAI አገልግሎት",
+    ai_backup: "ተተኪ አገልግሎት (backup)",
+    ai_backup_none: "የለም",
+    ai_backup_hint: "ዋናው አገልግሎት ሲጨናነቅ ወይም ነጻ ኮታው ሲያልቅ (429, 503) ይህኛው የጽሑፍ ጥያቄዎችን ይመልሳል (ለምሳሌ Groq)። ፎቶዎች ወደ ዋናው አገልግሎት ብቻ ይሄዳሉ።",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -1931,7 +1940,8 @@ VIEW_FN.ai = async (el) => {
       <div class="grid-form" style="margin-top:12px">
         <div><label class="f" for="ai_name">${esc(t('ai_name'))}</label><input id="ai_name" maxlength="40" value="${esc(v('ai_name', 'VYREXIS'))}"></div>
         <div><label class="f" for="ai_provider">${esc(t('ai_provider'))}</label><select id="ai_provider">${provOpts(prov, opt('auto', prov, t('prov_auto')))}</select></div>
-        <div><label class="f" for="ai_model">${esc(t('ai_model'))}</label><input id="ai_model" maxlength="100" list="aiModels" placeholder="${esc(defModel(using) || 'gemini-3.5-flash')}" value="${esc(v('ai_model', ''))}"><datalist id="aiModels"><option value="gemini-3.5-flash"><option value="gemini-3.1-flash-lite"><option value="gemini-2.5-flash"><option value="claude-haiku-5-5"><option value="claude-sonnet-5-5">${custom.map((c) => `<option value="${esc(c.model)}">`).join('')}</datalist><div class="hint">${esc(t('ai_model_hint'))}</div></div>
+        <div><label class="f" for="ai_backup_provider">${esc(t('ai_backup'))}</label><select id="ai_backup_provider">${provOpts(v('ai_backup_provider', ''), opt('', v('ai_backup_provider', ''), t('ai_backup_none')))}</select><div class="hint">${esc(t('ai_backup_hint'))}</div></div>
+        <div><label class="f" for="ai_model">${esc(t('ai_model'))}</label><input id="ai_model" maxlength="100" list="aiModels" placeholder="${esc(defModel(using) || 'gemini-3.5-flash')}" value="${esc(v('ai_model', ''))}"><datalist id="aiModels"><option value="gemini-3.5-flash"><option value="gemini-3.5-flash-lite"><option value="gemini-3.1-flash-lite"><option value="claude-haiku-5-5"><option value="claude-sonnet-5-5">${custom.map((c) => `<option value="${esc(c.model)}">`).join('')}</datalist><div class="hint">${esc(t('ai_model_hint'))}</div></div>
         <div><label class="f" for="ai_base_url">${esc(t('ai_base_url'))}</label><input id="ai_base_url" maxlength="200" placeholder="https://api.openai.com/v1" value="${esc(v('ai_base_url', ''))}"><div class="hint">${esc(t('ai_base_url_hint'))}</div></div>
         <div><label class="f" for="ai_style">${esc(t('ai_style'))}</label><select id="ai_style">${opt('full', v('ai_style', 'full'), t('style_full'))}${opt('guide', v('ai_style', 'full'), t('style_guide'))}</select></div>
         <div><label class="f" for="ai_length">${esc(t('ai_length'))}</label><select id="ai_length">${opt('short', v('ai_length', 'normal'), t('len_short'))}${opt('normal', v('ai_length', 'normal'), t('len_normal'))}${opt('long', v('ai_length', 'normal'), t('len_long'))}</select></div>
@@ -1976,7 +1986,7 @@ VIEW_FN.ai = async (el) => {
   };
   $('#aiForm').onsubmit = async (e) => {
     e.preventDefault();
-    const fields = { ai_name: 'VYREXIS', ai_provider: 'auto', ai_model: '', ai_base_url: '', ai_style: 'full', ai_length: 'normal', ai_daily: '20', ai_memory: '8', ai_instructions: '', ai_animation: DEFAULT_ANIMATION };
+    const fields = { ai_name: 'VYREXIS', ai_provider: 'auto', ai_backup_provider: '', ai_model: '', ai_base_url: '', ai_style: 'full', ai_length: 'normal', ai_daily: '20', ai_memory: '8', ai_instructions: '', ai_animation: DEFAULT_ANIMATION };
     const p = {};
     for (const [k, d] of Object.entries(fields)) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
     for (const k of ['ai_enabled', 'ai_photos']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
