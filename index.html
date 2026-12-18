@@ -293,7 +293,6 @@ const I18N = {
     ai_sec_settings: "Qindaa'ina",
     ai_name: "Maqaa",
     ai_provider: "Tajaajila AI",
-    prov_auto: "Ofumaan (tajaajila key qabu kan jalqabaa: Gemini, Claude, OpenAI-compatible)",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -331,6 +330,61 @@ const I18N = {
     ai_test_prompt: "Ati eenyu? Hima lamaan deebisi.",
     ai_test_btn: "Gaafadhu",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    pname_gemini: "Google Gemini",
+    pname_claude: "Anthropic Claude",
+    pname_openai: "OpenAI-compatible",
+    ai_yourService: "tajaajila kee",
+    ai_animation: "Animation fuula VYREXIS",
+    ai_animation_hint: "Teessoo GIF ykn MP4 kan barataan 🤖 VYREXIS yeroo tuqu argu (robot 'Hello' fi 'Ask VYREXIS' jedhu). Duwwaa = barreeffama qofa.",
+    guard_title: "Guardrails (seerota eegumsaa)",
+    guard_intro: "Seerota VYREXIS eeguu qabu. Sababa gaarii malee hin cufin. Seerota dabalataa qajeelfama dabalataa armaan olii keessatti barreessi.",
+    guard_topic: "Barnoota qofa",
+    guard_topic_hint: "Gaaffiin waan biraa (fiilmii, taphoota…) gara barnootaatti deebifama.",
+    guard_cheating: "Fakkeessuu qormaataa dhorki",
+    guard_cheating_hint: "VYREXIS qormaata dhugaa irratti hin gargaaru, waraqaa qormaataa dhugaa ykn bahe qaba jedhee gonkumaa hin dubbatu.",
+    svc_title: "Tajaajila AI kee",
+    svc_intro: "Tajaajila OpenAI-compatible kamiyyuu (APInex, OpenRouter, Groq, DeepSeek…) dabali: maqaa, teessoo API, model fi key dhaabbanni siif kenne. Achiin 'Tajaajila AI' jalatti filadhu.",
+    svc_none: "Ammaaf tajaajilli hin dabalamne.",
+    svc_add: "Tajaajila dabali",
+    svc_presets: "Qophaa'aa",
+    svc_name: "Maqaa",
+    svc_base: "Teessoo API (https://…/v1)",
+    svc_model: "Model",
+    svc_key: "API key (amma dirqama miti)",
+    svc_save: "Tajaajila olkaa'i",
+    svc_remove: "Haqi",
+    svc_need: "Maqaa, teessoo https:// fi model barreessi.",
+    svc_confirmRemove: "{name} fi key isaa haquu? VYREXIS yoo itti fayyadamaa jiraate, gara Automatic deebi'a.",
+    eval_title: "Evals: VYREXIS hammam gaarii dha?",
+    eval_intro: "Gaaffiiwwan qormaataa VYREXIS sirriitti deebisuu qabu. Jijjiirama hunda booda (tajaajila, model ykn seerota haaraa) hojjechiisi: VYREXIS tokkoon tokkoon isaa deebisa, AI abbaan murtii (judge) qabxii 1-10 sababa waliin kenna.",
+    eval_judge: "Judge (AI qabxii kennu)",
+    eval_judge_same: "Akkuma VYREXIS",
+    eval_judge_model: "Model judge",
+    eval_default: "durtii",
+    eval_pass: "Qabxii darbiinsaa (1-10)",
+    eval_run: "Evals hojjechiisi",
+    eval_cases: "Gaaffiiwwan qormaataa",
+    eval_active: "hojii irra",
+    eval_off: "Cufaa",
+    eval_noCriteria: "qulqullina waliigalaa",
+    eval_noCases: "Ammaaf gaaffiin qormaataa hin jiru.",
+    eval_add: "Gaaffii qormaataa dabali",
+    eval_question: "Gaaffii (akka barataan gaafatutti)",
+    eval_criteria: "Deebiin gaariin maal qabaachuu qaba",
+    eval_criteria_hint: "Fakkeenyaaf: deebii xumuraa sirrii x = 6 tarkaanfii ifaa waliin. Judge-n deebii kanaan madaala.",
+    eval_lang: "Afaan deebii",
+    eval_active1: "Yeroo hojjechiisu itti fayyadami",
+    eval_confirmDelete: "Gaaffii qormaataa kana haquu?",
+    eval_noRuns: "Ammaaf hin hojjechiifamne. 'Evals hojjechiisi' tuqi.",
+    eval_running: "Hojjechaa jira: {done}/{total}",
+    eval_done: "Xumurame",
+    eval_avg: "Giddugaleessa",
+    eval_passed: "Darbe",
+    eval_passMark: "Qabxii darbiinsaa",
+    eval_answer: "Deebii VYREXIS",
+    eval_history: "Kan duraanii",
+    eval_started: "Jalqabeera: bu'aan akkuma dhufeen asitti mul'ata.",
+    prov_auto: "Automatic (tajaajila key qabu isa jalqabaa: Gemini, Claude, OpenAI-compatible, achiin tajaajila kee)",
   },
   en: {
     madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
@@ -392,7 +446,6 @@ const I18N = {
     ai_sec_settings: "Settings",
     ai_name: "Name",
     ai_provider: "AI service",
-    prov_auto: "Automatic (the first service with a key: Gemini, Claude, OpenAI-compatible)",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -430,6 +483,61 @@ const I18N = {
     ai_test_prompt: "Who are you? Answer in two sentences.",
     ai_test_btn: "Ask",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    pname_gemini: "Google Gemini",
+    pname_claude: "Anthropic Claude",
+    pname_openai: "OpenAI-compatible",
+    ai_yourService: "your service",
+    ai_animation: "Animation on the VYREXIS page",
+    ai_animation_hint: "A GIF or MP4 web address shown when a student taps 🤖 VYREXIS (robot that says hello and Ask VYREXIS). Empty = text only.",
+    guard_title: "Guardrails",
+    guard_intro: "Rules VYREXIS must follow. Switch them off only for a good reason. Extra rules can go in the extra instructions above.",
+    guard_topic: "School topics only",
+    guard_topic_hint: "Questions about other things (films, games, gossip…) are kindly brought back to studying.",
+    guard_cheating: "No exam cheating",
+    guard_cheating_hint: "VYREXIS refuses to help during a real exam and never claims to have real or leaked exam papers.",
+    svc_title: "Your AI services",
+    svc_intro: "Add any OpenAI-compatible service (APInex, OpenRouter, Groq, DeepSeek…): its name, its API address, the model and the key the company gave you. Then choose it under AI service.",
+    svc_none: "No services added yet.",
+    svc_add: "Add a service",
+    svc_presets: "Ready-made",
+    svc_name: "Name",
+    svc_base: "API address (https://…/v1)",
+    svc_model: "Model",
+    svc_key: "API key (optional now)",
+    svc_save: "Save service",
+    svc_remove: "Remove",
+    svc_need: "Write a name, an https:// address and a model.",
+    svc_confirmRemove: "Remove {name} and its key? If VYREXIS uses it, it goes back to Automatic.",
+    eval_title: "Evals: how good is VYREXIS?",
+    eval_intro: "Test questions VYREXIS must answer well. Run them after every change (new service, model or rules): VYREXIS answers each one and an AI judge gives a score from 1 to 10 with a reason.",
+    eval_judge: "Judge (AI that scores)",
+    eval_judge_same: "Same as VYREXIS",
+    eval_judge_model: "Judge model",
+    eval_default: "default",
+    eval_pass: "Pass mark (1-10)",
+    eval_run: "Run evals",
+    eval_cases: "Test questions",
+    eval_active: "in use",
+    eval_off: "Off",
+    eval_noCriteria: "general quality",
+    eval_noCases: "No test questions yet.",
+    eval_add: "Add a test question",
+    eval_question: "Question (as a student would ask it)",
+    eval_criteria: "What a good answer needs",
+    eval_criteria_hint: "For example: correct final answer x = 6 with clear steps. The judge scores the answer against this.",
+    eval_lang: "Language of the answer",
+    eval_active1: "Use in runs",
+    eval_confirmDelete: "Delete this test question?",
+    eval_noRuns: "No runs yet. Press Run evals.",
+    eval_running: "Running: {done}/{total}",
+    eval_done: "Finished",
+    eval_avg: "Average",
+    eval_passed: "Passed",
+    eval_passMark: "Pass mark",
+    eval_answer: "VYREXIS's answer",
+    eval_history: "Earlier runs",
+    eval_started: "Started: the results appear here as they come in.",
+    prov_auto: "Automatic (the first service with a key: Gemini, Claude, OpenAI-compatible, then your services)",
   },
   am: {
     madeBy: "BARNO AI · <a href=\"https://t.me/kyvaren_labs\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">Made by <b>KYVAREN Labs PLC</b></a>",
@@ -671,7 +779,6 @@ const I18N = {
     ai_sec_settings: "ቅንብሮች",
     ai_name: "ስም",
     ai_provider: "የAI አገልግሎት",
-    prov_auto: "በራሱ (key ያለው የመጀመሪያው አገልግሎት፦ Gemini, Claude, OpenAI-compatible)",
     prov_gemini: "Google Gemini (free tier)",
     prov_claude: "Anthropic Claude",
     prov_openai: "OpenAI-compatible (OpenAI, Groq, OpenRouter, DeepSeek…)",
@@ -709,6 +816,61 @@ const I18N = {
     ai_test_prompt: "አንተ ማን ነህ? በሁለት ዓረፍተ ነገር መልስ።",
     ai_test_btn: "ጠይቅ",
     ai_test_took: "{provider} · {model} · {ms} ms",
+    pname_gemini: "Google Gemini",
+    pname_claude: "Anthropic Claude",
+    pname_openai: "OpenAI-compatible",
+    ai_yourService: "የእርስዎ አገልግሎት",
+    ai_animation: "በVYREXIS ገጽ ላይ ያለው አኒሜሽን",
+    ai_animation_hint: "ተማሪ 🤖 VYREXIS ሲነካ የሚታይ የGIF ወይም MP4 አድራሻ። ባዶ = ጽሑፍ ብቻ።",
+    guard_title: "Guardrails (የጥበቃ ህጎች)",
+    guard_intro: "VYREXIS መከተል ያለበት ህጎች። ያለ በቂ ምክንያት አያጥፏቸው። ተጨማሪ ህጎችን ከላይ ባለው ተጨማሪ መመሪያ ይጻፉ።",
+    guard_topic: "የትምህርት ርዕሶች ብቻ",
+    guard_topic_hint: "ስለ ሌሎች ነገሮች (ፊልም፣ ጨዋታ…) የሚጠየቁ ጥያቄዎች በትህትና ወደ ትምህርት ይመለሳሉ።",
+    guard_cheating: "የፈተና ኩረጃ አይፈቀድም",
+    guard_cheating_hint: "VYREXIS በእውነተኛ ፈተና ጊዜ አይረዳም፤ እውነተኛ ወይም የወጡ የፈተና ወረቀቶች አሉኝ አይልም።",
+    svc_title: "የእርስዎ የAI አገልግሎቶች",
+    svc_intro: "ማንኛውንም OpenAI-compatible አገልግሎት (APInex፣ OpenRouter፣ Groq፣ DeepSeek…) ያክሉ፦ ስም፣ የAPI አድራሻ፣ ሞዴል እና key። ከዚያ በ'AI አገልግሎት' ስር ይምረጡት።",
+    svc_none: "እስካሁን የተጨመረ አገልግሎት የለም።",
+    svc_add: "አገልግሎት ያክሉ",
+    svc_presets: "ዝግጁ",
+    svc_name: "ስም",
+    svc_base: "የAPI አድራሻ (https://…/v1)",
+    svc_model: "ሞዴል",
+    svc_key: "API key (አሁን ግዴታ አይደለም)",
+    svc_save: "አገልግሎቱን አስቀምጥ",
+    svc_remove: "አስወግድ",
+    svc_need: "ስም፣ https:// አድራሻ እና ሞዴል ይጻፉ።",
+    svc_confirmRemove: "{name} እና key ይወገዱ? VYREXIS እየተጠቀመበት ከሆነ ወደ Automatic ይመለሳል።",
+    eval_title: "Evals፦ VYREXIS ምን ያህል ጥሩ ነው?",
+    eval_intro: "VYREXIS በደንብ መመለስ ያለበት የሙከራ ጥያቄዎች። ከእያንዳንዱ ለውጥ በኋላ ያስኪዱ፦ VYREXIS ይመልሳል፣ AI ዳኛ ከ1 እስከ 10 ነጥብ ከምክንያት ጋር ይሰጣል።",
+    eval_judge: "ዳኛ (ነጥብ የሚሰጥ AI)",
+    eval_judge_same: "እንደ VYREXIS",
+    eval_judge_model: "የዳኛ ሞዴል",
+    eval_default: "ነባሪ",
+    eval_pass: "ማለፊያ ነጥብ (1-10)",
+    eval_run: "Evals አስኪድ",
+    eval_cases: "የሙከራ ጥያቄዎች",
+    eval_active: "በስራ ላይ",
+    eval_off: "ጠፍቷል",
+    eval_noCriteria: "አጠቃላይ ጥራት",
+    eval_noCases: "እስካሁን የሙከራ ጥያቄ የለም።",
+    eval_add: "የሙከራ ጥያቄ ያክሉ",
+    eval_question: "ጥያቄ (ተማሪ እንደሚጠይቀው)",
+    eval_criteria: "ጥሩ መልስ ምን ሊኖረው ይገባል",
+    eval_criteria_hint: "ለምሳሌ፦ ትክክለኛ የመጨረሻ መልስ x = 6 ከግልጽ ደረጃዎች ጋር።",
+    eval_lang: "የመልሱ ቋንቋ",
+    eval_active1: "በሙከራ ውስጥ ይጠቀሙ",
+    eval_confirmDelete: "ይህ የሙከራ ጥያቄ ይሰረዝ?",
+    eval_noRuns: "እስካሁን አልተሰራም። 'Evals አስኪድ' ይንኩ።",
+    eval_running: "በሂደት ላይ፦ {done}/{total}",
+    eval_done: "ተጠናቋል",
+    eval_avg: "አማካይ",
+    eval_passed: "ያለፉ",
+    eval_passMark: "ማለፊያ ነጥብ",
+    eval_answer: "የVYREXIS መልስ",
+    eval_history: "የቀድሞ",
+    eval_started: "ተጀምሯል፦ ውጤቶቹ ሲመጡ እዚህ ይታያሉ።",
+    prov_auto: "Automatic (key ያለው የመጀመሪያው አገልግሎት፦ Gemini, Claude, OpenAI-compatible, ከዚያ የእርስዎ አገልግሎቶች)",
   },
 };
 let UI = 'en';
@@ -1477,19 +1639,52 @@ const AI_KEYS = [
   ['anthropic_api_key', 'https://console.anthropic.com/settings/keys'],
   ['openai_api_key', 'https://console.groq.com/keys'],
 ];
+// Ready-made OpenAI-compatible services (the form is filled in; everything can still be changed).
+const AI_PRESETS = [
+  { name: 'APInex', base_url: 'https://api.apinex.bond/v1', model: 'gpt-6.1-sol', get: 'https://apinex.bond' },
+  { name: 'OpenRouter', base_url: 'https://openrouter.ai/api/v1', model: 'openrouter/auto', get: 'https://openrouter.ai/keys' },
+];
+const DEFAULT_ANIMATION = 'https://kenadereje41-dot.github.io/barno-ai-admin/vyrexis.gif';
+const slugId = (name, taken) => {
+  let base = String(name).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) || 'service';
+  let id = base, n = 2;
+  while (taken.includes(id)) id = `${base}_${n++}`;
+  return id;
+};
+let evalPoll = null;
+
 VIEW_FN.ai = async (el) => {
-  const [s, keys] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_secrets')]);
+  if (evalPoll) { clearTimeout(evalPoll); evalPoll = null; }
+  const [s, keys, ev] = await Promise.all([api.rpc('qai_dash_settings'), api.rpc('qai_dash_secrets'), api.rpc('qai_dash_evals').catch(() => null)]);
   const v = (k, d) => String(s[k] ?? d);
   const on = v('ai_enabled', 'true') !== 'false';
   const prov = v('ai_provider', 'auto');
+  let custom = [];
+  try { custom = JSON.parse(v('ai_custom_providers', '[]')) || []; } catch (e) { custom = []; }
   const hasKey = (k) => Boolean(keys && keys[k] && keys[k].set);
-  const keyFor = { gemini: 'gemini_api_key', claude: 'anthropic_api_key', openai: 'openai_api_key' };
-  const using = prov === 'auto' ? ['gemini', 'claude', 'openai'].find((x) => hasKey(keyFor[x])) : (hasKey(keyFor[prov]) ? prov : '');
-  const model = v('ai_model', '') || ({ gemini: 'gemini-3.5-flash', claude: 'claude-haiku-5-5', openai: '' }[using] || '');
+  const keyOf = (p) => ({ gemini: 'gemini_api_key', claude: 'anthropic_api_key', openai: 'openai_api_key' }[p] || (p.startsWith('custom:') ? `custom_${p.slice(7)}_api_key` : ''));
+  const allProv = ['gemini', 'claude', 'openai', ...custom.map((c) => 'custom:' + c.id)];
+  const nameOf = (p) => (p.startsWith('custom:') ? (custom.find((c) => 'custom:' + c.id === p) || {}).name || p : t('pname_' + p));
+  const using = prov === 'auto' ? allProv.find((p) => hasKey(keyOf(p))) : (allProv.includes(prov) && hasKey(keyOf(prov)) ? prov : (allProv.includes(prov) ? '' : allProv.find((p) => hasKey(keyOf(p)))));
+  const defModel = (p) => (p ? ({ gemini: 'gemini-3.5-flash', claude: 'claude-haiku-5-5', openai: '' }[p] ?? ((custom.find((c) => 'custom:' + c.id === p) || {}).model || '')) : '');
+  const model = v('ai_model', '') || defModel(using);
   const status = !on ? `<span class="badge">${esc(t('ai_offNow'))}</span>`
-    : using ? `<span class="badge em">✓ ${esc(t('ai_inUse', { provider: using, model: model || '?' }))}</span>`
+    : using ? `<span class="badge em">✓ ${esc(t('ai_inUse', { provider: nameOf(using), model: model || '?' }))}</span>`
     : `<span class="badge red">${esc(t('ai_none'))}</span>`;
-  const opt = (val, cur, label) => `<option value="${val}" ${val === cur ? 'selected' : ''}>${esc(label)}</option>`;
+  const opt = (val, cur, label) => `<option value="${esc(val)}" ${val === cur ? 'selected' : ''}>${esc(label)}</option>`;
+  const provOpts = (cur, first) => first + opt('gemini', cur, t('prov_gemini')) + opt('claude', cur, t('prov_claude')) + opt('openai', cur, t('prov_openai'))
+    + custom.map((c) => opt('custom:' + c.id, cur, `${c.name} (${t('ai_yourService')})`)).join('');
+  const anim = v('ai_animation', DEFAULT_ANIMATION);
+  const keyRow = (k, label, url, extra = '') => {
+    const st = (keys && keys[k]) || { set: false };
+    return `<div class="item"><div class="main"><div class="title">${label} ${st.set ? `<span class="badge em">${esc(t('key_set', { last4: st.last4 || '' }))}</span>` : `<span class="badge">${esc(t('key_notset'))}</span>`}</div>
+      <div class="meta">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">↗ ${esc(t('key_get'))}</a>` : ''}${extra}${st.updated_at ? `<span>${dday(st.updated_at)}</span>` : ''}</div>
+      <form class="row" data-keyform="${esc(k)}" style="margin-top:8px"><input class="grow" type="password" autocomplete="off" spellcheck="false" data-keyinput="${esc(k)}" placeholder="${esc(t('key_paste'))}"><button class="btn primary sm">${esc(t('key_save'))}</button>${st.set ? `<button type="button" class="btn sm danger" data-keyremove="${esc(k)}">${esc(t('key_remove'))}</button>` : ''}</form></div></div>`;
+  };
+  const cases = (ev && ev.cases) || [];
+  const runs = (ev && ev.runs) || [];
+  const LANGS = ['om', 'en', 'am', 'so', 'ti', 'sid'];
+
   el.innerHTML = `
     <div class="card"><h2>🤖 ${esc(t('ai_title'))}</h2><div class="hint">${esc(t('ai_intro'))}</div>
       <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:10px"><b>${esc(t('ai_status'))}:</b> <span id="aiStatus">${status}</span></div>
@@ -1498,8 +1693,8 @@ VIEW_FN.ai = async (el) => {
       <div class="switch"><input type="checkbox" id="ai_enabled" ${on ? 'checked' : ''}> <label for="ai_enabled">${esc(t('ai_on'))}</label></div>
       <div class="grid-form" style="margin-top:12px">
         <div><label class="f" for="ai_name">${esc(t('ai_name'))}</label><input id="ai_name" maxlength="40" value="${esc(v('ai_name', 'VYREXIS'))}"></div>
-        <div><label class="f" for="ai_provider">${esc(t('ai_provider'))}</label><select id="ai_provider">${opt('auto', prov, t('prov_auto'))}${opt('gemini', prov, t('prov_gemini'))}${opt('claude', prov, t('prov_claude'))}${opt('openai', prov, t('prov_openai'))}</select></div>
-        <div><label class="f" for="ai_model">${esc(t('ai_model'))}</label><input id="ai_model" maxlength="100" list="aiModels" placeholder="gemini-3.5-flash" value="${esc(v('ai_model', ''))}"><datalist id="aiModels"><option value="gemini-3.5-flash"><option value="gemini-3.1-flash-lite"><option value="gemini-2.5-flash"><option value="claude-haiku-5-5"><option value="claude-sonnet-5-5"></datalist><div class="hint">${esc(t('ai_model_hint'))}</div></div>
+        <div><label class="f" for="ai_provider">${esc(t('ai_provider'))}</label><select id="ai_provider">${provOpts(prov, opt('auto', prov, t('prov_auto')))}</select></div>
+        <div><label class="f" for="ai_model">${esc(t('ai_model'))}</label><input id="ai_model" maxlength="100" list="aiModels" placeholder="${esc(defModel(using) || 'gemini-3.5-flash')}" value="${esc(v('ai_model', ''))}"><datalist id="aiModels"><option value="gemini-3.5-flash"><option value="gemini-3.1-flash-lite"><option value="gemini-2.5-flash"><option value="claude-haiku-5-5"><option value="claude-sonnet-5-5">${custom.map((c) => `<option value="${esc(c.model)}">`).join('')}</datalist><div class="hint">${esc(t('ai_model_hint'))}</div></div>
         <div><label class="f" for="ai_base_url">${esc(t('ai_base_url'))}</label><input id="ai_base_url" maxlength="200" placeholder="https://api.openai.com/v1" value="${esc(v('ai_base_url', ''))}"><div class="hint">${esc(t('ai_base_url_hint'))}</div></div>
         <div><label class="f" for="ai_style">${esc(t('ai_style'))}</label><select id="ai_style">${opt('full', v('ai_style', 'full'), t('style_full'))}${opt('guide', v('ai_style', 'full'), t('style_guide'))}</select></div>
         <div><label class="f" for="ai_length">${esc(t('ai_length'))}</label><select id="ai_length">${opt('short', v('ai_length', 'normal'), t('len_short'))}${opt('normal', v('ai_length', 'normal'), t('len_normal'))}${opt('long', v('ai_length', 'normal'), t('len_long'))}</select></div>
@@ -1507,33 +1702,85 @@ VIEW_FN.ai = async (el) => {
         <div><label class="f" for="ai_memory">${esc(t('ai_memory'))}</label><input id="ai_memory" type="number" min="0" max="20" step="1" value="${esc(v('ai_memory', '8'))}"></div>
       </div>
       <div class="switch"><input type="checkbox" id="ai_photos" ${v('ai_photos', 'true') !== 'false' ? 'checked' : ''}> <label for="ai_photos">📷 ${esc(t('ai_photos'))}</label></div>
+      <label class="f" for="ai_animation" style="margin-top:12px">🎞 ${esc(t('ai_animation'))}</label>
+      <div class="row" style="gap:12px;align-items:flex-start;flex-wrap:wrap"><input class="grow" id="ai_animation" maxlength="500" placeholder="https://…/vyrexis.gif" value="${esc(anim)}">${anim ? `<img src="${esc(anim)}" alt="" style="width:160px;border-radius:10px;border:1px solid var(--line)">` : ''}</div>
+      <div class="hint">${esc(t('ai_animation_hint'))}</div>
       <label class="f" for="ai_instructions" style="margin-top:12px">${esc(t('ai_instructions'))}</label><textarea id="ai_instructions" maxlength="2000">${esc(v('ai_instructions', ''))}</textarea><div class="hint">${esc(t('ai_instructions_hint'))}</div>
       <div class="row end" style="margin-top:12px"><button class="btn primary" id="aiSave">💾 ${esc(t('ai_save'))}</button></div>
     </form>
+    <form id="guardForm" class="card"><h2>🛡 ${esc(t('guard_title'))}</h2><div class="hint">${esc(t('guard_intro'))}</div>
+      <div class="switch"><input type="checkbox" id="guard_topic" ${v('guard_topic', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_topic">📚 ${esc(t('guard_topic'))}</label></div>
+      <div class="hint" style="margin-left:30px">${esc(t('guard_topic_hint'))}</div>
+      <div class="switch"><input type="checkbox" id="guard_cheating" ${v('guard_cheating', 'true') !== 'false' ? 'checked' : ''}> <label for="guard_cheating">🚫 ${esc(t('guard_cheating'))}</label></div>
+      <div class="hint" style="margin-left:30px">${esc(t('guard_cheating_hint'))}</div>
+      <div class="row end" style="margin-top:12px"><button class="btn primary" id="guardSave">💾 ${esc(t('ai_save'))}</button></div>
+    </form>
     <div class="card"><h2>🔑 ${esc(t('ai_keys'))}</h2><div class="note">${esc(t('ai_keys_hint'))}</div>
-      <div class="list" style="margin-top:12px">${AI_KEYS.map(([k, url]) => {
-        const st = (keys && keys[k]) || { set: false };
-        return `<div class="item"><div class="main"><div class="title">${esc(t('key_' + k))} ${st.set ? `<span class="badge em">${esc(t('key_set', { last4: st.last4 || '' }))}</span>` : `<span class="badge">${esc(t('key_notset'))}</span>`}</div>
-          <div class="meta"><a href="${url}" target="_blank" rel="noopener">↗ ${esc(t('key_get'))}</a>${st.updated_at ? `<span>${dday(st.updated_at)}</span>` : ''}</div>
-          <form class="row" data-keyform="${k}" style="margin-top:8px"><input class="grow" type="password" autocomplete="off" spellcheck="false" data-keyinput="${k}" placeholder="${esc(t('key_paste'))}"><button class="btn primary sm">${esc(t('key_save'))}</button>${st.set ? `<button type="button" class="btn sm danger" data-keyremove="${k}">${esc(t('key_remove'))}</button>` : ''}</form></div></div>`;
-      }).join('')}</div>
+      <div class="list" style="margin-top:12px">${AI_KEYS.map(([k, url]) => keyRow(k, esc(t('key_' + k)), url)).join('')}</div>
+      <h3 style="margin-top:18px">🧩 ${esc(t('svc_title'))}</h3><div class="hint">${esc(t('svc_intro'))}</div>
+      <div class="list" style="margin-top:8px" id="svcList">${custom.length ? custom.map((c) => keyRow(`custom_${c.id}_api_key`, `<b>${esc(c.name)}</b> <span class="small muted mono">${esc(c.base_url)} · ${esc(c.model)}</span>`, '',
+        `<button type="button" class="btn sm" data-svcedit="${esc(c.id)}">✏️ ${esc(t('edit'))}</button><button type="button" class="btn sm danger" data-svcdel="${esc(c.id)}">🗑 ${esc(t('svc_remove'))}</button>`)).join('') : `<div class="small muted">${esc(t('svc_none'))}</div>`}</div>
+      <form id="svcForm" style="margin-top:14px"><h3>＋ ${esc(t('svc_add'))}</h3>
+        <div class="row" style="gap:6px;flex-wrap:wrap;margin:6px 0">${esc(t('svc_presets'))}: ${AI_PRESETS.map((p, i) => `<button type="button" class="btn sm" data-preset="${i}">${esc(p.name)}</button>`).join('')}</div>
+        <input type="hidden" id="svc_id">
+        <div class="grid-form">
+          <div><label class="f" for="svc_name">${esc(t('svc_name'))}</label><input id="svc_name" maxlength="40" placeholder="APInex"></div>
+          <div><label class="f" for="svc_base">${esc(t('svc_base'))}</label><input id="svc_base" maxlength="200" placeholder="https://api.example.com/v1"></div>
+          <div><label class="f" for="svc_model">${esc(t('svc_model'))}</label><input id="svc_model" maxlength="100" placeholder="model-name"></div>
+          <div><label class="f" for="svc_key">${esc(t('svc_key'))}</label><input id="svc_key" type="password" autocomplete="off" spellcheck="false" placeholder="${esc(t('key_paste'))}"></div>
+        </div>
+        <div class="hint" id="svcGet"></div>
+        <div class="row end" style="margin-top:10px;gap:8px"><button type="button" class="btn ghost hidden" id="svcCancel">${esc(t('cancel'))}</button><button class="btn primary" id="svcSave">💾 ${esc(t('svc_save'))}</button></div>
+      </form>
+    </div>
+    <div class="card" id="evalCard"><h2>📏 ${esc(t('eval_title'))}</h2><div class="hint">${esc(t('eval_intro'))}</div>
+      <form id="judgeForm" class="grid-form" style="margin-top:12px">
+        <div><label class="f" for="ai_eval_provider">${esc(t('eval_judge'))}</label><select id="ai_eval_provider">${provOpts(v('ai_eval_provider', ''), opt('', v('ai_eval_provider', ''), t('eval_judge_same')))}</select></div>
+        <div><label class="f" for="ai_eval_model">${esc(t('eval_judge_model'))}</label><input id="ai_eval_model" maxlength="100" list="aiModels" placeholder="${esc(t('eval_default'))}" value="${esc(v('ai_eval_model', ''))}"></div>
+        <div><label class="f" for="ai_eval_pass">${esc(t('eval_pass'))}</label><input id="ai_eval_pass" type="number" min="1" max="10" step="1" value="${esc(v('ai_eval_pass', '7'))}"></div>
+      </form>
+      <div class="row end" style="gap:8px;flex-wrap:wrap"><button class="btn" id="judgeSave" form="judgeForm">💾 ${esc(t('ai_save'))}</button><button type="button" class="btn primary" id="evalRun">▶ ${esc(t('eval_run'))}</button></div>
+      <div id="evalBox"></div>
+      <h3 style="margin-top:18px">📝 ${esc(t('eval_cases'))} <span class="small muted">(${cases.filter((c) => c.active).length}/${cases.length} ${esc(t('eval_active'))})</span></h3>
+      <div class="list" style="margin-top:8px">${cases.map((c) => `
+        <div class="item"><div class="main"><div class="title">${c.active ? '' : `<span class="badge">${esc(t('eval_off'))}</span> `}${esc(c.question)}</div>
+          <div class="meta"><span class="badge">${esc(c.lang)}</span><span>✓ ${esc(c.criteria || t('eval_noCriteria'))}</span></div></div>
+          <div class="acts"><button class="btn sm" data-evedit="${c.id}">✏️ ${esc(t('edit'))}</button><button class="btn sm danger" data-evdel="${c.id}">🗑</button></div></div>`).join('') || `<div class="small muted">${esc(t('eval_noCases'))}</div>`}</div>
+      <div class="row end" style="margin-top:10px"><button class="btn" id="evalAdd">＋ ${esc(t('eval_add'))}</button></div>
     </div>
     <div class="card"><h2>🧪 ${esc(t('ai_test'))}</h2><div class="hint">${esc(t('ai_test_hint'))}</div>
       <form class="row" id="aiTestForm" style="margin-top:12px"><input class="grow" id="aiTestPrompt" maxlength="500" value="${esc(t('ai_test_prompt'))}"><button class="btn" id="aiTestBtn">${esc(t('ai_test_btn'))}</button></form>
       <div class="small muted" id="aiTestState" style="margin-top:8px"></div><div id="aiTestOut" style="margin-top:8px;white-space:pre-wrap"></div>
     </div>`;
 
+  const saveSettings = async (btn, p, after = render) => {
+    if (!Object.keys(p).length) { toast(t('noChanges')); return; }
+    await busy(btn, async () => {
+      try { await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); after(); } catch (er) { toast(errMsg(er), true); }
+    });
+  };
   $('#aiForm').onsubmit = async (e) => {
     e.preventDefault();
-    const fields = { ai_name: 'VYREXIS', ai_provider: 'auto', ai_model: '', ai_base_url: '', ai_style: 'full', ai_length: 'normal', ai_daily: '20', ai_memory: '8', ai_instructions: '' };
+    const fields = { ai_name: 'VYREXIS', ai_provider: 'auto', ai_model: '', ai_base_url: '', ai_style: 'full', ai_length: 'normal', ai_daily: '20', ai_memory: '8', ai_instructions: '', ai_animation: DEFAULT_ANIMATION };
     const p = {};
     for (const [k, d] of Object.entries(fields)) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
     for (const k of ['ai_enabled', 'ai_photos']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
-    if (!Object.keys(p).length) { toast(t('noChanges')); return; }
-    await busy($('#aiSave'), async () => {
-      try { await api.rpc('qai_dash_save_settings', { p }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
-    });
+    await saveSettings($('#aiSave'), p);
   };
+  $('#guardForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const p = {};
+    for (const k of ['guard_topic', 'guard_cheating']) { const val = $('#' + k).checked ? 'true' : 'false'; if (val !== v(k, 'true')) p[k] = val; }
+    await saveSettings($('#guardSave'), p);
+  };
+  $('#judgeForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const p = {};
+    for (const [k, d] of Object.entries({ ai_eval_provider: '', ai_eval_model: '', ai_eval_pass: '7' })) { const val = $('#' + k).value.trim(); if (val !== v(k, d)) p[k] = val; }
+    await saveSettings($('#judgeSave'), p);
+  };
+
+  // API keys (built-in and added services)
   $$('[data-keyform]', el).forEach((f) => (f.onsubmit = async (e) => {
     e.preventDefault();
     const name = f.dataset.keyform, inp = $('[data-keyinput]', f), val = inp.value.trim();
@@ -1546,6 +1793,105 @@ VIEW_FN.ai = async (el) => {
     if (!(await ask(t('key_confirmRemove'), t('key_remove'), true))) return;
     try { await api.rpc('qai_dash_set_secret', { p_name: b.dataset.keyremove, p_value: '' }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
   }));
+
+  // Added services: presets, add, edit, remove
+  const fillSvc = (c, id = '') => {
+    $('#svc_id').value = id; $('#svc_name').value = c.name || ''; $('#svc_base').value = c.base_url || ''; $('#svc_model').value = c.model || '';
+    $('#svcGet').innerHTML = c.get ? `<a href="${esc(c.get)}" target="_blank" rel="noopener">↗ ${esc(t('key_get'))}: ${esc(c.get)}</a>` : '';
+    $('#svcCancel').classList.toggle('hidden', !id);
+    $('#svc_name').focus();
+  };
+  $$('[data-preset]', el).forEach((b) => (b.onclick = () => fillSvc(AI_PRESETS[Number(b.dataset.preset)])));
+  $$('[data-svcedit]', el).forEach((b) => (b.onclick = () => { const c = custom.find((x) => x.id === b.dataset.svcedit); if (c) { fillSvc(c, c.id); $('#svcForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }));
+  $('#svcCancel').onclick = () => fillSvc({});
+  $('#svcForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const name = $('#svc_name').value.trim(), base = $('#svc_base').value.trim().replace(/\/+$/, ''), mdl = $('#svc_model').value.trim(), key = $('#svc_key').value.trim();
+    const editing = $('#svc_id').value;
+    if (!name || !/^https:\/\/\S+$/.test(base) || !mdl) { toast(t('svc_need'), true); return; }
+    const id = editing || slugId(name, custom.map((c) => c.id));
+    const list = editing ? custom.map((c) => (c.id === editing ? { id, name, base_url: base, model: mdl } : c)) : [...custom, { id, name, base_url: base, model: mdl }];
+    await busy($('#svcSave'), async () => {
+      try {
+        await api.rpc('qai_dash_save_settings', { p: { ai_custom_providers: JSON.stringify(list) } });
+        if (key) await api.rpc('qai_dash_set_secret', { p_name: `custom_${id}_api_key`, p_value: key });
+        $('#svc_key').value = '';
+        toast(t('saved'));
+        render();
+      } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+  $$('[data-svcdel]', el).forEach((b) => (b.onclick = async () => {
+    const c = custom.find((x) => x.id === b.dataset.svcdel);
+    if (!c || !(await ask(t('svc_confirmRemove', { name: c.name }), t('svc_remove'), true))) return;
+    try { await api.rpc('qai_dash_save_settings', { p: { ai_custom_providers: JSON.stringify(custom.filter((x) => x.id !== c.id)) } }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+  }));
+
+  // Evals: test questions
+  const editCase = (c) => {
+    const body = `
+      <label class="f" for="ev_q">${esc(t('eval_question'))}</label><textarea id="ev_q" maxlength="2000">${esc(c ? c.question : '')}</textarea>
+      <label class="f" for="ev_c">${esc(t('eval_criteria'))}</label><textarea id="ev_c" maxlength="1000">${esc(c ? c.criteria : '')}</textarea><div class="hint">${esc(t('eval_criteria_hint'))}</div>
+      <div class="grid-form"><div><label class="f" for="ev_l">${esc(t('eval_lang'))}</label><select id="ev_l">${LANGS.map((l) => opt(l, c ? c.lang : 'en', l)).join('')}</select></div></div>
+      <div class="switch"><input type="checkbox" id="ev_a" ${!c || c.active ? 'checked' : ''}> <label for="ev_a">${esc(t('eval_active1'))}</label></div>`;
+    modal.open(c ? `${t('edit')} #${c.id}` : t('eval_add'), body, [
+      { label: t('cancel'), cls: 'ghost', onClick: () => modal.close() },
+      { label: t('save'), cls: 'primary', onClick: async (e) => {
+        const p = { question: $('#ev_q').value.trim(), criteria: $('#ev_c').value.trim(), lang: $('#ev_l').value, active: $('#ev_a').checked };
+        if (c) p.id = c.id;
+        await busy(e.currentTarget, async () => {
+          try { await api.rpc('qai_dash_save_eval', { p }); modal.close(); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+        });
+      } },
+    ]);
+  };
+  $('#evalAdd').onclick = () => editCase(null);
+  $$('[data-evedit]', el).forEach((b) => (b.onclick = () => editCase(cases.find((c) => String(c.id) === b.dataset.evedit))));
+  $$('[data-evdel]', el).forEach((b) => (b.onclick = async () => {
+    if (!(await ask(t('eval_confirmDelete'), t('remove'), true))) return;
+    try { await api.rpc('qai_dash_delete_eval', { p_id: Number(b.dataset.evdel) }); toast(t('saved')); render(); } catch (er) { toast(errMsg(er), true); }
+  }));
+
+  // Evals: a run and its results (refreshed every few seconds while it runs)
+  const scoreBadge = (sc, pass) => `<span class="badge ${sc >= pass ? 'em' : 'red'}">${sc}/10</span>`;
+  const showRun = async (id) => {
+    const box = $('#evalBox');
+    if (!box) return;
+    if (!id) { box.innerHTML = `<div class="small muted" style="margin-top:12px">${esc(t('eval_noRuns'))}</div>`; return; }
+    let r;
+    try { r = await api.rpc('qai_dash_eval_run', { p_id: id }); } catch (er) { box.innerHTML = `<div class="red">${esc(errMsg(er))}</div>`; return; }
+    if (!r || !document.body.contains(box)) return;
+    const pass = Number(r.pass_mark || 7);
+    const avg = r.done ? (Number(r.score_sum) / Number(r.done)).toFixed(1) : '—';
+    const pct = r.done ? Math.round((100 * Number(r.passed)) / Number(r.done)) : 0;
+    const stLabel = r.status === 'running' ? `<span class="badge">⏳ ${esc(t('eval_running', { done: r.done, total: r.total }))}</span>`
+      : r.status === 'done' ? `<span class="badge em">✓ ${esc(t('eval_done'))}</span>` : `<span class="badge red">${esc(t('error'))}: ${esc(r.error || '')}</span>`;
+    box.innerHTML = `
+      <div class="item" style="margin-top:12px"><div class="main"><div class="title">#${r.id} ${stLabel}</div>
+        <div class="meta"><span>${esc(t('eval_avg'))}: <b>${avg}</b>/10</span><span>${esc(t('eval_passed'))}: <b>${r.passed}/${r.done}</b> (${pct}%)</span><span>${esc(t('eval_passMark'))}: ${pass}</span></div>
+        <div class="meta"><span>VYREXIS: ${esc(r.provider ? `${r.provider} · ${r.model}` : '…')}</span><span>${esc(t('eval_judge'))}: ${esc(r.judge || '…')}</span><span>${dday(r.started_at)}</span></div></div></div>
+      <div class="list" style="margin-top:8px">${(r.results || []).map((x) => `
+        <div class="item"><div class="main"><div class="title">${scoreBadge(Number(x.score), pass)} ${esc(x.question)}</div>
+          <div class="meta"><span class="badge">${esc(x.lang)}</span><span>${esc(x.reason)}</span><span>${(Number(x.ms) / 1000).toFixed(1)} s</span></div>
+          <details style="margin-top:6px"><summary class="small muted">${esc(t('eval_answer'))}</summary><div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(x.answer || '—')}</div></details></div></div>`).join('')}</div>
+      ${runs.length > 1 ? `<div class="small muted" style="margin-top:10px">${esc(t('eval_history'))}: ${runs.map((h) => `<button type="button" class="btn sm ${h.id === r.id ? 'primary' : ''}" data-run="${h.id}">#${h.id} · ${h.done ? (Number(h.score_sum) / Number(h.done)).toFixed(1) : '—'}</button>`).join(' ')}</div>` : ''}`;
+    $$('[data-run]', box).forEach((b) => (b.onclick = () => showRun(Number(b.dataset.run))));
+    if (r.status === 'running' && state.view === 'ai') evalPoll = setTimeout(() => showRun(id), 3000);
+  };
+  showRun(runs[0] && runs[0].id);
+  $('#evalRun').onclick = async (e) => {
+    await busy(e.currentTarget, async () => {
+      try {
+        const r = await api.rpc('qai_dash_run_evals');
+        toast(t('eval_started'));
+        const fresh = await api.rpc('qai_dash_evals');
+        runs.splice(0, runs.length, ...((fresh && fresh.runs) || []));
+        if (evalPoll) clearTimeout(evalPoll);
+        showRun(r && r.run_id);
+      } catch (er) { toast(errMsg(er), true); }
+    });
+  };
+
   $('#aiTestForm').onsubmit = async (e) => {
     e.preventDefault();
     await busy($('#aiTestBtn'), async () => {
