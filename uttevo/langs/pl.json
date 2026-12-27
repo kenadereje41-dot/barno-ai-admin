@@ -1,0 +1,34 @@
+{
+ "lang": {
+  "name": "Polski",
+  "iso": "pol",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Dzień dobry, jak się spało?",
+  "Na targu można kupić świeże warzywa.",
+  "Proszę mówić powoli, trudno mi zrozumieć.",
+  "Autobus odjeżdża z dworca o wpół do ósmej.",
+  "Mój brat mieszka w małym mieście nad rzeką.",
+  "Całą noc mocno padało, ale teraz niebo jest czyste.",
+  "Ile to kosztuje?",
+  "Proszę brać to lekarstwo dwa razy dziennie po jedzeniu.",
+  "Dzieci codziennie rano idą razem do szkoły.",
+  "Przepraszam za dzisiejsze spóźnienie.",
+  "Każdy człowiek ma prawo do nauki.",
+  "Każdy człowiek ma prawo do posiadania obywatelstwa.",
+  "Każdy człowiek ma prawo do życia, wolności i bezpieczeństwa swej osoby.",
+  "Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.",
+  "Wszyscy są równi wobec prawa i mają prawo, bez jakiejkolwiek różnicy, do jednakowej ochrony prawnej.",
+  "Każdy człowiek, zarówno sam jak i wespół z innymi, ma prawo do posiadania własności.",
+  "Każdy człowiek ma prawo spokojnego zgromadzania i stowarzyszania się.",
+  "Nikogo nie można zmuszać do należenia do jakiegoś stowarzyszenia.",
+  "Każdy człowiek ma prawo do uznawania wszędzie jego osobowości prawnej.",
+  "Nikogo nie wolno samowolnie aresztować, zatrzymać lub wygnać z kraju.",
+  "Każdy człowiek ma prawo swobodnego poruszania się i wyboru miejsca zamieszkania w granicach każdego Państwa.",
+  "Każdy człowiek, bez względu na jakiekolwiek różnice, ma prawo do równej płacy za równą pracę."
+ ]
+}

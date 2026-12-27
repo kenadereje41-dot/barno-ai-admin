@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Ikinyarwanda",
+  "iso": "kin",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Umuntu wese agomba kurerwa na guhabwa ku busa inyigisho zose z'amashuli yambere.",
+  "Buli muntu agomba kwitilirwa igihugu cye kavukire.",
+  "Umuntu wese agomba kubaho, gushyira akizana no kutarengana.",
+  "Abantu bose bavuka aliko bakwiye agaciro no kwubahwa kimwe.",
+  "Umuntu wese afite ububasha bwo kugira icyo yitungira, ukwe kwa yenyine cyanga se afatanije n'abandi.",
+  "Abantu bashobora guterana na kwiremamo amashyaka mu mahoro.",
+  "Nta muntu ukwiye guhatirwa kwinjira mw'ishyaka atabishaka.",
+  "Aho umuntu ali hose agomba kurengerwa n'amategeko y'igihugu.",
+  "Ntawe ushobora gufunga umuntu ku karengane cyanga se kumuca mu gihugu.",
+  "Umuntu wese agomba kugenda uko ashaka mu gihugu, no kwihitiramwo aho ashaka gutura.",
+  "Abakora umulimo umwe bose bagomba guhembwa kimwe, nta kubera.",
+  "Ishingiro ryambere ry'umubano mu bantu ni murugo, amategeko ya leta agomba kururengera."
+ ]
+}

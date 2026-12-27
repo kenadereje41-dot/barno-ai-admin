@@ -1,0 +1,70 @@
+{
+ "lang": {
+  "name": "Yorùbá",
+  "iso": "yor",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": [
+   [
+    "lagos",
+    "Èkó",
+    "Lagos"
+   ],
+   [
+    "oyo",
+    "Ọ̀yọ́",
+    "Oyo"
+   ],
+   [
+    "ogun",
+    "Ògùn",
+    "Ogun"
+   ],
+   [
+    "osun",
+    "Ọ̀ṣun",
+    "Osun"
+   ],
+   [
+    "ondo",
+    "Òndó",
+    "Ondo"
+   ],
+   [
+    "ekiti",
+    "Èkìtì",
+    "Ekiti"
+   ],
+   [
+    "kwara",
+    "Kwara",
+    "Kwara"
+   ],
+   [
+    "benin",
+    "Benin",
+    "Benin"
+   ],
+   [
+    "other",
+    "Ibòmíràn",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti kó̩ è̩kó̩.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti jé̩ o̩mo̩ orílè̩-èdè kan.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti wà láàyè, è̩tó̩ sí òmìnira àti è̩tó̩ sí ààbò ara rè̩.",
+  "Gbogbo ènìyàn ni a bí ní òmìnira; iyì àti è̩tó̩ kò̩ò̩kan sì dó̩gba.",
+  "Gbogbo ènìyàn ló dó̩gba lábé̩ òfin.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti dá ohun ìní ara rè̩ ní tàbí láti ní in papò̩ pè̩lú àwo̩n mìíràn.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ sí òmìnira láti pé jo̩ pò̩ àti láti dara pò̩ mó̩ àwo̩n mìíràn ní àlàáfíà.",
+  "A kò lè fi ipá mú e̩nìké̩ni dara pò̩ mó̩ e̩gbé̩ kankan.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ pé kí a kà á sí gé̩gé̩ bí ènìyàn lábé̩ òfin ní ibi gbogbo.",
+  "A kò gbo̩dò̩ s̩àdédé fi òfin mú ènìyàn tàbí kí a kàn gbé ènìyàn tì mó̩lé, tàbí kí a lé ènìyàn jáde ní ìlú láìnídìí.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti rìn káàkiri ní òmìnira kí ó sì fi ibi tó bá wù ú s̩e ìbùgbé láàrin orílè̩-èdè rè̩.",
+  "E̩nì kò̩ò̩kan ló ní è̩tó̩ láti gba iye owó tí ó dó̩gba fún irú is̩é̩ kan náà, láìsí ìyàsó̩tò̩ kankan."
+ ]
+}

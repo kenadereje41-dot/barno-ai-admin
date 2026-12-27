@@ -1,0 +1,20 @@
+{
+ "lang": {
+  "name": "Oʻzbekcha",
+  "iso": "uzb",
+  "ui": "ru",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Har bir inson bilim olish huquqiga egadir.",
+  "Har bir insonning fuqarolik huquqi bor.",
+  "Har bir inson yashash, erkinlik va shaxsiy daxlsizlik huquqiga egadir.",
+  "Barcha odamlar qonun oldida tengdir va, sira ayirmachiliksiz, qonun tomonidan babbaravar muhofaza etilishi huquqiga egadir.",
+  "Hech kim biror bir uyushmaga majburan kiritilish mumkin emas.",
+  "Har bir inson, biror bir kamsitishsiz teng mehnatga teng haq olish huquqiga egadir.",
+  "Oila jamiyatning tabiiy va asosiy hujayrasidir va u jamiyat, davlat tomonidan muhofaza etilishi huquqiga egadir.",
+  "Onalik va bolalik alohida vasiylik va yordam huquqini beradi."
+ ]
+}

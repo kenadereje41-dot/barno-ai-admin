@@ -1,0 +1,65 @@
+{
+ "lang": {
+  "name": "Bahasa Melayu",
+  "iso": "msa",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "peninsular-malaysia",
+    "Semenanjung Malaysia",
+    "Peninsular Malaysia"
+   ],
+   [
+    "sabah",
+    "Sabah",
+    "Sabah"
+   ],
+   [
+    "sarawak",
+    "Sarawak",
+    "Sarawak"
+   ],
+   [
+    "brunei",
+    "Brunei",
+    "Brunei"
+   ],
+   [
+    "singapore",
+    "Singapura",
+    "Singapore"
+   ],
+   [
+    "other",
+    "Lain-lain",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Selamat pagi, lena tak tidur semalam?",
+  "Saya pergi ke pasar dan membeli sayur segar.",
+  "Tolong cakap perlahan-lahan supaya saya faham.",
+  "Bas bertolak dari stesen pada pukul tujuh setengah.",
+  "Abang saya tinggal di pekan kecil dekat sungai.",
+  "Hujan lebat turun sepanjang malam, tetapi sekarang langit cerah.",
+  "Berapa harga ini?",
+  "Makan ubat ini dua kali sehari selepas makan.",
+  "Kanak-kanak berjalan kaki bersama-sama ke sekolah setiap pagi.",
+  "Maaf, saya tidak dapat sampai tepat pada masanya.",
+  "Setiap orang adalah berhak kepada pelajaran.",
+  "Setiap orang adalah berhak kepada suatu kewarganegaraan.",
+  "Setiap orang adalah berhak kepada nyawa, kebebasan dan keselamatan diri.",
+  "Semua manusia dilahirkan bebas dan samarata dari segi kemuliaan dan hak-hak.",
+  "Setiap orang berhak memiliki harta secara bersendirian serta secara berkongsi dengan orang lain.",
+  "Setiap orang adalah berhak kepada kebebasan berhimpun secara aman dan menubuhkan persatuan.",
+  "Tiada sesiapa pun boleh dipaksa menjadi ahli mana-mana pertubuhan.",
+  "Setiap orang adalah berhak kepada pengiktirafan di mana jua sebagai seorang insan di sisi undang-undang.",
+  "Tiada sesiapa pun boleh dikenakan tangkapan, tahanan atau pembuangan negeri secara sewenang-wenangnya.",
+  "Setiap orang adalah berhak kepada kebebasan bergerak dan bermastautin di dalam sempadan sesebuah negara.",
+  "Setiap orang, tanpa sebarang pembezaan, adalah berhak kepada penggajian yang sama bagi kerja yang sama.",
+  "Setiap orang berhak meninggalkan mana-mana negara, termasuk negaranya sendiri,dan kembali semula ke negaranya."
+ ]
+}

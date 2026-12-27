@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Ikirundi",
+  "iso": "run",
+  "ui": "fr",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Umuntu wese akwiye kuronka inyigisho ataco atanze, cane cane mu y'intango ari yo ngenderwako.",
+  "Umuntu wese ategerezwa kugira igihugu akukira.",
+  "Umuntu wese ategerezwa kwubahirizwa n'ugukingirwa mu buzima bwiwe, akishira akizana.",
+  "Abantu bose bavuka bishira bakizana kandi bangana mu gateka no mu ngingo zibubahiriza.",
+  "Umuntu wese aba wenyene canke afatanije n'abandi arashobora kwitungira ivyiwe.",
+  "Umuntu wese arashobora kugira inama hamwe n'abandi, n'ugushinga amashirahamwe, ariko bidahungabanya amahoro.",
+  "Nta n'umwe ategetswe kuja mw'ishirahamwe ku gahato.",
+  "Umuntu wese ategerezwa kwubahwa akubahirizwa aho ari hose.",
+  "Nta muntu n'umwe ashobora gufatwa, gutabwa mw'ibohero canke kwangazwa bidaciye mu mategeko.",
+  "Umuntu wese ashobora kugenda aho ashatse kandi agashinga urugo aho ashimye mu gihugu.",
+  "Abantu bose bakoze bimwe bategerezwa kuronka agahembo kamwe ata nkunzi.",
+  "Umuryango ni wo nkomoko y'abantu n'inkingi y'abanyagihugu. Utegerezwa gukingirwa n'abantu be n'igihugu."
+ ]
+}

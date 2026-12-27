@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "isiXhosa",
+  "iso": "xho",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Wonke umntu unelungelo lemfundo.",
+  "Wonke umntu unelungelo lobuhlanga.",
+  "Wonke umntu unelungelo lokuphila, inkululeko kunye nokhuseleko.",
+  "Bonke abantu bazalwa bekhululekile belingana ngesidima nangokweemfanelo.",
+  "Bonke abantu bayalingana phambi komthetho kwaye benamalungelo ngaphandle kocalu-calulo ngokulinganayo kukhuseleko lomthetho.",
+  "Wonke umntu unelungelo lokuba nezinto ezizezakhe yedwa kunye nezo azidibanele nabanye.",
+  "Wonke umntu unelungelo lenkululeko yeendibano zoxolo kunye neentlanganiso zoxolo.",
+  "Akukho namnye oya kunyanzeliswa ukuba abe lilungu lentlangano.",
+  "Wonke umntu unelungelo lokwamkelwa yonke indawo njengomntu phambi komthetho.",
+  "Akukho namnye oza kubanjwa ngendlela engaqondakaliyo, abe libanjwa okanye abe selubhacweni.",
+  "Wonke umntu unelungelo lokuhamba nokuhlala phakathi kwemida yasebuRhulumenteni.",
+  "Wonke umntu ngaphandle komkhethe, unelungelo lomvuzo olinganayo ngomsebenzi olinganayo."
+ ]
+}

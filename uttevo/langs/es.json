@@ -1,0 +1,260 @@
+{
+ "lang": {
+  "name": "Español",
+  "iso": "spa",
+  "ui": "es",
+  "on": true,
+  "n": 1,
+  "regions": [
+   [
+    "mexico",
+    "México",
+    "Mexico"
+   ],
+   [
+    "colombia",
+    "Colombia",
+    "Colombia"
+   ],
+   [
+    "argentina",
+    "Argentina",
+    "Argentina"
+   ],
+   [
+    "spain",
+    "España",
+    "Spain"
+   ],
+   [
+    "peru",
+    "Perú",
+    "Peru"
+   ],
+   [
+    "venezuela",
+    "Venezuela",
+    "Venezuela"
+   ],
+   [
+    "chile",
+    "Chile",
+    "Chile"
+   ],
+   [
+    "ecuador",
+    "Ecuador",
+    "Ecuador"
+   ],
+   [
+    "guatemala",
+    "Guatemala",
+    "Guatemala"
+   ],
+   [
+    "bolivia",
+    "Bolivia",
+    "Bolivia"
+   ],
+   [
+    "cuba",
+    "Cuba",
+    "Cuba"
+   ],
+   [
+    "dominican-republic",
+    "Rep. Dominicana",
+    "Dominican Republic"
+   ],
+   [
+    "honduras",
+    "Honduras",
+    "Honduras"
+   ],
+   [
+    "el-salvador",
+    "El Salvador",
+    "El Salvador"
+   ],
+   [
+    "nicaragua",
+    "Nicaragua",
+    "Nicaragua"
+   ],
+   [
+    "paraguay",
+    "Paraguay",
+    "Paraguay"
+   ],
+   [
+    "uruguay",
+    "Uruguay",
+    "Uruguay"
+   ],
+   [
+    "costa-rica",
+    "Costa Rica",
+    "Costa Rica"
+   ],
+   [
+    "panama",
+    "Panamá",
+    "Panama"
+   ],
+   [
+    "puerto-rico",
+    "Puerto Rico",
+    "Puerto Rico"
+   ],
+   [
+    "usa",
+    "EE. UU.",
+    "USA"
+   ],
+   [
+    "other",
+    "Otro",
+    "Other"
+   ]
+  ]
+ },
+ "texts": {
+  "start.long": "¡Te damos la bienvenida a Uttevo!\n\nLa IA solo entiende bien unos pocos idiomas. Ayúdala a entender el tuyo con tu propia voz.\n\n1. Recibe una frase corta\n2. Léela en voz alta y envía un mensaje de voz\n3. Revisamos tu grabación y te decimos el resultado\n\nCuando una empresa compra tus grabaciones, recibes el 25% del precio. Nunca pedimos contraseñas ni códigos de acceso. Solo mayores de 18 años.\n\nToca Iniciar para empezar.\n\nMade by KYVAREN Labs",
+  "start.short": "Lee frases cortas y ayuda a la IA a entender tu idioma. Made by KYVAREN Labs.",
+  "menu.0": "Nueva tarea",
+  "menu.1": "Mis tareas",
+  "menu.2": "Saldo",
+  "menu.3": "Referidos",
+  "menu.4": "Ranking",
+  "menu.5": "Ayuda",
+  "menu.6": "Idioma",
+  "consent": "Antes de empezar\n\nUttevo es un proyecto de KYVAREN Labs, que recopila estas grabaciones.\n\n• Tus grabaciones de voz se usan para entrenar tecnología del habla y se pueden licenciar a más de una empresa.\n• Cuando una empresa compra tus grabaciones, el 25% del precio se añade a tu saldo y el 75% es para KYVAREN Labs. Las empresas reciben primero muestras gratis, y nadie puede prometer que una grabación se venda.\n• Las empresas ven el idioma de la grabación y, solo si tú decides darlos, tu género, grupo de edad y región. Nunca reciben tu nombre.\n• Las grabaciones se revisan con software, incluido un servicio de reconocimiento de voz, y por personas.\n• Grabar es voluntario. Puedes borrar tus grabaciones aquí en cualquier momento con /delete. Las copias ya entregadas a una empresa no se pueden recuperar.\n• Debes tener 18 años o más.\n\n¿Aceptas?",
+  "agree": "Tengo 18+ y acepto",
+  "intro": "Tres preguntas rápidas. Ayudan a las empresas a usar bien tu voz, y puedes saltarte cualquiera.",
+  "gender": "¿Tu género?",
+  "female": "Mujer",
+  "male": "Hombre",
+  "age": "¿Tu grupo de edad?",
+  "region": "¿Dónde aprendiste a hablar {language}?",
+  "skip": "Saltar",
+  "saved": "Guardado. ¡Gracias!",
+  "hi": "¡Hola, {name}! Te damos la bienvenida a Uttevo.\n\nToca <b>Nueva tarea</b> para recibir tu primera frase. Léela con tu voz normal, grábala y envíala.",
+  "fresh": "¿Es tu primera vez? {video} o abre <b>Ayuda</b>.",
+  "freshHelp": "¿Es tu primera vez? Abre <b>Ayuda</b>.",
+  "shortVideo": "Mira el video corto",
+  "foot.0": "Canal",
+  "foot.1": "Tutoriales",
+  "foot.2": "Soporte",
+  "task": "Frase {number} de {all}. Léela en voz alta:\n\n<blockquote><b>{sentence}</b></blockquote>\nMantén pulsado el botón del micrófono, léela tal como está escrita y suelta para enviar.",
+  "noMore": "Ya grabaste todas las frases disponibles en este idioma. ¡Gracias! Pronto añadiremos más.",
+  "pick": "Elige el idioma que mejor hablas",
+  "moreLangs": "Más idiomas",
+  "notHere": "Mi idioma no está aquí",
+  "typeLang": "¿Qué idioma hablas? Escribe su nombre.",
+  "noted": "¡Gracias! Lo hemos anotado y añadiremos idiomas nuevos uno por uno. Por ahora puedes elegir otro idioma que hables.",
+  "closed": "Las tareas nuevas están en pausa por ahora. Avisaremos en el canal cuando vuelvan a abrirse.",
+  "daily": "Ya terminaste las {number} tareas de hoy. ¡Gracias! Vuelve mañana.",
+  "blocked": "Tu acceso a las tareas está cerrado. Si crees que es un error, escribe a {support}.",
+  "needTask": "Toca primero <b>Nueva tarea</b> para recibir una frase.",
+  "forwarded": "Grábala tú mismo, por favor. No se aceptan mensajes de voz reenviados.",
+  "length": "La grabación debe durar entre {min} y {max} segundos. Grábala de nuevo, por favor.",
+  "retry.quiet": "Tu voz se oyó muy baja. Acerca el teléfono y graba la misma frase otra vez.",
+  "retry.noise": "Había demasiado ruido. Ve a un lugar tranquilo y graba la misma frase otra vez.",
+  "retry.words": "La grabación fue demasiado corta para esta frase. Lee la frase completa y grábala otra vez.",
+  "got": "¡Recibida! Tu grabación está en espera hasta que se revise.",
+  "next": "Siguiente frase",
+  "sendVoice": "Envía un <b>mensaje de voz</b>: mantén pulsado el botón del micrófono y lee la frase.",
+  "choose": "Elige una opción del menú. Para cualquier otra cosa, escribe a {support}.",
+  "help": "Preguntas más comunes:",
+  "tutorials": "Ver tutoriales",
+  "support": "Contactar con soporte",
+  "news": "Leer las novedades",
+  "about": "Acerca de Uttevo",
+  "privacy": "Privacidad",
+  "watch": "Ver video",
+  "approved": "Aprobada",
+  "hold": "En espera",
+  "rejected": "No aprobada",
+  "noneYet": "Aún no hay grabaciones. Toca Nueva tarea para empezar.",
+  "why.noise": "Ruido de fondo",
+  "why.words": "Faltan palabras o están cambiadas",
+  "why.quiet": "Voz demasiado baja",
+  "why.other": "Grabación poco clara",
+  "balance": "Saldo: <b>{money}</b>\n\nGrabaciones aprobadas: <b>{approved}</b>\nTiempo de voz aprobado: <b>{min} min {sec} s</b>\nEn espera: <b>{hold}</b>\n\nCuando una empresa compra tus grabaciones, el 25% del precio se añade a tu saldo.",
+  "withdraw": "Retirar",
+  "wd.none": "Podrás retirar en cuanto una empresa haya comprado tus grabaciones. Te enviaremos un mensaje cuando se añada dinero a tu saldo.",
+  "wd.low": "El retiro mínimo es de {least}. Tu saldo es de {money}.",
+  "wd.open": "Tu retiro de {sum} se está revisando. Te enviaremos un mensaje.",
+  "wd.how": "Tu saldo es de <b>{money}</b>. ¿Cómo quieres que te paguemos?",
+  "wd.type": "Escribe: <b>{field}</b>",
+  "wd.sum": "¿Cuánto quieres retirar? Escribe una cantidad entre {least} y {money}.",
+  "wd.all": "Todo",
+  "wd.amount": "Cantidad",
+  "wd.look": "¿Está todo correcto? Con datos equivocados, el dinero puede llegar a otra persona.",
+  "wd.yes": "Enviar solicitud",
+  "wd.no": "Cancelar",
+  "wd.stopped": "Cancelado. Tu saldo no ha cambiado.",
+  "wd.sent": "Tu solicitud de <b>{sum}</b> fue enviada. La revisamos y te enviamos un mensaje.",
+  "wd.ok": "Tu retiro de <b>{sum}</b> fue aprobado. El pago está en camino.",
+  "wd.paid": "✅ Te pagamos <b>{sum}</b> con {method}.",
+  "wd.back": "Tu retiro de <b>{sum}</b> no fue aprobado: {reason}. El dinero volvió a tu saldo.",
+  "wd.sold": "💰 Una empresa compró {number} de tus grabaciones. Se añadieron <b>{sum}</b> a tu saldo.",
+  "referral": "Amigos que se unieron: <b>{joined}</b>\nAmigos con una grabación aprobada: <b>{approved}</b>\n\nEnvía tu enlace de invitación a un amigo:",
+  "share": "Compartir con amigos",
+  "copy": "Copiar mi enlace",
+  "shareText": "Ayuda a la IA a entender nuestro idioma con tu voz.",
+  "rank": "Tu puesto: <b>#{rank}</b>\nGrabaciones aprobadas: <b>{approved}</b>",
+  "noRank": "Tendrás un puesto después de tu primera grabación aprobada.",
+  "okNote": "✅ Tu grabación fue aprobada. ¡Gracias!",
+  "noNote": "❌ Tu grabación no fue aprobada: {reason}.",
+  "again": "Toca Nueva tarea para grabarla otra vez.",
+  "language": "Idioma: <b>{language}</b>. Toca Nueva tarea para continuar.",
+  "delMoney": "Todavía tienes <b>{money}</b> en tu saldo. Si borras tu cuenta, los pierdes. Retíralos primero.",
+  "del": "Esto borra tu cuenta y todas tus grabaciones de Uttevo. No se puede deshacer.",
+  "delYes": "Borrar todo",
+  "delDone": "Tu cuenta y tus grabaciones fueron borradas. Envía /start si quieres volver.",
+  "delFail": "Algo salió mal y no se borró nada. Inténtalo de nuevo.",
+  "aboutText": "<b>Uttevo</b>\n\nLa mayoría de las IA todavía tiene problemas con muchos idiomas del mundo. Uttevo recopila grabaciones de voz cortas de las personas que los hablan, para que la tecnología del habla aprenda a entenderlos.\n\nCada grabación se da con permiso, se revisa y se comparte sin nombres. Cuando una empresa compra grabaciones, las personas que dieron su voz reciben el 25% del precio.",
+  "privacyText": "<b>Privacidad</b>\n\n<b>Quién:</b> Uttevo es un proyecto de KYVAREN Labs, responsable de tus datos.\n\n<b>Qué guardamos:</b> tu ID, nombre y usuario de Telegram, tu idioma, el género, grupo de edad y región que decidas dar, tus grabaciones y los datos de pago que escribas para un retiro.\n\n<b>Para qué:</b> para crear muestras de voz que entrenan tecnología del habla. Las grabaciones aprobadas se pueden licenciar a empresas, sin tu nombre, ID ni usuario. Los datos de pago se usan solo para pagarte.\n\n<b>Revisión:</b> un programa mide el sonido, y un servicio de reconocimiento de voz puede escribir las palabras de una grabación. Recibe la grabación sin tu nombre.\n\n<b>Dónde:</b> en una base de datos y un almacenamiento privados en Alemania, y en Telegram.\n\n<b>Cuánto tiempo:</b> hasta que las borres con /delete. Los datos de pago se borran 30 días después del pago. Las copias ya entregadas a una empresa no se pueden recuperar.\n\n<b>Preguntas:</b> {support}",
+  "faq.task.0": "¿Cómo hago una tarea?",
+  "faq.task.1": "1. Toca Nueva tarea\n2. Lee la frase\n3. Mantén pulsado el micrófono y léela en voz alta\n4. Suelta para enviar\n\nLuego toca Siguiente frase para seguir.",
+  "faq.good.0": "¿Cómo hago una buena grabación?",
+  "faq.good.1": "Siéntate en un lugar tranquilo, pon el teléfono a unos 20 cm de la boca y lee la frase tal como está escrita, con tu voz normal.",
+  "faq.hold.0": "¿Por qué mi grabación está en espera?",
+  "faq.hold.1": "Cada grabación se revisa antes de aprobarse, primero con software y, si hace falta, por una persona que la escucha. Hasta entonces queda en espera. Puedes seguirla en Mis tareas.",
+  "faq.rej.0": "¿Por qué no se aprobó mi grabación?",
+  "faq.rej.1": "Las razones más comunes son el ruido de fondo, palabras que faltan o cambiadas, o una voz demasiado baja. El bot te dice la razón. Toca Nueva tarea y vuelve la misma frase.",
+  "faq.limit.0": "¿Cuántas tareas puedo hacer?",
+  "faq.limit.1": "Tantas como frases disponibles haya en tu idioma. Cuando no queden más, Nueva tarea te lo dirá.",
+  "faq.pay.0": "¿Cómo funcionan los pagos?",
+  "faq.pay.1": "Cuando una empresa compra tus grabaciones, el 25% del precio se añade a tu saldo y te enviamos un mensaje.\n\nAbre Saldo, toca Retirar, elige cómo quieres cobrar y rellena el formulario. Cada solicitud se revisa antes de pagarse.\n\nLas empresas reciben primero muestras gratis, así que la primera venta puede tardar.",
+  "faq.ref.0": "¿Cómo funcionan los referidos?",
+  "faq.ref.1": "Comparte tu enlace desde Referidos. Una invitación cuenta cuando se aprueba una grabación de tu amigo. Las cuentas falsas no cuentan.",
+  "faq.use.0": "¿Cómo se usa mi voz?",
+  "faq.use.1": "Tus grabaciones se usan para entrenar tecnología del habla y se pueden licenciar a más de una empresa. No compartimos tu nombre con ellas. Envía /delete para borrar tus grabaciones de Uttevo."
+ },
+ "sentences": [
+  "Buenos días, ¿cómo dormiste?",
+  "Fui al mercado y compré verduras frescas.",
+  "Por favor, habla despacio para que pueda entenderte.",
+  "El autobús sale de la estación a las siete y media.",
+  "Mi hermano vive en un pueblo pequeño cerca del río.",
+  "Llovió mucho toda la noche, pero ahora el cielo está despejado.",
+  "¿Cuánto cuesta esto?",
+  "Toma esta medicina dos veces al día después de comer.",
+  "Los niños van juntos a la escuela todas las mañanas.",
+  "Siento mucho no haber podido llegar a tiempo.",
+  "Toda persona tiene derecho a la educación.",
+  "Toda persona tiene derecho a una nacionalidad.",
+  "Todo individuo tiene derecho a la vida, a la libertad y a la seguridad de su persona.",
+  "Todos son iguales ante la ley y tienen, sin distinción, derecho a igual protección de la ley.",
+  "Toda persona tiene derecho a la propiedad, individual y colectivamente.",
+  "Toda persona tiene derecho a la libertad de reunión y de asociación pacíficas.",
+  "Nadie podrá ser obligado a pertenecer a una asociación.",
+  "Todo ser humano tiene derecho, en todas partes, al reconocimiento de su personalidad jurídica.",
+  "Nadie podrá ser arbitrariamente detenido, preso ni desterrado.",
+  "Toda persona tiene derecho a circular libremente y a elegir su residencia en el territorio de un Estado.",
+  "Toda persona tiene derecho, sin discriminación alguna, a igual salario por trabajo igual.",
+  "Toda persona tiene derecho a salir de cualquier país, incluso el propio, y a regresar a su país."
+ ]
+}

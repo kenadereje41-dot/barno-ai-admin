@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "isiZulu",
+  "iso": "zul",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Wonke umuntu unelungelo lemfundo.",
+  "Wonke umuntu unelungelo lobuzwe.",
+  "Wonke umuntu unelungelo lempilo, lenkululeko nelokuphepha.",
+  "Bonke abantu bazalwa bekhululekile belingana ngesithunzi nangamalungelo.",
+  "Sonke siyalingana phambi komthetho futhi kufanele umthetho usivikele ngokulinganayo ngale kokubandlulula.",
+  "Wonke umuntu unelungelo lobunikazi bempahla eyedwa noma ehlanganyele nabanye.",
+  "Wonke umuntu unelungelo lokuhlanganyela ngokukhululeka embuthanweni woxolo.",
+  "Akekho oyophoqwa ukuba yilunga lenhlangano.",
+  "Wonke umuntu unelungelo lokwemukelwa nomaphi njengomuntu phambi komthetho.",
+  "Akekho oyoboshwa, avelelwe noma adingiswe ngokungekho emthethweni.",
+  "Wonke umuntu unelungelo lokuhamba ngenkululeko nokuhlala phakathi kwemingcele ezungeze imibuso ehlukene.",
+  "Wonke umuntu, ngaphandle kokubandlululwa, unelungelo lokuhola imali efanayo ngomsebenzi ofanayo."
+ ]
+}

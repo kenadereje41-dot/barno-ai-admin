@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Lingála",
+  "iso": "lin",
+  "ui": "fr",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Moto nyonso azali na likoki ya bokolisi bwanya pe mayele.",
+  "Moto nyonso azali na likoki ya koyebana mosi-ekolo.",
+  "Moto nyonso azali na likoki ya kozala na bomoi, a kozala somi pe kozala motema sei na bomoto na ye.",
+  "Bato nyonso na mbotama bazali nzomi pe bakokani na limemya pe makoki.",
+  "Bato nyonso bakokani liboso ya mobeko pe bazali na likoki ya kobatelama na mobeko se ndenge moko.",
+  "Moto nyonso azala ye moko to na kati ya lisanga, azali na likoki ya mokolo-ekolo.",
+  "Moto nyonso azali na likoki ya kozala na likita pe lingomba oyo ezali na kinya.",
+  "Ekoki te kosengama na makasi te moto akota na lingomba.",
+  "Moto nyonso azali na likoki 'te bayeba makoki na ye bipai nyonso.",
+  "Moto moko te akoki kokangama to kobengisama tina te.",
+  "Moto nyonso azali na makoki ya kotambola ndenge alingi pe kopona esika ya kovanda kati ya ekolo.",
+  "Bato nyonso bazali na likoki, bokeseni ata te, ya kozwa lifuta ekokani po na mosala ekokani."
+ ]
+}

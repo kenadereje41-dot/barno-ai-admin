@@ -1,0 +1,65 @@
+{
+ "lang": {
+  "name": "Igbo",
+  "iso": "ibo",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": [
+   [
+    "anambra",
+    "Anambra",
+    "Anambra"
+   ],
+   [
+    "enugu",
+    "Enugu",
+    "Enugu"
+   ],
+   [
+    "imo",
+    "Imo",
+    "Imo"
+   ],
+   [
+    "abia",
+    "Abia",
+    "Abia"
+   ],
+   [
+    "ebonyi",
+    "Ebonyi",
+    "Ebonyi"
+   ],
+   [
+    "delta",
+    "Delta",
+    "Delta"
+   ],
+   [
+    "rivers",
+    "Rivers",
+    "Rivers"
+   ],
+   [
+    "other",
+    "Ebe ọzọ",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Onye ọ bụla nwere ikike inweta ọzụzụ.",
+  "Onye ọ bụla nwere ikike ịbụ nwa afọ n'ala ya.",
+  "Onye ọ bụla nwere ikike inwe ndụ, ohere na nchedo nke onwe ya.",
+  "A mụrụ mmadụ nile n'ohere nakwa nha anya ugwu na ikike.",
+  "Madụ nile ha otu n'usoro iwu, tozukwa oke n'enweghi ịkpa oke ọ bụla inweta nchedo nha anya n'usoro iwu.",
+  "Onye ọ bụla nwere ikike inwe ihe nke aka ya ma ọ bụ ya na ndi ọzọ inwekọrịta ihe.",
+  "Onye ọ bụla nwere ikike iji aka ya soro n'ọgbakọ na otu.",
+  "Ọ dịghị onye a da-amanye isoro n'otu ọ bụla.",
+  "Onye ọ bụla nwere ikike nkwanyere ugwu dị ka mmadụ ebe ọ bụla n'usoro iwu.",
+  "Ọ dịghị onye a ga-akwagide na njide n'efu, mkpọchi ma ọ bụ nchụpụ n'obodo ya.",
+  "Onye ọ bụla nwere ikike ohere ngagharị na nke obibi n'ime oke ala nke Steti ọ bụla.",
+  "Onye ọ bụla, n'enweghi ịkpa oke ọ bụla, nwere ikike ịnata ụgwọ nha anya kwesiri ọrụ ya."
+ ]
+}

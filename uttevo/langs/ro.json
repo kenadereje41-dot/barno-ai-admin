@@ -1,0 +1,50 @@
+{
+ "lang": {
+  "name": "Română",
+  "iso": "ron",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "romania",
+    "România",
+    "Romania"
+   ],
+   [
+    "moldova",
+    "Moldova",
+    "Moldova"
+   ],
+   [
+    "other",
+    "Altă regiune",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Bună dimineața, ai dormit bine?",
+  "Am fost la piață și am cumpărat legume proaspete.",
+  "Te rog, vorbește rar, ca să te înțeleg.",
+  "Autobuzul pleacă din stație la șapte și jumătate.",
+  "Fratele meu locuiește într-un orășel lângă râu.",
+  "A plouat tare toată noaptea, dar acum cerul este senin.",
+  "Cât costă asta?",
+  "Luați acest medicament de două ori pe zi, după masă.",
+  "Copiii merg împreună la școală în fiecare dimineață.",
+  "Îmi pare rău că nu am putut ajunge la timp.",
+  "Orice persoană are dreptul la învățătură.",
+  "Orice persoană are dreptul la o cetățenie.",
+  "Orice ființă umană are dreptul la viață, la libertate și la securitatea persoanei sale.",
+  "Toate ființele umane se nasc libere și egale în demnitate și în drepturi.",
+  "Toți oamenii sunt egali în fața legii și au, fără nicio deosebire, dreptul la o egală protecție a legii.",
+  "Orice persoană are dreptul la proprietate, atât singură, cât și în asociație cu alții.",
+  "Orice persoană are dreptul la libertatea de întrunire și de asociere pașnică.",
+  "Fiecare om are dreptul să i se recunoască pretutindeni personalitatea juridică.",
+  "Nimeni nu trebuie să fie arestat, deținut sau exilat în mod arbitrar.",
+  "Toți oamenii, fără nicio discriminare, au dreptul la salariu egal pentru muncă egală.",
+  "Orice persoană are dreptul de a părăsi orice țară, inclusiv a sa, și de reveni în țara sa.",
+  "Nimeni nu poate fi lipsit în mod arbitrar de cetățenia sa sau de dreptul de a-și schimba cetățenia."
+ ]
+}

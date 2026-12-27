@@ -1,0 +1,34 @@
+{
+ "lang": {
+  "name": "Azərbaycanca",
+  "iso": "aze",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Sabahınız xeyir, yaxşı yatdınızmı?",
+  "Bazara gedib təzə tərəvəz aldım.",
+  "Zəhmət olmasa, yavaş danışın ki, sizi başa düşüm.",
+  "Avtobus stansiyadan saat səkkizin yarısında çıxır.",
+  "Qardaşım çayın yaxınlığında kiçik bir şəhərdə yaşayır.",
+  "Bütün gecə güclü yağış yağdı, amma indi səma açıqdır.",
+  "Bu neçəyədir?",
+  "Bu dərmanı gündə iki dəfə yeməkdən sonra için.",
+  "Uşaqlar hər səhər məktəbə birlikdə piyada gedirlər.",
+  "Vaxtında gələ bilmədiyim üçün üzr istəyirəm.",
+  "Hər bir şəxsin təhsil hüququ var.",
+  "Hər bir şəxs vətəndaşlıq hüququna malikdir.",
+  "Hər bir şəxsin yaşamaq, azadlıq və şəxsi toxunulmazlıq hüququ var.",
+  "Bütün insanlar ləyaqət və hüquqlarına görə azad və bərabər doğulurlar.",
+  "Bütün insanlar qanun qarşısında bərabərdirlər və qanun tərəfindən bərabər müdafiə hüququna malikdirlər.",
+  "Hər bir şəxsin həm təkbaşına, həm də digərləri ilə birlikdə mülkiyyətə sahib olma hüququ var.",
+  "Hər bir şəxs dinc yığıncaqlar və assosiasiyalar azadlığı hüququna malikdir.",
+  "Heç bir şəxs hər hansı bir assosiasiyaya qoşulmağa məcbur edilə bilməz.",
+  "Heç kim özbaşına həbsə, tutulmaya və ya sürgünə məruz qala bilməz.",
+  "Hər bir şəxs hər bir ölkə hüdudunda sərbəst hərəkət etmək və yaşayış yeri seçmək hüququna malikdir.",
+  "Hər bir şəxs heç bir ayrı-seçkilik olmadan eyni iş üçün eyni əmək haqqı almaq hüququna malikdir.",
+  "Hər bir şəxs öz ölkəsi də daxil olmaqla istənilən ölkəni tərk etmək və öz ölkəsinə qayıtmaq hüququna malikdir."
+ ]
+}

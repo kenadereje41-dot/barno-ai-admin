@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Setswana",
+  "iso": "tsn",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Mongwe le mongwe o na le tshwanelo ya thuto.",
+  "Mongwe le mongwe o na le tshwanelo ya boagi.",
+  "Mongwe le mongwe o na le tshwanelo ya botshelo, boithatelo le tshireletsego ya botho.",
+  "Batho botlhe ba tsetswe ba gololosegile le go lekalekana ka seriti le ditshwanelo.",
+  "Botlhe ba a lekana fa pele ga molao mme ba na le tetla kwa ntle ga tlhotlhololo go tshireletsego e e lekanang ya molao.",
+  "Mongwe le mongwe o na le tshwanelo ya go nna le thoto a le nosi kgotsa a e tlhakanetse le ba bangwe.",
+  "Mongwe le mongwe o na le tshwanelo ya kgololosego ya kokoano ya kagiso le kgolagano.",
+  "Ga go ope yo o ka patelediwang go nna leloko la mokgatlho.",
+  "Mongwe le mongwe o na le tshwanelo go amogelwa gongwe le gongwe jaaka motho fa pele ga molao.",
+  "Ga go ope yo o ka tshwarwang, a tlhatlhelwa kgotsa a kobiwa ntle le lebaka le le utlwalang.",
+  "Mongwe le mongwe o na le tshwanelo ya kgololosego ya motsamao le bonno me melelwaneng yo naga nngwe le nngwe.",
+  "Mongwe le mongwe, ntle le tlhotlhololo epe, o na le tshwanelo ya tuelo e e lekalekanang le tiro."
+ ]
+}

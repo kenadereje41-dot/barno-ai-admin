@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Cebuano",
+  "iso": "ceb",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Ang matag usa adunay katungod sa edukasyon.",
+  "Ang matag usa adunay katungod sa pagkanasudnon.",
+  "Ang matag usa adunay katungod sa kinabuhi, kaugalingnan ug seguridad sa pagkatawo.",
+  "Ang tanang katawhan gipakatawo nga may kagawasan ug managsama sa kabililhon.",
+  "Ang tanan managsama atubangan sa balaod ug may katungod sa walay pagpihig sa managsamang panalipod sa balaod.",
+  "Ang matag usa adunay katungod sa pagpanag-iya og kaugalingong kabtangan lakip ang pagpakig-kumbuya sa uban.",
+  "Ang matag usa adunay katungod sa kagawasan sa malinawong asembleya ug asosasyon.",
+  "Walay si bisan kinsa ang mapugos sa pagpasakop sa asosasyon.",
+  "Ang matag usa adunay katungod nga ilhon isip tawo atubangan sa balaod.",
+  "Walay si bisan kinsa ang aristuhon pinsagi sa butangbutang, ibutang sa pagpugong, o pahiklingon sa layong dapit.",
+  "Ang matag usa adunay katungod sa kagawasan sa paglihok ug puloy-anan sulod sa kaugalingong utlanan sa matag nasud.",
+  "Ang matag usa, sa walay pagpinig, adunay katungod sa managsamang suhol sa samang trabaho."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Luganda",
+  "iso": "lug",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Buli muntu ateekwa okuyigirizibwa.",
+  "Buli muntu ateekwa okufuna eggwanga ettongole gyabalirwa ng'omutuuze.",
+  "Buli muntu ateekwa okubeerawo nga mulamu nga yegazaanya awatali kutaataganyizibwa mu ngeri yonna.",
+  "Abantu bonna benkanankana mu maaso g'amateeka era bateekwa okukuumibwa amateeka awatali kusosola.",
+  "Buli muntu waddembe okwefunira ebintu bye kululwe oba nga yeetabye ne n'abantu abalala.",
+  "Buli muntu ayinza okwetaba mu nkugaana ez'eddembe wamu n'abantu abalala.",
+  "Tewali n'omu anakakibwanga okwetaba mu nkunganaa awamu n'abantu abalala.",
+  "Buli muntu amateeka gateekwa okumubala era n'okumuyisa ng'omuntu buli wantu wonna.",
+  "Tewali muntu anakwatibwanga oba okusibibwanga oba okusibibwa oba okuwangangusibwa mu ngeri etegoberera mateeka.",
+  "Buli muntu alina eddembe okugenda oba okusula wonna wayagala, munda w'ensalo ez'eggwanga lye.",
+  "Buli muntu alina eddembe ery'okwerowooleza okwawula ekirungi n'ekibi n'okulondawo eddini gyanasoma.",
+  "Buli muntu wa ddembe okufuluma okuva mu ggwanga lyona, kino nga kitwaliramu n'eggwanga lye, wamu n'okudda mu ggwanga lye."
+ ]
+}

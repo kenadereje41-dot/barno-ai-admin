@@ -1,0 +1,55 @@
+{
+ "lang": {
+  "name": "Nederlands",
+  "iso": "nld",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "netherlands",
+    "Nederland",
+    "Netherlands"
+   ],
+   [
+    "belgium",
+    "België",
+    "Belgium"
+   ],
+   [
+    "suriname",
+    "Suriname",
+    "Suriname"
+   ],
+   [
+    "other",
+    "Anders",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Goedemorgen, heb je goed geslapen?",
+  "Ik ging naar de markt en kocht verse groenten.",
+  "Praat alsjeblieft langzaam, zodat ik je kan verstaan.",
+  "De bus vertrekt om half acht van het station.",
+  "Mijn broer woont in een klein stadje bij de rivier.",
+  "Het heeft de hele nacht hard geregend, maar nu is de lucht helder.",
+  "Hoeveel kost dit?",
+  "Neem dit medicijn twee keer per dag na het eten.",
+  "De kinderen lopen elke ochtend samen naar school.",
+  "Het spijt me dat ik niet op tijd kon komen.",
+  "Een ieder heeft recht op onderwijs.",
+  "Een ieder heeft het recht op een nationaliteit.",
+  "Een ieder heeft het recht op leven, vrijheid en onschendbaarheid van zijn persoon.",
+  "Alle mensen worden vrij en gelijk in waardigheid en rechten geboren.",
+  "Allen zijn gelijk voor de wet en hebben zonder onderscheid aanspraak op gelijke bescherming door de wet.",
+  "Een ieder heeft recht op eigendom, hetzij alleen, hetzij tezamen met anderen.",
+  "Een ieder heeft recht op vrijheid van vreedzame vereniging en vergadering.",
+  "Niemand mag worden gedwongen om tot een vereniging te behoren.",
+  "Een ieder heeft, waar hij zich ook bevindt, het recht als persoon erkend te worden voor de wet.",
+  "Niemand zal onderworpen worden aan willekeurige arrestatie, detentie of verbanning.",
+  "Een ieder heeft het recht zich vrijelijk te verplaatsen en te vertoeven binnen de grenzen van elke Staat.",
+  "Een ieder, zonder enige achterstelling, heeft recht op gelijk loon voor gelijke arbeid."
+ ]
+}

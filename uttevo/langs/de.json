@@ -1,0 +1,70 @@
+{
+ "lang": {
+  "name": "Deutsch",
+  "iso": "deu",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "northern-germany",
+    "Norddeutschland",
+    "Northern Germany"
+   ],
+   [
+    "western-germany",
+    "Westdeutschland",
+    "Western Germany"
+   ],
+   [
+    "eastern-germany",
+    "Ostdeutschland",
+    "Eastern Germany"
+   ],
+   [
+    "southern-germany",
+    "Süddeutschland",
+    "Southern Germany"
+   ],
+   [
+    "austria",
+    "Österreich",
+    "Austria"
+   ],
+   [
+    "switzerland",
+    "Schweiz",
+    "Switzerland"
+   ],
+   [
+    "other",
+    "Andere",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Guten Morgen, hast du gut geschlafen?",
+  "Ich war auf dem Markt und habe frisches Gemüse gekauft.",
+  "Bitte sprich langsam, damit ich dich verstehe.",
+  "Der Bus fährt um halb acht vom Bahnhof ab.",
+  "Mein Bruder wohnt in einer kleinen Stadt am Fluss.",
+  "Es hat die ganze Nacht stark geregnet, aber jetzt ist der Himmel klar.",
+  "Wie viel kostet das?",
+  "Nehmen Sie dieses Medikament zweimal täglich nach dem Essen.",
+  "Die Kinder gehen jeden Morgen zusammen zur Schule.",
+  "Es tut mir leid, dass ich nicht pünktlich kommen konnte.",
+  "Jeder hat das Recht auf Bildung.",
+  "Jeder hat das Recht auf eine Staatsangehörigkeit.",
+  "Jeder hat das Recht auf Leben, Freiheit und Sicherheit der Person.",
+  "Alle Menschen sind frei und gleich an Würde und Rechten geboren.",
+  "Jeder hat das Recht, sowohl allein als auch in Gemeinschaft mit anderen Eigentum innezuhaben.",
+  "Alle Menschen haben das Recht, sich friedlich zu versammeln und zu Vereinigungen zusammenzuschließen.",
+  "Niemand darf gezwungen werden, einer Vereinigung anzugehören.",
+  "Jeder hat das Recht, überall als rechtsfähig anerkannt zu werden.",
+  "Niemand darf willkürlich festgenommen, in Haft gehalten oder des Landes verwiesen werden.",
+  "Jeder hat das Recht, sich innerhalb eines Staates frei zu bewegen und seinen Aufenthaltsort frei zu wählen.",
+  "Jeder, ohne Unterschied, hat das Recht auf gleichen Lohn für gleiche Arbeit.",
+  "Jeder hat das Recht, jedes Land, einschließlich seines eigenen, zu verlassen und in sein Land zurückzukehren."
+ ]
+}

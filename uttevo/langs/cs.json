@@ -1,0 +1,34 @@
+{
+ "lang": {
+  "name": "Čeština",
+  "iso": "ces",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Dobré ráno, jak se vám spalo?",
+  "Na trhu se dá koupit čerstvá zelenina.",
+  "Prosím, mluvte pomalu, špatně rozumím.",
+  "Autobus odjíždí ze stanice v půl osmé.",
+  "Můj bratr bydlí v malém městě u řeky.",
+  "Celou noc silně pršelo, ale teď je obloha jasná.",
+  "Kolik to stojí?",
+  "Berte tento lék dvakrát denně po jídle.",
+  "Děti chodí každé ráno společně do školy.",
+  "Omlouvám se za dnešní zpoždění.",
+  "Každý má právo na vzdělání.",
+  "Každý má právo na státní příslušnost.",
+  "Každý má právo na život, svobodu a osobní bezpečnost.",
+  "Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.",
+  "Všichni jsou si před zákonem rovni a mají právo na stejnou ochranu zákona bez jakéhokoli rozlišování.",
+  "Každý má právo vlastnit majetek jak sám, tak spolu s jinými.",
+  "Každému je zaručena svoboda pokojného shromažďování a sdružování.",
+  "Nikdo nesmí být nucen, aby byl členem nějakého sdružení.",
+  "Každý má právo na to, aby byla všude uznávána jeho právní osobnost.",
+  "Nikdo nesmí být svévolně zatčen, držen ve vazbě nebo vyhoštěn do vyhnanství.",
+  "Každý má právo volně se pohybovat a svobodně si volit bydliště uvnitř určitého státu.",
+  "Každý, bez jakéhokoli rozlišování, má nárok na stejný plat za stejnou práci."
+ ]
+}

@@ -4,7 +4,7 @@
   "iso": "orm",
   "ui": "om",
   "on": true,
-  "n": 20,
+  "n": 10,
   "regions": [
    [
     "wallagga",
@@ -175,6 +175,7 @@
   "wd.sold": "💰 Dhaabbanni tokko sagalee kee {number} biteera. <b>{sum}</b> balansii kee keessa seeneera.",
   "delMoney": "Balansii kee keessa ammallee <b>{money}</b> jira. Yoo akkaawuntii kee haqxe ni bada. Dura baasi.",
   "start.long": "Baga gara Uttevo dhufte!\n\nAI'n afaanota muraasa qofa gaarii hubata. Sagalee keetiin akka afaan kee hubatu gargaari.\n\n1. Hima gabaabaa fudhadhu\n2. Sagalee ol kaasii dubbisi, ergaa sagalee ergi\n3. Sagalee kee qorannee bu'aa isaa sitti himna\n\nDhaabbanni tokko yeroo sagalee kee bitu, gatii isaa irraa %25 argatta. Password ykn koodii seensaa gonkumaa hin gaafannu. 18+ qofa.\n\nJalqabuuf Start tuqi.\n\nMade by KYVAREN Labs",
-  "start.short": "Hima gaggabaabaa dubbisi, AI'n afaan kee akka hubatu gargaari. Made by KYVAREN Labs."
+  "start.short": "Hima gaggabaabaa dubbisi, AI'n afaan kee akka hubatu gargaari. Made by KYVAREN Labs.",
+  "moreLangs": "Afaanota biroo"
  }
 }

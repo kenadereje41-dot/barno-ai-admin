@@ -1,0 +1,32 @@
+{
+ "lang": {
+  "name": "Magyar",
+  "iso": "hun",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Jó reggelt, jól aludtál?",
+  "Elmentem a piacra, és friss zöldséget vettem.",
+  "Kérlek, beszélj lassan, hogy megértselek.",
+  "A busz fél nyolckor indul az állomásról.",
+  "A bátyám egy kisvárosban lakik a folyó közelében.",
+  "Egész éjjel erősen esett az eső, de most tiszta az ég.",
+  "Mennyibe kerül ez?",
+  "Vegye be ezt a gyógyszert naponta kétszer étkezés után.",
+  "A gyerekek minden reggel együtt mennek iskolába.",
+  "Sajnálom, hogy nem tudtam időben odaérni.",
+  "Minden személynek joga van a neveléshez.",
+  "Minden személynek joga van valamely állampolgársághoz.",
+  "Minden személynek joga van az élethez, a szabadsághoz és a személyi biztonsághoz.",
+  "Minden személynek, mind egyénileg, mind másokkal együttesen joga van a tulajdonhoz.",
+  "Minden személynek joga van békés célú gyülekezési és egyesülési szabadsághoz.",
+  "Mindenkinek joga van ahhoz, hogy jogalanyiságát bárhol elismerjék.",
+  "Senkit sem lehet önkényesen letartóztatni, őrizetbe venni vagy száműzni.",
+  "Az államon belül minden személynek joga van szabadon mozogni és lakóhelyét szabadon megválasztani.",
+  "Az egyenlő munkáért mindenkinek, bármilyen megkülönböztetés nélkül egyenlő bérhez van joga.",
+  "Az anyaság és a gyermekkor különleges segítséghez és támogatáshoz adnak jogot."
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "lang": {
+  "name": "chiShona",
+  "iso": "sna",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Munhu wese anekodzero yokurarama, kuvanerusununguko nokuzvichengetedza iye omene.",
+  "Vanhu vese vanoberekwa vakasununguka uyewo vakaenzana pahunhu nekodzero dzavo.",
+  "Vanhu vese vakayenzana pamberi pomutemo uye vanekodzero, pasina rusarura, yokuchengetedzwa zvakayenzana nomutemo.",
+  "Hapana munhu achasungwa, kupfigirwa mutorongo kana kudzingwa munyika make zvisiri pamutemo."
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "lang": {
+  "name": "Filipino",
+  "iso": "fil",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "metro-manila",
+    "Metro Manila",
+    "Metro Manila"
+   ],
+   [
+    "luzon",
+    "Luzon",
+    "Luzon"
+   ],
+   [
+    "visayas",
+    "Visayas",
+    "Visayas"
+   ],
+   [
+    "mindanao",
+    "Mindanao",
+    "Mindanao"
+   ],
+   [
+    "other",
+    "Ibang lugar",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Magandang umaga, nakatulog ka ba nang maayos?",
+  "Pumunta ako sa palengke at bumili ng sariwang gulay.",
+  "Pakiusap, magsalita ka nang dahan-dahan para maintindihan kita.",
+  "Umaalis ang bus sa istasyon ng alas siyete y medya.",
+  "Nakatira ang kapatid ko sa isang maliit na bayan malapit sa ilog.",
+  "Malakas ang ulan buong gabi, pero maaliwalas na ang langit ngayon.",
+  "Magkano ito?",
+  "Inumin ang gamot na ito dalawang beses sa isang araw pagkatapos kumain.",
+  "Sabay-sabay naglalakad ang mga bata papunta sa paaralan tuwing umaga.",
+  "Pasensya na, hindi ako nakarating sa oras.",
+  "Ang bawat tao'y may karapatan sa edukasyon.",
+  "Ang bawat tao'y may karapatan sa isang pagkamamamayan.",
+  "Ang bawat tao'y may karapatan sa buhay, kalayaan at kapanatagan ng sarili.",
+  "Ang lahat ng tao'y isinilang na malaya at pantay-pantay sa karangalan at mga karapatan.",
+  "Ang lahat ay pantay-pantay sa harap ng batas at may karapatan sa walang pagtatangi ng pangangalaga ng batas.",
+  "Ang bawat tao'y may karapatang mag-angkin ng ari-arian nang mag-isa gayon din na kasama ng iba.",
+  "Ang bawat tao'y may karapatan sa kalayaan sa mapayapang pagpupulong at pagsasamahan.",
+  "Walang sino mang pipiliting sumapi sa isang kapisanan.",
+  "Ang bawat tao'y may karapatang kilalanin saan mang dako bilang isang tao sa harap ng batas.",
+  "Walang sino mang ipaiilalim sa di-makatwirang pagdakip, pagpigil o pagpapatapon.",
+  "Ang bawat tao'y may karapatan sa kalayaan ng pagkilos at paninirahan sa loob ng mga hanggahan ng bawat estado.",
+  "Ang bawat tao'y may karapatan sa kapantay na bayad ng kapantay na gawain, nang walang ano mang pagtatangi."
+ ]
+}

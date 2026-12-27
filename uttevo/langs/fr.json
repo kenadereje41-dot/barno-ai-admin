@@ -1,0 +1,265 @@
+{
+ "lang": {
+  "name": "Français",
+  "iso": "fra",
+  "ui": "fr",
+  "on": true,
+  "n": 2,
+  "regions": [
+   [
+    "france",
+    "France",
+    "France"
+   ],
+   [
+    "belgium",
+    "Belgique",
+    "Belgium"
+   ],
+   [
+    "switzerland",
+    "Suisse",
+    "Switzerland"
+   ],
+   [
+    "canada",
+    "Canada",
+    "Canada"
+   ],
+   [
+    "algeria",
+    "Algérie",
+    "Algeria"
+   ],
+   [
+    "morocco",
+    "Maroc",
+    "Morocco"
+   ],
+   [
+    "tunisia",
+    "Tunisie",
+    "Tunisia"
+   ],
+   [
+    "senegal",
+    "Sénégal",
+    "Senegal"
+   ],
+   [
+    "ivory-coast",
+    "Côte d'Ivoire",
+    "Ivory Coast"
+   ],
+   [
+    "mali",
+    "Mali",
+    "Mali"
+   ],
+   [
+    "burkina-faso",
+    "Burkina Faso",
+    "Burkina Faso"
+   ],
+   [
+    "guinea",
+    "Guinée",
+    "Guinea"
+   ],
+   [
+    "benin",
+    "Bénin",
+    "Benin"
+   ],
+   [
+    "togo",
+    "Togo",
+    "Togo"
+   ],
+   [
+    "niger",
+    "Niger",
+    "Niger"
+   ],
+   [
+    "chad",
+    "Tchad",
+    "Chad"
+   ],
+   [
+    "cameroon",
+    "Cameroun",
+    "Cameroon"
+   ],
+   [
+    "gabon",
+    "Gabon",
+    "Gabon"
+   ],
+   [
+    "congo",
+    "Congo",
+    "Congo"
+   ],
+   [
+    "dr-congo",
+    "RD Congo",
+    "DR Congo"
+   ],
+   [
+    "madagascar",
+    "Madagascar",
+    "Madagascar"
+   ],
+   [
+    "haiti",
+    "Haïti",
+    "Haiti"
+   ],
+   [
+    "other",
+    "Autre",
+    "Other"
+   ]
+  ]
+ },
+ "texts": {
+  "start.long": "Bienvenue sur Uttevo !\n\nL'IA ne comprend bien que quelques langues. Aidez-la à comprendre la vôtre, avec votre propre voix.\n\n1. Recevez une phrase courte\n2. Lisez-la à voix haute et envoyez un message vocal\n3. Nous vérifions l'enregistrement et vous donnons le résultat\n\nQuand une entreprise achète vos enregistrements, vous recevez 25 % du prix. Nous ne demandons jamais de mot de passe ni de code. 18 ans et plus.\n\nAppuyez sur Démarrer.\n\nMade by KYVAREN Labs",
+  "start.short": "Lisez des phrases courtes et aidez l'IA à comprendre votre langue. Made by KYVAREN Labs.",
+  "menu.0": "Nouvelle tâche",
+  "menu.1": "Mes tâches",
+  "menu.2": "Solde",
+  "menu.3": "Parrainage",
+  "menu.4": "Classement",
+  "menu.5": "Aide",
+  "menu.6": "Langue",
+  "consent": "Avant de commencer\n\nUttevo est un projet de KYVAREN Labs, qui recueille ces enregistrements.\n\n• Vos enregistrements vocaux servent à entraîner des technologies de la parole et peuvent être concédés sous licence à plusieurs entreprises.\n• Quand une entreprise achète vos enregistrements, 25 % du prix est ajouté à votre solde et 75 % revient à KYVAREN Labs. Les entreprises reçoivent d'abord des échantillons gratuits, et personne ne peut promettre qu'un enregistrement sera acheté.\n• Les entreprises voient la langue de l'enregistrement et, seulement si vous choisissez de les donner, votre sexe, votre tranche d'âge et votre région. Elles ne reçoivent jamais votre nom.\n• Les enregistrements sont vérifiés par des logiciels, dont un service de reconnaissance vocale, et par des personnes.\n• L'enregistrement est volontaire. Vous pouvez supprimer vos enregistrements ici à tout moment avec /delete. Les copies déjà remises à une entreprise ne peuvent pas être reprises.\n• Vous devez avoir 18 ans ou plus.\n\nÊtes-vous d'accord ?",
+  "agree": "J'ai 18+ et j'accepte",
+  "intro": "Trois questions rapides. Elles aident les entreprises à bien utiliser votre voix, et vous pouvez en passer autant que vous voulez.",
+  "gender": "Votre sexe ?",
+  "female": "Femme",
+  "male": "Homme",
+  "age": "Votre tranche d'âge ?",
+  "region": "Où avez-vous appris à parler {language} ?",
+  "skip": "Passer",
+  "saved": "Enregistré. Merci !",
+  "hi": "Bonjour {name}, bienvenue sur Uttevo !\n\nAppuyez sur <b>Nouvelle tâche</b> pour recevoir votre première phrase. Lisez-la avec votre voix normale, enregistrez-la et envoyez-la.",
+  "fresh": "C'est votre première fois ? {video} ou ouvrez <b>Aide</b>.",
+  "freshHelp": "C'est votre première fois ? Ouvrez <b>Aide</b>.",
+  "shortVideo": "Regardez la courte vidéo",
+  "foot.0": "Chaîne",
+  "foot.1": "Tutoriels",
+  "foot.2": "Assistance",
+  "task": "Phrase {number} sur {all}. Lisez-la à voix haute :\n\n<blockquote><b>{sentence}</b></blockquote>\nMaintenez le bouton du micro, lisez-la exactement comme elle est écrite, puis relâchez pour envoyer.",
+  "noMore": "Vous avez enregistré toutes les phrases ouvertes dans cette langue. Merci ! Nous en ajouterons bientôt.",
+  "pick": "Choisissez la langue que vous parlez le mieux",
+  "moreLangs": "Plus de langues",
+  "notHere": "Ma langue n'est pas ici",
+  "typeLang": "Quelle langue parlez-vous ? Écrivez son nom.",
+  "noted": "Merci ! C'est noté, et nous ajouterons de nouvelles langues une par une. Pour l'instant, vous pouvez choisir une autre langue que vous parlez.",
+  "closed": "Les nouvelles tâches sont en pause pour l'instant. Nous vous préviendrons sur la chaîne quand elles rouvriront.",
+  "daily": "Vous avez terminé les {number} tâches d'aujourd'hui. Merci ! Revenez demain.",
+  "blocked": "Votre accès aux tâches est fermé. Si vous pensez que c'est une erreur, contactez {support}.",
+  "needTask": "Appuyez d'abord sur <b>Nouvelle tâche</b> pour recevoir une phrase.",
+  "forwarded": "Enregistrez-la vous-même, s'il vous plaît. Les messages vocaux transférés ne sont pas acceptés.",
+  "length": "L'enregistrement doit durer entre {min} et {max} secondes. Recommencez, s'il vous plaît.",
+  "retry.quiet": "Votre voix était trop faible. Rapprochez le téléphone et enregistrez la même phrase.",
+  "retry.noise": "Il y avait trop de bruit. Allez dans un endroit calme et enregistrez la même phrase.",
+  "retry.words": "L'enregistrement était trop court pour cette phrase. Lisez la phrase entière et recommencez.",
+  "got": "Bien reçu ! Votre enregistrement est en attente jusqu'à sa vérification.",
+  "next": "Phrase suivante",
+  "sendVoice": "Envoyez un <b>message vocal</b> : maintenez le bouton du micro et lisez la phrase.",
+  "choose": "Choisissez une option du menu. Pour toute autre question, contactez {support}.",
+  "help": "Questions les plus fréquentes :",
+  "tutorials": "Voir les tutoriels",
+  "support": "Contacter l'assistance",
+  "news": "Lire les nouvelles",
+  "about": "À propos d'Uttevo",
+  "privacy": "Confidentialité",
+  "watch": "Voir la vidéo",
+  "approved": "Approuvé",
+  "hold": "En attente",
+  "rejected": "Non approuvé",
+  "noneYet": "Pas encore d'enregistrement. Appuyez sur Nouvelle tâche pour commencer.",
+  "why.noise": "Bruit de fond",
+  "why.words": "Mots manquants ou changés",
+  "why.quiet": "Voix trop faible",
+  "why.other": "Enregistrement peu clair",
+  "balance": "Solde : <b>{money}</b>\n\nEnregistrements approuvés : <b>{approved}</b>\nTemps de voix approuvé : <b>{min} min {sec} s</b>\nEn attente : <b>{hold}</b>\n\nQuand une entreprise achète vos enregistrements, 25 % du prix est ajouté à votre solde.",
+  "withdraw": "Retirer",
+  "wd.none": "Vous pourrez retirer dès qu'une entreprise aura acheté vos enregistrements. Nous vous enverrons un message quand de l'argent sera ajouté à votre solde.",
+  "wd.low": "Le retrait minimum est de {least}. Votre solde est de {money}.",
+  "wd.open": "Votre retrait de {sum} est en cours de vérification. Nous vous enverrons un message.",
+  "wd.how": "Votre solde est de <b>{money}</b>. Comment souhaitez-vous être payé ?",
+  "wd.type": "Écrivez : <b>{field}</b>",
+  "wd.sum": "Combien voulez-vous retirer ? Écrivez un montant entre {least} et {money}.",
+  "wd.all": "Tout",
+  "wd.amount": "Montant",
+  "wd.look": "Tout est-il correct ? Avec de fausses informations, l'argent peut arriver chez quelqu'un d'autre.",
+  "wd.yes": "Envoyer la demande",
+  "wd.no": "Annuler",
+  "wd.stopped": "Annulé. Votre solde n'a pas changé.",
+  "wd.sent": "Votre demande de <b>{sum}</b> a été envoyée. Nous la vérifions et vous envoyons un message.",
+  "wd.ok": "Votre retrait de <b>{sum}</b> est approuvé. Le paiement est en route.",
+  "wd.paid": "✅ <b>{sum}</b> vous a été payé par {method}.",
+  "wd.back": "Votre retrait de <b>{sum}</b> n'a pas été approuvé : {reason}. L'argent est de retour dans votre solde.",
+  "wd.sold": "💰 Une entreprise a acheté {number} de vos enregistrements. <b>{sum}</b> a été ajouté à votre solde.",
+  "referral": "Amis inscrits : <b>{joined}</b>\nAmis avec un enregistrement approuvé : <b>{approved}</b>\n\nEnvoyez votre lien d'invitation à un ami :",
+  "share": "Partager avec des amis",
+  "copy": "Copier mon lien",
+  "shareText": "Aidez l'IA à comprendre notre langue avec votre voix.",
+  "rank": "Votre rang : <b>#{rank}</b>\nEnregistrements approuvés : <b>{approved}</b>",
+  "noRank": "Vous aurez un rang après votre premier enregistrement approuvé.",
+  "okNote": "✅ Votre enregistrement a été approuvé. Merci !",
+  "noNote": "❌ Votre enregistrement n'a pas été approuvé : {reason}.",
+  "again": "Appuyez sur Nouvelle tâche pour recommencer.",
+  "language": "Langue : <b>{language}</b>. Appuyez sur Nouvelle tâche pour continuer.",
+  "delMoney": "Il vous reste <b>{money}</b> dans votre solde. Si vous supprimez votre compte, cet argent est perdu. Retirez-le d'abord.",
+  "del": "Ceci supprime votre compte et tous vos enregistrements d'Uttevo. C'est définitif.",
+  "delYes": "Tout supprimer",
+  "delDone": "Votre compte et vos enregistrements ont été supprimés. Envoyez /start si vous voulez revenir.",
+  "delFail": "Un problème est survenu et rien n'a été supprimé. Réessayez.",
+  "aboutText": "<b>Uttevo</b>\n\nLa plupart des IA ont encore du mal avec beaucoup de langues du monde. Uttevo recueille de courts enregistrements auprès des personnes qui les parlent, pour que les technologies de la parole apprennent à les comprendre.\n\nChaque enregistrement est donné avec permission, vérifié et partagé sans nom. Quand une entreprise achète des enregistrements, les personnes qui ont donné leur voix reçoivent 25 % du prix.",
+  "privacyText": "<b>Confidentialité</b>\n\n<b>Qui :</b> Uttevo est un projet de KYVAREN Labs, responsable de vos données.\n\n<b>Ce que nous gardons :</b> votre ID, votre nom et votre nom d'utilisateur Telegram, votre langue, le sexe, la tranche d'âge et la région que vous choisissez de donner, vos enregistrements, et les informations de paiement que vous écrivez pour un retrait.\n\n<b>Pourquoi :</b> pour créer des échantillons vocaux qui entraînent des technologies de la parole. Les enregistrements approuvés peuvent être concédés sous licence à des entreprises, sans votre nom, votre ID ni votre nom d'utilisateur. Les informations de paiement servent uniquement à vous payer.\n\n<b>Vérification :</b> un logiciel mesure le son, et un service de reconnaissance vocale peut transcrire les mots d'un enregistrement. Il reçoit l'enregistrement sans votre nom.\n\n<b>Où :</b> dans une base de données et un stockage privés en Allemagne, et dans Telegram.\n\n<b>Combien de temps :</b> jusqu'à ce que vous les supprimiez avec /delete. Les informations de paiement sont supprimées 30 jours après le paiement. Les copies déjà remises à une entreprise ne peuvent pas être reprises.\n\n<b>Questions :</b> {support}",
+  "faq.task.0": "Comment faire une tâche ?",
+  "faq.task.1": "1. Appuyez sur Nouvelle tâche\n2. Lisez la phrase\n3. Maintenez le micro et lisez-la à voix haute\n4. Relâchez pour envoyer\n\nEnsuite, appuyez sur Phrase suivante pour continuer.",
+  "faq.good.0": "Comment faire un bon enregistrement ?",
+  "faq.good.1": "Installez-vous dans un endroit calme, tenez le téléphone à environ 20 cm de la bouche et lisez la phrase exactement comme elle est écrite, avec votre voix normale.",
+  "faq.hold.0": "Pourquoi mon enregistrement est-il en attente ?",
+  "faq.hold.1": "Chaque enregistrement est vérifié avant d'être approuvé, d'abord par un logiciel et, si nécessaire, par une personne qui l'écoute. Jusque-là, il reste en attente. Vous pouvez le suivre dans Mes tâches.",
+  "faq.rej.0": "Pourquoi mon enregistrement n'a-t-il pas été approuvé ?",
+  "faq.rej.1": "Les raisons les plus courantes sont le bruit de fond, des mots manquants ou changés, ou une voix trop faible. Le bot vous donne la raison. Appuyez sur Nouvelle tâche et la même phrase revient.",
+  "faq.limit.0": "Combien de tâches puis-je faire ?",
+  "faq.limit.1": "Autant qu'il y a de phrases ouvertes dans votre langue. Quand il n'y en a plus, Nouvelle tâche vous le dit.",
+  "faq.pay.0": "Comment fonctionnent les paiements ?",
+  "faq.pay.1": "Quand une entreprise achète vos enregistrements, 25 % du prix est ajouté à votre solde et nous vous envoyons un message.\n\nOuvrez Solde, appuyez sur Retirer, choisissez comment être payé et remplissez le formulaire. Chaque demande est vérifiée avant d'être payée.\n\nLes entreprises reçoivent d'abord des échantillons gratuits, la première vente peut donc prendre du temps.",
+  "faq.ref.0": "Comment fonctionne le parrainage ?",
+  "faq.ref.1": "Partagez votre lien depuis Parrainage. Une invitation compte quand un enregistrement de votre ami est approuvé. Les faux comptes ne comptent pas.",
+  "faq.use.0": "Comment ma voix est-elle utilisée ?",
+  "faq.use.1": "Vos enregistrements servent à entraîner des technologies de la parole et peuvent être concédés sous licence à plusieurs entreprises. Votre nom ne leur est pas communiqué. Envoyez /delete pour retirer vos enregistrements d'Uttevo."
+ },
+ "sentences": [
+  "Bonjour, as-tu bien dormi ?",
+  "Je suis allé au marché et j'ai acheté des légumes frais.",
+  "Parle lentement, s'il te plaît, pour que je puisse te comprendre.",
+  "Le bus quitte la gare à sept heures et demie.",
+  "Mon frère habite dans une petite ville près de la rivière.",
+  "Il a beaucoup plu toute la nuit, mais le ciel est clair maintenant.",
+  "Combien ça coûte ?",
+  "Prenez ce médicament deux fois par jour après les repas.",
+  "Les enfants vont à l'école ensemble tous les matins.",
+  "Je suis désolé de ne pas avoir pu arriver à l'heure.",
+  "Toute personne a droit à l'éducation.",
+  "Tout individu a droit à une nationalité.",
+  "Tout individu a droit à la vie, à la liberté et à la sûreté de sa personne.",
+  "Tous les êtres humains naissent libres et égaux en dignité et en droits.",
+  "Tous sont égaux devant la loi et ont droit sans distinction à une égale protection de la loi.",
+  "Toute personne, aussi bien seule qu'en collectivité, a droit à la propriété.",
+  "Toute personne a droit à la liberté de réunion et d'association pacifiques.",
+  "Nul ne peut être obligé de faire partie d'une association.",
+  "Chacun a le droit à la reconnaissance en tous lieux de sa personnalité juridique.",
+  "Nul ne peut être arbitrairement arrêté, détenu ni exilé.",
+  "Toute personne a le droit de circuler librement et de choisir sa résidence à l'intérieur d'un État.",
+  "Tous ont droit, sans aucune discrimination, à un salaire égal pour un travail égal."
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "lang": {
+  "name": "Tiếng Việt",
+  "iso": "vie",
+  "ui": "en",
+  "on": true,
+  "n": 13,
+  "regions": [
+   [
+    "north",
+    "Miền Bắc",
+    "North"
+   ],
+   [
+    "central",
+    "Miền Trung",
+    "Central"
+   ],
+   [
+    "south",
+    "Miền Nam",
+    "South"
+   ],
+   [
+    "other",
+    "Khác",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Chào buổi sáng, bạn ngủ có ngon không?",
+  "Tôi đi chợ và mua rau tươi.",
+  "Làm ơn nói chậm để tôi hiểu.",
+  "Xe buýt rời bến lúc bảy giờ rưỡi.",
+  "Anh trai tôi sống ở một thị trấn nhỏ gần con sông.",
+  "Trời mưa to suốt đêm, nhưng bây giờ trời đã quang.",
+  "Cái này giá bao nhiêu?",
+  "Uống thuốc này ngày hai lần sau bữa ăn.",
+  "Bọn trẻ cùng nhau đi bộ đến trường mỗi sáng.",
+  "Xin lỗi, tôi đã không thể đến đúng giờ.",
+  "Mọi người đều có quyền được học hành.",
+  "Mọi người đều có quyền nhập quốc tịch của một nước nào đó.",
+  "Mọi người đều có quyền sống, tự do và an toàn cá nhân.",
+  "Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.",
+  "Mọi người đều có quyền sở hữu tài sản của riêng mình hay chung với những người khác.",
+  "Mọi người đều có quyền tự do họp hành và tham gia hiệp hội một cách hoà bình.",
+  "Không ai bị bắt buộc phải tham gia một hiệp hội nào.",
+  "Mọi người đều có quyền được thừa nhận tư cách là con người trước pháp luật ở khắp mọi nơi.",
+  "Không ai bị bắt, giam giữ hay đày đi nơi khác một cách độc đoán.",
+  "Mọi người đều có quyền tự do đi lại và cư trú trong phạm vi lãnh thổ của mỗi quốc gia.",
+  "Gia đình là một đơn vị tự nhiên và cơ bản của xã hội và được xã hội và nhà nước bảo vệ."
+ ]
+}

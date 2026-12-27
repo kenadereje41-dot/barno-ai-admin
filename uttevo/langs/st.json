@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Sesotho",
+  "iso": "sot",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Motho e mong le e mong o na le tokelo ya ho ruteha.",
+  "Motho e mong le e mong o na le tokelo ya ho ba wa morabe o itseng.",
+  "Motho e mong le e mong o na le tokelo ya ho phela, ya bolokolohi le ya paballo ya botho ba hae.",
+  "Batho bohle ba tswetswe ba lokolohile mme ba lekana ka botho le ditokelo.",
+  "Batho bohle ba a lekana molaong, mme ba lokelwa, ho se kgethollo ya letho, ke tahireletso e lekanang molaong.",
+  "Motho e mong le e mong o na le tokelo ya ho ba le thepa ya hae a le inotshi kapa a e kopanetse le ba bang.",
+  "Motho e mong le e mong o na le tokelo ya ho ba setho kapa ho ba sebokeng sa kgotso.",
+  "Ha ho motho ya ka qobellwang ho ba setho sa mokgatlo.",
+  "Motho e mong le e mong o na le tokelo ya ho amoheleha hohle e le motho molaong.",
+  "Ha ho motho ya tla tshwarwa feelafeela, a kwallwe kapa a lelekwe naheng.",
+  "Motho e mong le e mong o na le tokelo ya ho tsamaya le ho dula ka bolokolohi ka hara naha yabo.",
+  "Motho e mong le e mong, ho sa kgethollwe, o na le tokelo ya moputso o lekanang mosebetsi."
+ ]
+}

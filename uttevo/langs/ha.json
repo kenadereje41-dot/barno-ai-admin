@@ -1,0 +1,80 @@
+{
+ "lang": {
+  "name": "Hausa",
+  "iso": "hau",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": [
+   [
+    "kano",
+    "Kano",
+    "Kano"
+   ],
+   [
+    "kaduna",
+    "Kaduna",
+    "Kaduna"
+   ],
+   [
+    "katsina",
+    "Katsina",
+    "Katsina"
+   ],
+   [
+    "sokoto",
+    "Sokoto",
+    "Sokoto"
+   ],
+   [
+    "zamfara",
+    "Zamfara",
+    "Zamfara"
+   ],
+   [
+    "kebbi",
+    "Kebbi",
+    "Kebbi"
+   ],
+   [
+    "jigawa",
+    "Jigawa",
+    "Jigawa"
+   ],
+   [
+    "bauchi",
+    "Bauchi",
+    "Bauchi"
+   ],
+   [
+    "niger",
+    "Nijar",
+    "Niger"
+   ],
+   [
+    "ghana",
+    "Ghana",
+    "Ghana"
+   ],
+   [
+    "other",
+    "Wani wuri",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Kowane mutum na da hakkin ya sami ilimi.",
+  "Kowane mutum na da hakkin kasancewa ɗan wata ƙasa.",
+  "Kowane mutum na da hakkin rayuwa, da zamantowa cikin 'yanci da samun a kiyaye halittarsa.",
+  "Su dai 'yan-adam, ana haifuwarsu ne duka 'yantattu, kuma kowannensu na da mutunci da hakkoki daidai da na kowa.",
+  "Kowa daidai yake da kowa a gaban doka, kuma kowa na da hakkin doka ta yi masa kariya ba tare da nuna bambanci ba.",
+  "Kowane mutum, ko shi ɗaya ko a cikin tarayya, yana da hakkin ya mallaki dukiya.",
+  "Ba wanda za a tilasta wa shiga wata ƙungiya.",
+  "Kowane mutum na da hakkin a ko'ina a san da darajar halittarsa a huskar doka.",
+  "Ba wanda za'a tsare ko a ɗaure shi, ko kuma a sa shi gudun-hijira ba gaira ba saba.",
+  "Kowane mutum na da hakkin yin kai-da-kawowa cikin 'yanci, ya ma zauna wurin da yake so a cikin wata ƙasa.",
+  "Dukkan 'yan-adam, ba tare da wani bambanci ba, suna da hakkin su sami kimar albashi da'ya idan aiki ɗaya suke yi.",
+  "Shi dai iyali shi ne muhimmin tushen jama'a, saboda haka ya kamata jama'a da hukuma su kiyaye shi."
+ ]
+}

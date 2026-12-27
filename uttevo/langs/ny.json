@@ -1,0 +1,24 @@
+{
+ "lang": {
+  "name": "Chichewa",
+  "iso": "nya",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": []
+ },
+ "sentences": [
+  "Aliyense ali ndi ufulu kuphunzira.",
+  "Aliyense ali ndi ufulu kukhala ndi mtundu.",
+  "Aliyense ali ndi ufulu kukhala ndi moyo, mtendere ndi chitetezo chathupi.",
+  "Anthu onse amabadwa aufulu ndiponso ofanana mu ulemu ndi ufulu wao.",
+  "Aliyense ndi ofanana pamaso pa lamulo ndipo ali oyenera kutetezedwa mosasiyanitsa ndi lamulo.",
+  "Aliyense ali ndi ufulu kukhala ndi katundu kapena chuma payekha kapena mogwirizana ndi ena.",
+  "Aliyense ali ndi ufulu kulowa bungwe lililonse ndi kusonkhana mwamtendere.",
+  "Pasakhale munthu aliyense amene angakakamizidwe kulowa bungwe lililonse.",
+  "Aliyense ali ndi ufulu kuzindikiridwa ngati munthu kulikonse pamaso pa lumulo.",
+  "Palibe amene adzamangidwe, kusungidwa osazengedwa mlandu kapena kuumirizidwa kuchoka m'dziko lake mosatsatira lamulo.",
+  "Aliyense ali ndi ufulu kuyenda ndi kukhala m'kati mwamalire a dziko lililonse.",
+  "Aliyense, mopanda tsankho, ali ndi ufulu kulandira malipiro ofanana pa ntchito yofanana."
+ ]
+}

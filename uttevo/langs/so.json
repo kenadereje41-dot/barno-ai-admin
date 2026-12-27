@@ -1,0 +1,65 @@
+{
+ "lang": {
+  "name": "Soomaali",
+  "iso": "som",
+  "ui": "en",
+  "on": false,
+  "n": 60,
+  "regions": [
+   [
+    "mogadishu",
+    "Muqdisho",
+    "Mogadishu"
+   ],
+   [
+    "southern-somalia",
+    "Koonfurta Soomaaliya",
+    "Southern Somalia"
+   ],
+   [
+    "puntland",
+    "Puntland",
+    "Puntland"
+   ],
+   [
+    "somaliland",
+    "Somaliland",
+    "Somaliland"
+   ],
+   [
+    "djibouti",
+    "Jabuuti",
+    "Djibouti"
+   ],
+   [
+    "ethiopia",
+    "Itoobiya",
+    "Ethiopia"
+   ],
+   [
+    "kenya",
+    "Kenya",
+    "Kenya"
+   ],
+   [
+    "other",
+    "Meel kale",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Qof kastaa wuxuu xaq u leeyahay inuu helo wax-barasho.",
+  "Qof kastaa wuxuu xaq u leeyahay Jinsiyad.",
+  "Qof kastaa wuxuu xaq u leeyahay nolol, xorriyo iyo nabad gelyo.",
+  "Dadka oo dhammi way u simanyihiin sharciga waxayna xaq u leeyihiin, iyaga oo aan la kala soocin, in sharcigu dhowro.",
+  "Qof kastaa wuxuu xaq u leeyahay inuu keli ahaan xoolo yeesho ama cid kale xoolo kula shirkoobo.",
+  "Qof kastaa wuxuu xaq u leeyahay inuu helo xornimo uu uga qayb galo isu-tag iyo urur leh ulajeeddo nabad-gelyo.",
+  "Qofna laguma khasbi karo inuu ka mid noqdo urur.",
+  "Qof kastaa wuxuu xaq u laayahay in loo aqoonsado, meel kasta oo uu Joogo, qofnimadiisa.",
+  "Qofna looma xiri karo, looma hayn karo, ama looma masaafurin karo si sharci darro ah.",
+  "Qof kastaa wuxuu xaq u leeyahay inuu si xornimaa ugu dhex socdo una dego gudaha dal kasta.",
+  "Qoysku waa unugga saldhigga u ah bulshada, wuxuuna xaq u leeyahay in Dawladda iyo mujtamacu bad baadiyaan.",
+  "Qof kastaa wuxuu xaq u leeyahay inuu ka dhoofo dal kasta oo uu ku jiro kiisa, kuna soo laabto."
+ ]
+}

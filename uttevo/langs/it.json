@@ -1,0 +1,65 @@
+{
+ "lang": {
+  "name": "Italiano",
+  "iso": "ita",
+  "ui": "en",
+  "on": true,
+  "n": 60,
+  "regions": [
+   [
+    "north",
+    "Nord",
+    "North"
+   ],
+   [
+    "central",
+    "Centro",
+    "Central"
+   ],
+   [
+    "south",
+    "Sud",
+    "South"
+   ],
+   [
+    "sicily",
+    "Sicilia",
+    "Sicily"
+   ],
+   [
+    "sardinia",
+    "Sardegna",
+    "Sardinia"
+   ],
+   [
+    "other",
+    "Altro",
+    "Other"
+   ]
+  ]
+ },
+ "sentences": [
+  "Buongiorno, hai dormito bene?",
+  "Ho comprato delle verdure fresche al mercato.",
+  "Per favore, parla lentamente così posso capirti.",
+  "L'autobus parte dalla stazione alle sette e mezza.",
+  "Mio fratello vive in una piccola città vicino al fiume.",
+  "Ha piovuto forte tutta la notte, ma ora il cielo è sereno.",
+  "Quanto costa questo?",
+  "Prenda questa medicina due volte al giorno dopo i pasti.",
+  "I bambini vanno a scuola insieme ogni mattina.",
+  "Mi scuso per il ritardo di oggi.",
+  "Ogni individuo ha diritto all'istruzione.",
+  "Ogni individuo ha diritto ad una cittadinanza.",
+  "Ogni individuo ha diritto alla vita, alla libertà ed alla sicurezza della propria persona.",
+  "Tutti gli esseri umani nascono liberi ed eguali in dignità e diritti.",
+  "Ogni individuo ha il diritto ad avere una proprietà sua personale o in comune con altri.",
+  "Ogni individuo ha diritto alla libertà di riunione e di associazione pacifica.",
+  "Nessuno può essere costretto a far parte di un'associazione.",
+  "Ogni individuo ha diritto, in ogni luogo, al riconoscimento della sua personalità giuridica.",
+  "Nessun individuo potrà essere arbitrariamente arrestato, detenuto o esiliato.",
+  "Ogni individuo ha diritto alla libertà di movimento e di residenza entro i confini di ogni Stato.",
+  "Ogni individuo, senza discriminazione, ha diritto ad eguale retribuzione per eguale lavoro.",
+  "Ogni individuo ha diritto di lasciare qualsiasi paese, incluso il proprio, e di ritornare nel proprio paese."
+ ]
+}
