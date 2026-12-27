@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QIuaqaEjNnLJhVI2dFgeA8PQfP8uUGKRscZsJaBB5T8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src blob:; connect-src https://yrxjaxfkmivvqwojsppo.supabase.co; base-uri 'none'; form-action 'self'">
+<title>Uttevo</title>
+<link rel="icon" href="../icon.png">
+<style>
+/* The private page of a company. One stage where a sentence is heard and read at the same time; everything around it stays quiet. */
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../pop500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../pop600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(../pop700.woff2) format("woff2")}
+:root{--ink:#24104A;--soft:#5E5180;--line:#DDD3F4;--wash:#F1EDFC;--violet:#6A3FF2;--deep:#4C27C4;--stage:#1C0E3D;--cream:#FFF8EC;--amber:#FFC533;--mint:#0B7A5B;--mint-wash:#D6F6EC;--rose:#B3193A}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:500 16px/1.6 Poppins,"Noto Sans Ethiopic","Abyssinica SIL",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+a{color:var(--deep)}:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+h1{font-size:clamp(26px,5.4vw,38px);font-weight:700;line-height:1.18;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(21px,3.4vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.015em}
+h3{font-size:17px;font-weight:600;line-height:1.35}
+.soft{color:var(--soft)}.small{font-size:14.5px;line-height:1.5}.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:11px;padding:20px 0}header img{width:38px;height:38px;border-radius:11px}header b{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.lead{padding:18px 0 30px;display:grid;gap:12px}.lead p{max-width:62ch;color:var(--soft)}
+/* the stage */
+.stage{background:var(--stage);color:var(--cream)}.stage .wrap{padding-top:30px;padding-bottom:32px}
+.stage .where{font-weight:600;font-size:16px;color:#CFC4F2}
+.stage .line{min-height:3.9em;display:flex;align-items:center;padding:12px 0 18px;font-size:clamp(28px,6.6vw,54px);font-weight:700;line-height:1.26;letter-spacing:-.02em}
+.say{--p:0%;--on:var(--amber);--off:var(--cream);background:linear-gradient(90deg,var(--on) var(--p),var(--off) var(--p));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.stage .ctl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.play{width:66px;height:66px;flex:none;border-radius:50%;background:var(--amber);display:grid;place-items:center;color:var(--ink);transition:transform .08s}.play:active{transform:scale(.94)}.stage :focus-visible{outline-color:var(--amber)}
+.stage .who{flex:1;min-width:190px;color:#CFC4F2;font-size:15px;line-height:1.5}.stage .who b{display:block;color:var(--cream);font-weight:600}
+/* rows of recordings */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:center;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.row .dot{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--wash);display:grid;place-items:center;color:var(--ink)}.row:hover .dot{background:#E0D6FA}.row.on .dot{background:var(--amber)}
+.row .say{--on:var(--violet);--off:var(--ink);font-weight:600;font-size:17px;line-height:1.4}.row small{font-size:14px;line-height:1.45;color:var(--soft)}
+section{padding:44px 0 6px;display:grid;gap:16px;align-content:start}section>*{min-width:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:12px 0 12px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:14.5px;color:var(--soft);padding-top:0}th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child b{font-weight:600;display:block;line-height:1.4}
+.facts{display:grid;gap:22px 44px;padding-top:4px}.facts p{color:var(--soft);max-width:52ch}
+/* deliveries */
+.deal{border:2px solid var(--ink);border-radius:20px;padding:22px;display:grid;gap:16px}.deal+.deal{margin-top:2px}.deal.past{border:1px solid var(--line);padding:18px 20px}
+.deal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}.deal .price{font-size:clamp(24px,4.6vw,32px);font-weight:700;letter-spacing:-.02em}
+.state{display:inline-block;border-radius:9px;padding:3px 11px;font-weight:600;font-size:14.5px;background:var(--wash)}.state.ok{background:var(--mint-wash);color:var(--mint)}.state.wait{background:#FFF0C7;color:#6E4A00}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-weight:600;line-height:1.3;text-decoration:none;color:var(--ink)}.btn:hover{background:var(--wash)}.btn.main{background:var(--violet);border-color:var(--violet);color:#fff}.btn.main:hover{background:var(--deep);border-color:var(--deep)}.btn[disabled]{opacity:.5;cursor:default}
+.pay{white-space:pre-line;background:var(--wash);border-radius:14px;padding:16px 18px}
+label{display:grid;gap:7px;font-weight:600;font-size:15.5px}input[type=text],input[type=email],textarea{width:100%;min-height:50px;padding:11px 15px;border-radius:13px;border:2px solid #C9BCEB;background:#fff;font-weight:500;font-size:16px}textarea{min-height:132px;resize:vertical;line-height:1.5}input:focus,textarea:focus{outline:0;border-color:var(--violet)}
+form{display:grid;gap:16px;max-width:620px}.check{display:flex;gap:12px;align-items:start;font-weight:500;line-height:1.45}.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--violet)}
+.note{border-radius:14px;padding:13px 16px;background:var(--mint-wash);color:#064B38;font-weight:600}.note.bad{background:#FFE0E6;color:#8C1230}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:15px 0;list-style-position:inside}.text{white-space:pre-line;color:var(--soft);padding-bottom:18px;max-width:74ch}
+dialog{border:0;padding:0;margin:auto;width:calc(100% - 28px);max-width:600px;max-height:92dvh;border-radius:22px;color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(28,14,61,.6)}dialog .in{padding:24px;display:grid;gap:16px}dialog .text{max-height:34dvh;overflow:auto;border:1px solid var(--line);border-radius:13px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+footer{margin-top:52px;border-top:1px solid var(--line);padding:24px 0 48px;display:grid;gap:4px}
+.gate{min-height:100dvh;display:grid;place-items:center;padding:28px 22px;text-align:center}.gate div{max-width:430px;display:grid;gap:14px;justify-items:center}.gate img{width:76px;height:76px;border-radius:21px}
+@media(min-width:760px){.facts{grid-template-columns:1fr 1fr}.row{grid-template-columns:44px 1fr auto;gap:0 18px}.row .dot{grid-row:auto}.row small{text-align:right;max-width:270px}section{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<noscript>This page needs JavaScript.</noscript>
+<script>
+'use strict';
+// The link of this page is the key: the part after # goes only to our own server, never to the page's host.
+const API = 'https://yrxjaxfkmivvqwojsppo.supabase.co/functions/v1/uttevo-trade', KEY = (/^#([0-9a-f]{40})/.exec(location.hash) || [])[1], ME = location.hash.endsWith('&me');
+const add = (e, kids) => { for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k); return e; };
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split('.'), e = document.createElement(name || 'div'); if (cls.length) e.className = cls.join(' ');
+  if (props == null || typeof props !== 'object' || props instanceof Node || Array.isArray(props)) { kids.unshift(props); props = {}; }
+  for (const [k, v] of Object.entries(props)) { if (v == null || v === false) continue; if (k.startsWith('on')) e[k.toLowerCase()] = v; else if (k === 'raw') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); }
+  return add(e, kids);
+}
+const svg = (d, s = 26) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" fill="currentColor">${d}</svg>`, PLAY = '<path d="M7.500 4.800v14.400a1 1 0 0 0 1.500.860l12-7.200a1 1 0 0 0 0-1.720l-12-7.200a1 1 0 0 0-1.500.860z"/>', PAUSE = '<rect x="6" y="4.500" width="4.200" height="15" rx="1.400"/><rect x="13.800" y="4.500" width="4.200" height="15" rx="1.400"/>';
+const usd = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const time = (s) => s < 60 ? `${s} sec` : s < 3600 ? `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} sec` : ''}` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
+const date = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
+const many = (n, one, more = one + 's') => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : more}`;
+const lang = (l) => l.own ? `${l.name} (${l.own})` : l.name;
+const about = (r) => [r.gender && r.gender[0].toUpperCase() + r.gender.slice(1), r.age, r.region].filter(Boolean).join(', ') || 'Speaker ' + r.speaker;
+
+async function call(action, q = {}) {
+  let r; try { r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-company': KEY }, body: JSON.stringify({ do: action, ...q }) }); } catch { throw new Error('net'); }
+  let j; try { j = await r.json(); } catch { throw new Error('server'); }
+  if (j.error) throw new Error(j.error); return j;
+}
+const SAY = { net: 'There is no connection. Check your internet and try again.', gone: 'This has changed in the meantime. The page was loaded again.', empty: 'Please fill in every field.', agree: 'Please tick the box to accept the licence.', many: 'You have sent many messages today. Please write to us by e-mail.', storage: 'The files could not be prepared. Try again in a minute.' };
+const words = (e) => SAY[e.message] || (e.message.startsWith('long') ? 'This text is too long.' : 'Something went wrong. Try again in a minute.');
+const work = (b, f) => async (e) => { e?.preventDefault?.(); if (b.disabled) return; b.disabled = true; try { await f(); } catch (x) { b.closest('section,dialog,.deal')?.querySelector('.note')?.remove(); b.closest('form,.btns,.deal')?.append(h('p.note.bad', { role: 'alert' }, words(x))); if (x.message === 'gone') setTimeout(load, 1600); } finally { b.disabled = false; } };
+
+// ---------- listening: the sentence fills with colour while it is read ----------
+const sound = new Audio(), files = new Map(); let now = null, raf = 0, stage = null;
+async function fetched(r) { // the file, and where the voice starts and ends in it
+  if (files.has(r.id)) return files.get(r.id);
+  const job = (async () => {
+    const x = await fetch(r.url); if (!x.ok) throw new Error('net'); const data = await x.arrayBuffer(), out = { url: URL.createObjectURL(new Blob([data], { type: 'audio/ogg' })), from: 0, to: 0 };
+    try { const b = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(data), d = b.getChannelData(0), n = 480, loud = []; for (let i = 0; i + n < d.length; i += n) { let m = 0; for (let j = i; j < i + n; j += 4) m = Math.max(m, Math.abs(d[j])); loud.push(m); } const top = Math.max(...loud) * .12, a = loud.findIndex((v) => v > top), z = loud.findLastIndex((v) => v > top); out.from = a * n / b.sampleRate; out.to = (z + 1) * n / b.sampleRate; } catch { /* played without it */ }
+    return out;
+  })();
+  files.set(r.id, job); job.catch(() => files.delete(r.id)); return job;
+}
+const parts = () => now ? [...document.querySelectorAll(`[data-r="${now.key}"]`), stage].filter(Boolean) : [];
+function paint() {
+  const end = now?.to || sound.duration || now?.r.sec || 1, from = now?.from || 0, p = !now || !sound.src ? 0 : Math.max(0, Math.min(100, 100 * (sound.currentTime - from) / Math.max(.1, end - from))), on = Boolean(now) && !sound.paused;
+  document.querySelectorAll('.row').forEach((e) => { const mine = now && e.dataset.r === now.key; e.classList.toggle('on', Boolean(mine) && on); e.querySelector('.say').style.setProperty('--p', mine && (on || sound.currentTime) ? p + '%' : '0%'); const d = e.querySelector('.dot'), s = mine && on ? 1 : 0; if (d.dataset.s !== String(s)) { d.dataset.s = s; d.innerHTML = svg(s ? PAUSE : PLAY, 20); } });
+  if (stage) { stage.querySelector('.say').style.setProperty('--p', p + '%'); const b = stage.querySelector('.play'); if (b.dataset.s !== String(on)) { b.dataset.s = on; b.innerHTML = svg(on ? PAUSE : PLAY, 30); b.setAttribute('aria-label', on ? 'Pause' : 'Play this recording'); } }
+}
+const loop = () => { paint(); raf = sound.paused ? 0 : requestAnimationFrame(loop); };
+sound.onplay = () => { raf ||= requestAnimationFrame(loop); }; sound.onpause = paint; sound.onended = () => { sound.currentTime = 0; paint(); };
+function show(r) { stage?.querySelector('.where').replaceChildren(r.langLabel); const s = stage?.querySelector('.say'); if (s) { s.textContent = r.body; s.lang = r.lang; } stage?.querySelector('.who').replaceChildren(h('b', about(r)), [`${r.sec} seconds`, r.clear > 0 && `noise ${r.clear} dB below the voice`].filter(Boolean).join(', ')); }
+async function play(r, key) {
+  if (now?.key === key && sound.src) return void (sound.paused ? sound.play().catch(silent) : sound.pause());
+  sound.pause(); now = { r, key }; show(r); paint();
+  try { const f = await fetched(r); if (now?.key !== key) return; Object.assign(now, f); sound.src = f.url; await sound.play(); } catch (e) { if (e.name !== 'AbortError') silent(e); }
+}
+function silent(e) { stage?.querySelector('.who').replaceChildren(h('b', e.message === 'net' ? 'The recording did not arrive.' : 'This browser cannot play OGG Opus.'), e.message === 'net' ? 'Load the page again and try once more.' : 'Chrome, Firefox and new versions of Safari can.'); }
+const row = (r, group) => { const key = group + r.id; return h('button.row', { type: 'button', 'data-r': key, onclick: () => play(r, key) }, h('span.dot', { raw: svg(PLAY, 20), 'data-s': 0 }), h('span', h('span.say', { lang: r.lang }, r.body)), h('small', `${about(r)}, ${r.sec} sec`)); };
+
+// ---------- deliveries ----------
+const size = (b) => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+const popup = (title, build) => { const d = h('dialog', { 'aria-label': title }), box = h('div.in', h('h2', title)); d.append(box); document.body.append(d); d.onclose = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.close(); }; build(box, d); d.showModal(); };
+function accept(s, x) {
+  popup('Accept this delivery', (b, d) => {
+    const name = h('input', { type: 'text', autocomplete: 'name', maxlength: 80 }), yes = h('input', { type: 'checkbox' }), go = h('button.btn.main', `Accept for ${usd(s.price)}`);
+    b.append(h('p', `${s.langs.map(lang).join(', ')}: ${many(s.n, 'recording')}, ${time(s.sec)}, ${many(s.people, 'speaker')}.`), h('div.text', { tabindex: 0 }, x.licence.text), h('form', { onsubmit: work(go, async () => { await call('take', { sale: s.id, name: name.value, agree: yes.checked, price: s.price }); d.close(); await load(); }) }, h('label', 'Your name', name), h('label.check', yes, `I accept this licence for ${x.company}.`), h('div.btns', go, h('button.btn', { type: 'button', onclick: () => d.close() }, 'Cancel'))));
+  });
+}
+function decline(s) {
+  popup('Not this time', (b, d) => { const why = h('textarea', { maxlength: 500 }), go = h('button.btn.main', 'Send'); b.append(h('p', 'The delivery is closed. The recordings can still be part of a later one.'), h('form', { onsubmit: work(go, async () => { await call('refuse', { sale: s.id, why: why.value }); d.close(); await load(); }) }, h('label', 'What did not fit? (optional)', why), h('div.btns', go, h('button.btn', { type: 'button', onclick: () => d.close() }, 'Cancel')))); });
+}
+async function download(s, b, out) {
+  let r = await call('files', { sale: s.id });
+  if (!r.files) { let after = 0, part = 1, n = 0; do { b.textContent = n ? `Preparing the files, ${n} of ${s.n}` : 'Preparing the files'; const x = await call('files', { sale: s.id, after, part }); n += x.count; after = x.next; part++; } while (after); r = await call('files', { sale: s.id }); }
+  b.textContent = 'Show the files again'; out.replaceChildren(...(r.files || []).map((f) => h('p', h('a', { href: f.url, rel: 'noopener' }, f.name), h('span.soft', `, ${many(f.n, 'recording')}, ${size(f.size)}`))), h('p.soft.small', 'The links work for 24 hours. You can get new ones here.'));
+}
+function deal(s, x) {
+  const top = h('div.top', h('div', h('h3', s.langs.map(lang).join(', ') || 'Recordings'), h('p.soft', `${many(s.n, 'recording')}, ${time(s.sec)}, ${many(s.people, 'speaker')}`)), s.price && h('span.price.num', usd(s.price)));
+  if (s.status === 'sent') return h('div.deal', top, s.listen.length ? h('div', h('p.soft.small', { style: 'padding-bottom:8px' }, 'Some recordings of this delivery'), h('div.rows', s.listen.map((r) => row(tag(r, x), 'd' + s.id + '-')))) : null, s.price ? h('div.btns', h('button.btn.main', { type: 'button', onclick: () => accept(s, x) }, 'Accept'), h('button.btn', { type: 'button', onclick: () => decline(s) }, 'Not this time')) : h('p', 'Write to us below for the price of this delivery.'));
+  if (s.status === 'accepted') return h('div.deal', top, h('p', h('span.state.wait', 'Waiting for your payment')), h('p.soft', `Accepted by ${s.accepted_by} on ${date(s.accepted_at)}. The files open here as soon as the payment has arrived.`), x.pay ? h('div.pay', x.pay) : h('p', 'We send you the payment details by e-mail.'));
+  const out = h('div'), b = h('button.btn.main', { type: 'button' }, 'Download the files'); b.onclick = work(b, () => download(s, b, out));
+  return h('div.deal.past', top, h('p', h('span.state.ok', 'Paid'), h('span.soft', ` ${date(s.paid_at)}`)), h('div.btns', b), out);
+}
+
+// ---------- the page ----------
+const tag = (r, x) => { const l = x.stats.find((s) => s.lang === r.lang); r.langLabel = l ? lang(l) : r.lang; return r; };
+function draw(x) {
+  sound.pause(); now = null; document.title = `Uttevo for ${x.company}`; x.samples.forEach((r) => tag(r, x)); const first = x.samples[0], open = x.sales.filter((s) => s.status !== 'paid'), paid = x.sales.filter((s) => s.status === 'paid'), shown = new Set([first?.id, ...open.flatMap((s) => s.listen.map((r) => r.id))]), rest = x.samples.filter((r) => !shown.has(r.id));
+  stage = first ? h('div', h('p.where'), h('div.line', h('p', h('span.say'))), h('div.ctl', h('button.play', { type: 'button', 'aria-label': 'Play this recording', raw: svg(PLAY, 30), onclick: () => play(now?.r ?? first, now?.key ?? 's' + first.id) }), h('p.who', { 'aria-live': 'polite' }))) : null; if (first) show(first);
+  const total = x.stats.reduce((n, s) => n + s.n, 0), text = h('textarea', { maxlength: 2000, required: true, placeholder: 'For example: 20 hours of read Afaan Oromoo from at least 100 speakers' }), mail = h('input', { type: 'email', autocomplete: 'email', maxlength: 120, required: true }), go = h('button.btn.main', 'Send message'), form = h('form', { onsubmit: work(go, async () => { await call('write', { text: text.value, mail: mail.value }); form.replaceChildren(h('p.note', { role: 'status' }, 'Your message has arrived. We answer by e-mail.')); }) }, h('label', 'What do you need? Language, hours, speakers, by when', text), h('label', 'Your e-mail', mail), h('div.btns', go));
+  document.body.replaceChildren(h('div.wrap', h('header', h('img', { src: '../icon.png', alt: '' }), h('b', 'Uttevo')), h('div.lead', h('h1', `Voice recordings for ${x.company}`), h('p', 'Short sentences, read aloud by people who speak the language every day. Each of them agreed that the recording may train speech technology and be licensed to companies.'))),
+    stage && h('div.stage', h('div.wrap', stage)),
+    h('main.wrap',
+      open.length ? h('section', h('h2', open.some((s) => s.status === 'sent') ? 'Waiting for your answer' : 'Waiting for your payment'), open.map((s) => deal(s, x))) : null,
+      paid.length ? h('section', h('h2', 'Your deliveries'), paid.map((s) => deal(s, x))) : null,
+      rest.length ? h('section', h('h2', 'More to listen to'), h('div.rows', rest.map((r) => row(r, 's')))) : null,
+      h('section', h('h2', 'What is ready now'), total ? h('div.scroll', h('table', h('thead', h('tr', h('th', 'Language'), h('th', 'Recordings'), h('th', 'Voice time'), h('th', 'Speakers'))), h('tbody', x.stats.map((s) => h('tr', h('td', h('b', s.name), s.own && h('span.soft.small', s.own)), h('td.num', s.n.toLocaleString('en-US')), h('td.num', time(s.sec)), h('td.num', s.people.toLocaleString('en-US'))))))) : h('p', 'The first recordings are being collected.'), h('p.soft', `We started collecting in December 2026. The bot is open for ${x.langs} languages, so we can also collect to order.`)),
+      h('section', h('h2', 'How the recordings are made'), h('div.facts',
+        h('div', h('h3', 'One sentence, one file'), h('p', 'Every recording is one short sentence. You get the exact text next to the voice.')),
+        h('div', h('h3', 'With permission'), h('p', 'Before the first recording, speakers confirm that they are 18 or older and agree to this use. The text they agreed to is part of every delivery.')),
+        h('div', h('h3', 'Checked'), h('p', 'Software measures loudness and noise and compares the spoken words with the sentence. Where it is not sure, a person listens.')),
+        h('div', h('h3', 'What a delivery contains'), h('p', 'OGG Opus files as recorded in Telegram, and a table with sentence, length, noise level, a random speaker code and, where the speaker gave them, gender, age group and region. No names.')))),
+      h('section', h('h2', 'Tell us what you need'), form),
+      h('section', h('details', h('summary', 'The licence'), h('div.text', x.licence.text))),
+      h('footer', h('p', 'Uttevo is made by ', h('b', { style: 'font-weight:600' }, x.maker), '.'), h('p.soft', h('a', { href: 'mailto:' + x.email }, x.email), ', Telegram ', h('a', { href: 'https://t.me/' + x.support, target: '_blank', rel: 'noopener' }, '@' + x.support)), x.telegram && !ME ? h('p.soft', h('a', { href: x.telegram, target: '_blank', rel: 'noopener' }, 'Get a message in Telegram'), ' when a new delivery is ready.') : null)));
+  paint();
+}
+function closed(title, text) { document.body.replaceChildren(h('div.gate', h('div', h('img', { src: '../icon.png', alt: 'Uttevo' }), h('h1', title), h('p.soft', text, ' ', h('a', { href: 'mailto:kyvarenlabs@gmail.com' }, 'kyvarenlabs@gmail.com'))))); }
+async function load() {
+  if (!KEY) return closed('This page is private', 'It opens with the link we sent to your company. If you need a new one, write to');
+  try { draw(await call('home', { quiet: ME })); } catch (e) { if (e.message === 'link') closed('This link does not work any more', 'Ask us for a new one:'); else { closed('The page could not be loaded', 'Check your connection and load it again. If that does not help, write to'); } }
+}
+addEventListener('hashchange', () => location.reload());
+load();
+</script>
+</body>
+</html>
