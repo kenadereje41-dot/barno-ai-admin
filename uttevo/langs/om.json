@@ -1,0 +1,156 @@
+{
+ "lang": {
+  "name": "Afaan Oromoo",
+  "iso": "orm",
+  "ui": "om",
+  "on": true,
+  "n": 20,
+  "regions": [
+   [
+    "wallagga",
+    "Wallagga",
+    "Wallagga"
+   ],
+   [
+    "jimma",
+    "Jimma",
+    "Jimma"
+   ],
+   [
+    "illubabor",
+    "Iluu Abbaa Booraa",
+    "Illubabor"
+   ],
+   [
+    "shewa",
+    "Shawaa",
+    "Shewa"
+   ],
+   [
+    "arsi",
+    "Arsii",
+    "Arsi"
+   ],
+   [
+    "bale",
+    "Baalee",
+    "Bale"
+   ],
+   [
+    "hararghe",
+    "Harargee",
+    "Hararghe"
+   ],
+   [
+    "borana",
+    "Boorana",
+    "Borana"
+   ],
+   [
+    "guji",
+    "Gujii",
+    "Guji"
+   ],
+   [
+    "wollo",
+    "Walloo",
+    "Wollo"
+   ],
+   [
+    "other",
+    "Kan biraa",
+    "Other"
+   ]
+  ]
+ },
+ "texts": {
+  "menu.0": "Hojii Haaraa",
+  "menu.1": "Hojii Koo",
+  "menu.2": "Baalansii",
+  "menu.3": "Afeerraa",
+  "menu.4": "Sadarkaa",
+  "menu.5": "Gargaarsa",
+  "menu.6": "Afaan",
+  "consent": "Osoo hin jalqabin dura\n\nUttevo kan hojjete fi sagalee kana kan funaanu KYVAREN Labs dha.\n\n• Sagaleen ati waraabdu teeknooloojii dubbii leenjisuuf oola, dhaabbilee tokkoo oliifis eeyyamamuu danda'a.\n• Dhaabbileen sun afaan sagalichaa ni argu. Saala, garee umurii fi naannoo kee garuu yoo ati kennite qofa argu. Maqaan kee gonkumaa hin kennamuuf.\n• Waraabuun fedhiidhaani. Fakkeenyi jalqabaa kun kaffaltii hin qabu.\n• Yeroo barbaadde /delete jettee sagalee kee as irraa haquu dandeessa. Kan dhaabbataaf kenname garuu deebi'uu hin danda'u.\n• Umuriin kee 18 fi isaa ol ta'uu qaba.\n\nNi eeyyamtaa?",
+  "agree": "Umuriin koo 18+, nan eeyyama",
+  "intro": "Gaaffii gaggabaabaa sadii qabna. Dhaabbileen sagalee kee haala gaariin akka fayyadaman gargaaru, kan hin barbaanne dabarsuu dandeessa.",
+  "gender": "Saalli kee?",
+  "female": "Dubartii",
+  "male": "Dhiira",
+  "age": "Umuriin kee meeqa gidduutti argama?",
+  "region": "Afaan Oromoo naannoo kamitti dubbachuu baratte?",
+  "skip": "Dabarsi",
+  "saved": "Kuufameera. Galatoomi!",
+  "hi": "Akkam {name}, baga gara Uttevo nagaan dhufte!\n\nHima jalqabaa argachuuf <b>Hojii Haaraa</b> tuqi. Sagalee kee idileetiin dubbisi, waraabi, achiis ergi.",
+  "fresh": "Haaraadhaa? {video} ykn <b>Gargaarsa</b> bani.",
+  "freshHelp": "Haaraadhaa? <b>Gargaarsa</b> bani.",
+  "shortVideo": "Viidiyoo gabaabaa ilaali",
+  "foot.0": "Chaanaalii",
+  "foot.1": "Viidiyoo",
+  "foot.2": "Support",
+  "task": "Hima {number}/{all}. Sagalee ol kaasii dubbisi:\n\n<blockquote><b>{sentence}</b></blockquote>\nButton maaykiroofoonii cuqaasii qabi, hima sana akkuma barreeffametti dubbisi, achiis gadi dhiisi. Ofumaan ni ergama.",
+  "noMore": "Himoota afaan kanaan jiran hunda waraabdee xumurteetta. Galatoomi! Dhiyeenyatti kan biraa ni dabalama.",
+  "pick": "Afaan ati gaarii dubbattu filadhu",
+  "notHere": "Afaan koo as hin jiru",
+  "typeLang": "Afaan kam dubbatta? Maqaa isaa barreessi.",
+  "noted": "Galatoomi! Galmeessineerra, afaanota haaraa tokko tokkoon ni dabalna. Ammaaf afaan biraa ati dubbattu filachuu dandeessa.",
+  "closed": "Hojiin haaraan yeroof dhaabbateera. Yeroo deebi'ee banamu chaanaalii irratti sitti himna.",
+  "daily": "Hojii har'aa {number} xumurteetta. Galatoomi! Boru deebi'ii kottu.",
+  "blocked": "Hojii hojjechuuf eeyyamni kee cufameera. Dogoggora yoo sitti fakkaate {support} quunnami.",
+  "needTask": "Dura hima argachuuf <b>Hojii Haaraa</b> tuqi.",
+  "forwarded": "Maaloo ati mataan kee waraabi. Sagaleen bakka biraatii dabarfame hin fudhatamu.",
+  "length": "Sagaleen sun sekondii {min} hanga {max} gidduu ta'uu qaba. Maaloo irra deebi'ii waraabi.",
+  "got": "Nu gaheera! Hanga qorataan dhaggeeffatutti sagaleen kee ni eega.",
+  "next": "Hima itti aanu",
+  "sendVoice": "Maaloo <b>ergaa sagalee</b> ergi: button maaykiroofoonii cuqaasii qabiitii hima sana dubbisi.",
+  "choose": "Menu irraa filadhu. Waan biraatiif {support} quunnami.",
+  "help": "Gaaffilee yeroo baay'ee gaafataman:",
+  "tutorials": "Viidiyoo barnootaa ilaali",
+  "support": "Support quunnami",
+  "news": "Oduu Uttevo dubbisi",
+  "about": "Waa'ee Uttevo",
+  "privacy": "Ragaa kee",
+  "watch": "Viidiyoo ilaali",
+  "approved": "Fudhatame",
+  "hold": "Eegaa jira",
+  "rejected": "Hin fudhatamne",
+  "noneYet": "Sagaleen ammallee hin jiru. Jalqabuuf Hojii Haaraa tuqi.",
+  "why.noise": "Waca duubaa",
+  "why.words": "Jecha hir'ate ykn jijjiirame",
+  "why.quiet": "Sagalee baay'ee xiqqaa",
+  "why.other": "Sagaleen hin hubatamu",
+  "balance": "Sagalee fudhatame: <b>{approved}</b>\nYeroo sagalee fudhatame: <b>daqiiqaa {min} sekondii {sec}</b>\nEegaa jira: <b>{hold}</b>\n\nHojiiwwan amma jiran fakkeenya fedhii ti, kaffaltii hin qaban.",
+  "referral": "Hiriyoota seenan: <b>{joined}</b>\nHiriyoota sagaleen isaanii fudhatame: <b>{approved}</b>\n\nLink afeerraa kee hiriyaaf ergi:",
+  "share": "Hiriyootaaf qoodi",
+  "copy": "Link koo koppii godhi",
+  "shareText": "Sagalee keetiin AI'n afaan keenya akka hubatu gargaari.",
+  "rank": "Sadarkaan kee: <b>#{rank}</b>\nSagalee fudhatame: <b>{approved}</b>",
+  "noRank": "Sagaleen kee jalqabaa yeroo fudhatamu sadarkaa argatta.",
+  "okNote": "✅ Sagaleen kee fudhatameera. Galatoomi!",
+  "noNote": "❌ Sagaleen kee hin fudhatamne: {reason}.",
+  "again": "Irra deebi'ii waraabuuf Hojii Haaraa tuqi.",
+  "language": "Afaan: <b>{language}</b>. Itti fufuuf Hojii Haaraa tuqi.",
+  "del": "Kun akkaawuntii kee fi sagalee kee hunda Uttevo irraa haqa. Deebisuun hin danda'amu.",
+  "delYes": "Hunda haqi",
+  "delDone": "Akkaawuntiin kee fi sagaleen kee haqameera. Deebi'uu yoo barbaadde /start ergi.",
+  "delFail": "Rakkoon uumameera, homtuu hin haqamne. Maaloo irra deebi'ii yaali.",
+  "aboutText": "<b>Uttevo</b>\n\nAI'n ammallee afaanota addunyaa hedduu haala gaariin hin hubatu. Uttevo namoota afaan sana dubbatan irraa sagalee gaggabaabaa funaana, teeknooloojiin dubbii akka baratuuf.\n\nSagaleen hundi eeyyama namaatiin kennama, namaan qoratama, maqaa malee qoodama.",
+  "privacyText": "<b>Ragaa kee</b>\n\n<b>Eenyu:</b> Uttevo kan hojjete KYVAREN Labs dha. Ragaa keetiif itti gaafatamummaa qaba.\n\n<b>Maal kuufna:</b> ID Telegram kee, maqaa fi username kee, afaan kee, saala, garee umurii fi naannoo ati kennite, akkasumas sagalee kee.\n\n<b>Maaliif:</b> fakkeenya sagalee teeknooloojii dubbii leenjisu qopheessuuf. Sagaleen fudhatame dhaabbileef eeyyamamuu danda'a, garuu maqaa, ID fi username kee malee.\n\n<b>Eessatti:</b> database fi kuusaa dhoksaa Jarman keessa jiru, akkasumas Telegram keessatti.\n\n<b>Hamma yoomiitti:</b> hanga ati /delete jettee haqxutti. Kan dhaabbataaf kenname garuu deebi'uu hin danda'u.\n\n<b>Gaaffii:</b> {support}",
+  "faq.task.0": "Hojii akkamittan hojjedha?",
+  "faq.task.1": "1. Hojii Haaraa tuqi\n2. Hima sana dubbisi\n3. Button maaykiroofoonii cuqaasii qabiitii sagalee ol kaasii dubbisi\n4. Gadi dhiisi, ni ergama\n\nItti fufuuf Hima itti aanu tuqi.",
+  "faq.good.0": "Sagalee gaarii akkamittan waraaba?",
+  "faq.good.1": "Bakka callisaa taa'i, bilbila afaan kee irraa gara sentimeetira 20 fageessi, hima sanas akkuma barreeffametti sagalee kee idileetiin dubbisi.",
+  "faq.hold.0": "Sagaleen koo maaliif eegaa jira?",
+  "faq.hold.1": "Sagaleen hundi osoo hin fudhatamin dura qorataadhaan dhaggeeffatama. Hanga sanatti ni eega. Hojii Koo keessatti hordofuu dandeessa.",
+  "faq.rej.0": "Sagaleen koo maaliif hin fudhatamne?",
+  "faq.rej.1": "Sababoonni yeroo baay'ee mul'atan: waca duubaa, jecha hir'ate ykn jijjiirame, ykn sagalee baay'ee xiqqaa. Bot'ichi sababa isaa sitti hima. Hojii Haaraa tuqi, himni sun irra deebi'ee dhufa.",
+  "faq.limit.0": "Hojii meeqa hojjechuu danda'a?",
+  "faq.limit.1": "Hamma himoonni afaan keetiin banaa ta'an jiranitti. Yeroo dhuman Hojii Haaraa sitti hima.",
+  "faq.pay.0": "Kaffaltiin akkamitti hojjeta?",
+  "faq.pay.1": "Hojiiwwan amma jiran fakkeenya fedhii ti, kaffaltii hin qaban. Hojiin kaffaltii qabu yeroo jiraatu, gatiin isaa osoo hin jalqabin dura sitti agarsiifama.",
+  "faq.ref.0": "Afeerraan akkamitti hojjeta?",
+  "faq.ref.1": "Afeerraa keessaa link kee qoodi. Sagaleen hiriyaa keetii yoo fudhatame afeerraan kee ni lakkaa'ama. Akkaawuntiin sobaa hin lakkaa'amu.",
+  "faq.use.0": "Sagaleen koo maaliif oola?",
+  "faq.use.1": "Sagaleen kee teeknooloojii dubbii leenjisuuf oola, dhaabbilee tokkoo oliifis eeyyamamuu danda'a. Maqaan kee hin kennamuuf. Sagalee kee Uttevo irraa haquuf /delete ergi."
+ }
+}

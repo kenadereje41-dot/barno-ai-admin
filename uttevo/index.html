@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F1EDFC">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+C+9Jrl2vZWSFFsoQiqQzFPk5Pa1PiRsrL8Iwz++gCg=' https://telegram.org; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://yrxjaxfkmivvqwojsppo.supabase.co; media-src 'self' blob: https://yrxjaxfkmivvqwojsppo.supabase.co; connect-src 'self' blob: https://yrxjaxfkmivvqwojsppo.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Uttevo</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Uttevo dashboard. A toy tape recorder for listening; everything around it stays quiet. */
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(pop500.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(pop600.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(pop700.woff2) format("woff2")}
+:root{--ink:#24104A;--ground:#F1EDFC;--sheet:#fff;--line:#DDD3F4;--soft:#665987;--violet:#6A3FF2;--violet-deep:#4C27C4;--wash:#E6DEFB;--mint:#2BD6A6;--mint-deep:#0B7A5B;--mint-wash:#D6F6EC;--amber:#FFC533;--amber-wash:#FFF0C7;--amber-deep:#7A5200;--rose:#F2405F;--rose-deep:#B3193A;--rose-wash:#FFE0E6;--cream:#FFF8EC;--screen:#1C0E3D;
+--nav:68px;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{background:var(--ground);color:var(--ink);font:500 16px/1.5 Poppins,"Noto Sans Ethiopic","Abyssinica SIL",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+a{color:var(--violet-deep)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+h1{font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.soft{color:var(--soft)}.small{font-size:14px;line-height:1.45}.num{font-variant-numeric:tabular-nums}.gone{display:none!important}
+.svg{display:block;flex:none}
+/* frame */
+#app{max-width:1180px;margin:0 auto;padding:0 16px calc(var(--nav) + 28px + var(--safe))}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0 14px}
+.top .face{width:44px;height:44px;border-radius:13px;flex:none}
+.top h1{flex:1;min-width:0}.top select{width:auto;max-width:46%;min-height:42px;padding-top:6px;padding-bottom:6px;font-size:15px;font-weight:600}
+.rail{display:none}
+.nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:var(--sheet);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe))}
+.nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:14px;font-size:12px;font-weight:600;line-height:1.3;color:var(--soft);text-decoration:none;position:relative}
+.nav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav a[aria-current]{background:var(--wash);color:var(--ink)}
+.dot{position:absolute;top:1px;left:calc(50% + 7px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.load{position:fixed;z-index:60;left:0;top:0;height:3px;width:100%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s}
+.load.on{opacity:1}.load::after{content:"";position:absolute;inset:0;width:38%;background:var(--violet);border-radius:3px;animation:run 1s linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+/* blocks */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack{display:grid;gap:14px;align-content:start}.stack>*{min-width:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row.tight{flex-wrap:nowrap}.grow{flex:1;min-width:0}
+.list{background:var(--sheet);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.list>*{border-top:1px solid var(--line)}.list>:first-child{border-top:0}
+.item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;text-align:left;text-decoration:none;color:inherit}
+button.item:hover,a.item:hover{background:#FAF8FF}
+.item b{font-weight:600;display:block;line-height:1.35}
+.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:13px;border:2px solid var(--ink);background:var(--sheet);font-weight:600;line-height:1.25;text-decoration:none;color:var(--ink)}
+.btn:hover{background:#FAF8FF}.btn.main{background:var(--violet);color:#fff}.btn.main:hover{background:var(--violet-deep)}
+.btn.bad{border-color:var(--rose-deep);color:var(--rose-deep)}.btn.bad:hover{background:var(--rose-wash)}
+.btn.light{border-color:transparent;background:var(--wash)}.btn.light:hover{background:#DACFF8}.btn.wide{width:100%}.btn.s{min-height:38px;padding:5px 13px;font-size:14px;border-radius:11px}
+.btn[disabled]{opacity:.5;cursor:default}
+.icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;flex:none}.icon:hover{background:var(--wash)}
+.field{display:grid;gap:6px}.field>span,.field>label{font-weight:600;font-size:15px}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],input[type=url],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #C9BCEB;background:#fff;font-size:16px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}select{padding-right:34px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2324104A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--violet)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--wash);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-height:40px;padding:6px 11px;border-radius:11px;font-weight:600;font-size:15px;line-height:1.25;color:var(--soft);white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.switch{padding:0;display:flex;align-items:center;gap:14px;width:100%;text-align:left}.switch i{flex:none;width:52px;height:31px;border-radius:16px;border:2px solid var(--ink);background:#fff;position:relative;transition:background .15s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:var(--ink);transition:transform .15s}.switch[aria-checked=true] i{background:var(--mint)}.switch[aria-checked=true] i::after{transform:translateX(21px)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:9px;font-size:14px;font-weight:600;line-height:1.4;background:var(--wash)}
+.tag.ok{background:var(--mint-wash);color:#075440}.tag.wait{background:var(--amber-wash);color:var(--amber-deep)}.tag.no{background:var(--rose-wash);color:#8E0F2B}
+.note{padding:13px 16px;border-radius:14px;background:var(--amber-wash);color:#4F3600;font-size:15px}.note.bad{background:var(--rose-wash);color:#7C0C25}.note.ok{background:var(--mint-wash);color:#063F30}
+.hold{text-align:center;padding:34px 18px}.hold .svg{margin:0 auto 12px}.hold p{max-width:34ch;margin:6px auto 16px;color:var(--soft)}
+/* the recorder */
+.deck{background:var(--violet);border:3px solid var(--ink);border-radius:30px;padding:14px;max-width:620px;margin:0 auto;width:100%}
+.label{background:var(--cream);border:3px solid var(--ink);border-radius:19px;padding:15px 18px 18px;min-height:132px;display:flex;flex-direction:column}
+.label .who{font-size:14px;font-weight:600;color:#7A5B2B;display:flex;justify-content:space-between;gap:10px}
+.label .say{margin:auto 0;padding-top:8px;font-size:clamp(23px,6.6vw,33px);font-weight:700;line-height:1.28;letter-spacing:-.015em;text-wrap:balance}
+.screen{position:relative;margin-top:12px;background:var(--screen);border:3px solid var(--ink);border-radius:19px;color:#fff;padding:8px 14px 12px}
+.screen canvas{display:block;width:100%;height:92px}.screen input[type=range]{position:absolute;left:14px;top:8px;width:calc(100% - 28px);height:92px;opacity:0;cursor:pointer;margin:0}
+.screen input[type=range]:focus-visible{opacity:.25}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.play{width:58px;height:58px;flex:none;border-radius:50%;background:var(--amber);border:3px solid #fff;display:grid;place-items:center}.play:active{transform:scale(.94)}
+.ctl .time{font-weight:600;font-size:17px}.rate{margin-left:auto;min-width:54px;min-height:42px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.hint{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:10px;min-height:21px;color:#CFC4F2}.hint i{width:11px;height:11px;border-radius:50%;background:#8E80BC;flex:none}.hint.ok i{background:var(--mint)}.hint.warn i{background:var(--amber)}
+.person{max-width:620px;margin:0 auto;width:100%;display:flex;align-items:center;gap:10px;padding:0 6px;text-align:left}
+.keys{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;max-width:620px;margin:0 auto;width:100%;padding-bottom:7px}.keys.why{grid-template-columns:1fr 1fr}
+.key{min-height:66px;padding:8px 10px;border:3px solid var(--ink);border-radius:20px;font-weight:700;font-size:18px;line-height:1.2;box-shadow:0 6px 0 var(--ink);background:var(--sheet);transition:transform .06s,box-shadow .06s}
+.key:active,.key.down{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.key.yes{background:var(--mint)}.key.no{background:#FFB9C5}.keys.why .key{font-size:16px;min-height:60px}
+.keys .cancel{grid-column:1/-1}
+/* chart */
+.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font:500 12px Poppins,sans-serif;fill:var(--soft)}
+.bars{display:grid;gap:14px}.barline{height:14px;border-radius:0 4px 4px 0;background:var(--violet);min-width:2px}
+.tip{position:absolute;z-index:5;transform:translate(-50%,-100%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 11px;font-size:13px;line-height:1.4;white-space:nowrap;pointer-events:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px 7px 0;text-align:right;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft);border-top:0}
+details>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--soft);padding:6px 0}
+/* chat bubble preview */
+.chat{background:#D9CDF7;border-radius:18px;padding:14px}.bubble{background:#fff;border-radius:16px 16px 16px 5px;overflow:hidden;max-width:420px;font-size:15px;line-height:1.45}
+.bubble .in{padding:10px 14px 12px;white-space:pre-wrap}.bubble img,.bubble video{display:block;width:100%;max-height:340px;object-fit:cover;background:var(--screen)}
+.under{max-width:420px;margin-top:5px;padding:9px;border-radius:12px;background:#2FB889;color:#fff;font-weight:600;text-align:center;font-size:15px}
+.tools{display:flex;gap:4px}.tools button{min-width:44px;height:40px;border-radius:10px;background:var(--wash);font-size:16px}
+.count{font-size:13px;color:var(--soft);text-align:right}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.pics img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--wash)}
+.meter{height:12px;border-radius:6px;background:var(--wash);overflow:hidden}.meter i{display:block;height:100%;background:var(--violet);border-radius:6px;transition:width .3s}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:15px}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:600;text-align:right}
+/* dialog, toast */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;background:var(--sheet);color:var(--ink);border-radius:24px 24px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(28,14,61,.55)}dialog .in{padding:20px 18px calc(22px + var(--safe));display:grid;gap:14px}dialog .bar{display:flex;align-items:start;gap:10px}dialog .bar h2{flex:1;padding-top:8px;font-size:20px}
+.toast{position:fixed;z-index:70;left:16px;right:16px;bottom:calc(var(--nav) + 18px + var(--safe));margin:0 auto;max-width:460px;display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:15px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;line-height:1.4}
+.toast span{flex:1}.toast button{color:var(--amber);font-weight:700;min-height:34px;padding:0 6px}.toast.bad{background:var(--rose-deep)}
+/* sign-in */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}.gate form{width:100%;max-width:390px;display:grid;gap:16px}.gate .svg{margin:0 auto}.gate h1{text-align:center;font-size:28px}
+.two{display:grid;gap:14px;align-items:start}.two>*{min-width:0}
+@media(min-width:760px){dialog{margin:auto;border-radius:24px}.two{grid-template-columns:1fr 1fr;gap:16px}}
+@media(min-width:980px){
+ #app{display:grid;grid-template-columns:228px minmax(0,1fr);gap:34px;padding:0 24px 40px}.nav{display:none}
+ .rail{display:block;position:sticky;top:0;height:100dvh;padding:20px 0;overflow:auto}.rail .brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:-.02em;padding:0 10px 18px}.rail .brand img{width:42px;height:42px;border-radius:12px}
+ .rail a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;font-weight:600;font-size:15px;color:var(--soft);text-decoration:none;position:relative}.rail a:hover{background:#E9E2FB}.rail a[aria-current]{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.rail .dot{position:static;margin-left:auto}
+ .top{padding:24px 0 18px}.top .face{display:none}h1{font-size:29px}.toast{bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="iv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A98BFF"/><stop offset="1" stop-color="#6A3FF2"/></linearGradient><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BF5CA"/><stop offset="1" stop-color="#1FC99B"/></linearGradient><linearGradient id="iy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE06B"/><stop offset="1" stop-color="#FFAE1A"/></linearGradient><linearGradient id="ir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#F2405F"/></linearGradient></defs></svg>
+<script>
+const ICONS = {"new-task": "<path d=\"M20 44A26 26 0 0 0 72 44M46 70V88M32 90H60\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"17\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 44A26 26 0 0 0 72 44M46 70V88M32 90H60\" fill=\"none\" stroke=\"#FFC533\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"7\" width=\"34\" height=\"54\" rx=\"17\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29 32V24A17 17 0 0 1 63 24V32Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"78\" cy=\"22\" r=\"17\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M78 14V30M70 22H86\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "my-tasks": "<path d=\"M9 24Q9 17 16 17H37L46 27H84Q91 27 91 34V78Q91 86 83 86H17Q9 86 9 78Z\" fill=\"#5A2FE0\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 42Q9 36 16 36H84Q91 36 91 42V78Q91 86 83 86H17Q9 86 9 78Z\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 55V67M39 48V74M50 53V69M61 46V76M72 55V67\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "balance": "<path d=\"M14 30L68 12Q75 10 77 17L81 30Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"28\" width=\"82\" height=\"58\" rx=\"12\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M62 46H94V68H62A11 11 0 0 1 62 46Z\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"57\" r=\"5\" fill=\"#fff\"/><path d=\"M20 40H46\" fill=\"none\" stroke=\"#FFF6C9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "referral": "<g transform=\"translate(68 38) scale(1)\"><path d=\"M-26 44Q-26 8 0 8T26 44Z\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cy=\"-10\" r=\"17\" fill=\"#FFE06B\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><g transform=\"translate(36 46) scale(1.12)\"><path d=\"M-26 44Q-26 8 0 8T26 44Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cy=\"-10\" r=\"17\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><circle cx=\"80\" cy=\"74\" r=\"17\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M80 66V82M72 74H88\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "rank": "<path d=\"M26 22H12Q12 46 32 48M74 22H88Q88 46 68 48\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 22H12Q12 46 32 48M74 22H88Q88 46 68 48\" fill=\"none\" stroke=\"#FFC533\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 12H76V38A26 26 0 0 1 24 38Z\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M44 63H56V76H44Z\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"28\" y=\"75\" width=\"44\" height=\"15\" rx=\"6\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 19l5.5 10 11 2-7.700 8 1.500 11.500-10.300-5-10.300 5 1.500-11.500-7.700-8 11-2z\" fill=\"#fff\"/>", "help": "<path d=\"M50 9C76 9 92 24 92 45S76 81 50 81Q42 81 36 79L18 91L21 72Q8 62 8 45C8 24 24 9 50 9Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 35Q39 24 51 24Q63 25 63 36Q62 45 50 48V54\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"67\" r=\"5.500\" fill=\"#26104F\"/>", "language": "<circle cx=\"50\" cy=\"50\" r=\"41\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 9Q26 28 26 50T50 91M50 9Q74 28 74 50T50 91M13 36H87M13 64H87\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"41\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "on-hold": "<path d=\"M26 14H74V24Q74 40 56 50Q74 60 74 76V86H26V76Q26 60 44 50Q26 40 26 24Z\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 30H66Q62 40 50 45Q38 40 34 30Z\" fill=\"#FFB31F\"/><path d=\"M32 82Q34 66 50 63Q66 66 68 82Z\" fill=\"#FFB31F\"/><rect x=\"17\" y=\"7\" width=\"66\" height=\"13\" rx=\"6\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"17\" y=\"80\" width=\"66\" height=\"13\" rx=\"6\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "recording-quality": "<path d=\"M50 7L87 20V46Q87 78 50 93Q13 78 13 46V20Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M28 43V53M39 34V62M50 26V70M61 34V62M72 43V53\" fill=\"none\" stroke=\"#fff\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "not-approved": "<circle cx=\"50\" cy=\"50\" r=\"41\" fill=\"url(#ir)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M34 34L66 66M66 34L34 66\" fill=\"none\" stroke=\"#fff\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "task-limit": "<rect x=\"15\" y=\"15\" width=\"70\" height=\"77\" rx=\"11\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"33\" y=\"6\" width=\"34\" height=\"19\" rx=\"8\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M27 42L33 48L43 36M27 67L33 73L43 61\" fill=\"none\" stroke=\"#1FC99B\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M55 43H72M55 68H72\" fill=\"none\" stroke=\"#8F6BFF\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "payout": "<circle cx=\"43\" cy=\"43\" r=\"36\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"43\" r=\"25\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" opacity=\".7\"/><path d=\"M53 33Q43 25 35 32Q30 40 43 43Q56 46 51 54Q43 61 33 53M43 22V27M43 59V64\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"74\" cy=\"74\" r=\"20\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M74 64V83M66 76L74 84L82 76\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "support": "<path d=\"M18 56V46A32 32 0 0 1 82 46V56M82 66Q80 86 58 87\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 56V46A32 32 0 0 1 82 46V56M82 66Q80 86 58 87\" fill=\"none\" stroke=\"#A98BFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"52\" r=\"24\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"42\" width=\"20\" height=\"30\" rx=\"9\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"72\" y=\"42\" width=\"20\" height=\"30\" rx=\"9\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"50\" r=\"4\" fill=\"#26104F\"/><circle cx=\"58\" cy=\"50\" r=\"4\" fill=\"#26104F\"/><path d=\"M43 61Q50 67 57 61\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"55\" cy=\"87\" r=\"7\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "news": "<path d=\"M28 58L34 86Q35 91 40 91H47Q52 91 51 86L46 62Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M22 34L66 12V82L22 60Z\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"32\" width=\"20\" height=\"30\" rx=\"8\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"67\" cy=\"47\" rx=\"10\" ry=\"35\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86 34Q91 47 86 60\" fill=\"none\" stroke=\"#FFC533\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "tutorial": "<rect x=\"6\" y=\"16\" width=\"88\" height=\"68\" rx=\"20\" fill=\"url(#ir)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 35L66 50L41 65Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"7\" stroke-linejoin=\"round\"/>", "more": "<rect x=\"8\" y=\"8\" width=\"84\" height=\"84\" rx=\"24\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"28\" cy=\"50\" r=\"7.500\" fill=\"#fff\"/><circle cx=\"50\" cy=\"50\" r=\"7.500\" fill=\"#fff\"/><circle cx=\"72\" cy=\"50\" r=\"7.500\" fill=\"#fff\"/>", "picture": "<rect x=\"7\" y=\"15\" width=\"86\" height=\"70\" rx=\"14\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 74L36 46L54 66L66 54L88 76Q86 82 79 82H21Q14 82 12 74Z\" fill=\"url(#ig)\" stroke=\"#26104F\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"67\" cy=\"35\" r=\"9\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"4\"/>", "box": "<path d=\"M12 34H88V80Q88 89 79 89H21Q12 89 12 80Z\" fill=\"url(#iy)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M20 13H80L90 36H10Z\" fill=\"#FFE68A\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M41 36H59V54L50 48L41 54Z\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "gear": "<rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(0 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(45 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(90 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(180 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(225 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(270 50 50)\"/><rect x=\"42\" y=\"5\" width=\"16\" height=\"20\" rx=\"5\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" transform=\"rotate(315 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"url(#iv)\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#FFF8EC\" stroke=\"#26104F\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>"};
+const MIC = "<defs><radialGradient id=\"mbg\" cx=\".5\" cy=\".38\" r=\".75\"><stop offset=\"0\" stop-color=\"#8F6BFF\"/><stop offset=\".55\" stop-color=\"#6A3FF2\"/><stop offset=\"1\" stop-color=\"#4A22C4\"/></radialGradient><linearGradient id=\"mu\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFDC5E\"/><stop offset=\"1\" stop-color=\"#FFB31F\"/></linearGradient><linearGradient id=\"mg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5CF0C0\"/><stop offset=\"1\" stop-color=\"#22CFA0\"/></linearGradient><linearGradient id=\"meye\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2A1160\"/><stop offset=\".55\" stop-color=\"#4A22C4\"/><stop offset=\"1\" stop-color=\"#9A78FF\"/></linearGradient><clipPath id=\"mcap\"><rect x=\"326\" y=\"150\" width=\"372\" height=\"526\" rx=\"186\"/></clipPath></defs><g transform=\"translate(512 505) scale(1.09) translate(-512 -508)\"><g fill=\"none\" stroke=\"#6A3FF2\" stroke-width=\"26\" stroke-linecap=\"round\"><path d=\"M252 236 Q216 288 214 350\"/><path d=\"M772 236 Q808 288 810 350\"/><path d=\"M186 196 Q138 262 134 340\" opacity=\".5\"/><path d=\"M838 196 Q886 262 890 340\" opacity=\".5\"/></g><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M512 760V846M396 858H628\" stroke=\"#26104F\" stroke-width=\"100\"/><path d=\"M248 470V496A264 264 0 0 0 776 496V470\" stroke=\"#26104F\" stroke-width=\"104\"/><path d=\"M512 760V846M396 858H628\" stroke=\"url(#mu)\" stroke-width=\"62\"/><path d=\"M396 858H628M512 780V850\" stroke=\"#FFB31F\" stroke-width=\"62\"/><path d=\"M248 470V496A264 264 0 0 0 776 496V470\" stroke=\"url(#mu)\" stroke-width=\"66\"/><path d=\"M238 474V496A274 274 0 0 0 300 668\" stroke=\"#FFF3B8\" stroke-width=\"14\"/></g><g clip-path=\"url(#mcap)\"><rect x=\"326\" y=\"150\" width=\"372\" height=\"526\" fill=\"#FFF8EC\"/><path d=\"M672 330H700V680H420Q672 640 672 440Z\" fill=\"#EBDDF5\"/><path d=\"M326 150H698V372Q512 316 326 372Z\" fill=\"url(#mg)\"/><g stroke=\"#0E8F72\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M430 176V318M512 160V306M594 176V318\"/><path d=\"M340 252Q512 216 684 252\"/></g><path d=\"M326 372Q512 316 698 372\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"20\"/></g><path d=\"M374 284Q388 214 440 190\" fill=\"none\" stroke=\"#fff\" stroke-width=\"20\" stroke-linecap=\"round\" opacity=\".85\"/><rect x=\"326\" y=\"150\" width=\"372\" height=\"526\" rx=\"186\" fill=\"none\" stroke=\"#26104F\" stroke-width=\"22\"/><g id=\"me\"><ellipse cx=\"428\" cy=\"466\" rx=\"45\" ry=\"57\" fill=\"url(#meye)\" stroke=\"#26104F\" stroke-width=\"8\"/><circle cx=\"444\" cy=\"442\" r=\"18\" fill=\"#fff\"/><circle cx=\"413\" cy=\"490\" r=\"9\" fill=\"#fff\"/></g><use href=\"#me\" x=\"168\"/><ellipse cx=\"380\" cy=\"548\" rx=\"28\" ry=\"17\" fill=\"#FF8FA3\" opacity=\".75\"/><ellipse cx=\"644\" cy=\"548\" rx=\"28\" ry=\"17\" fill=\"#FF8FA3\" opacity=\".75\"/><path d=\"M464 544Q512 556 560 544Q556 612 512 612Q468 612 464 544Z\" fill=\"#7A1840\" stroke=\"#26104F\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M482 592Q512 566 542 592Q530 606 512 606Q494 606 482 592Z\" fill=\"#FF7A90\"/></g>";
+'use strict';
+// Both values are public: they only open the door for signing in. Everything is checked on the server.
+const API = 'https://yrxjaxfkmivvqwojsppo.supabase.co', KEY = 'sb_publishable_pQ-JEZUbDJpMGJqXScK9gQ_20tgW5MZ', FN = 'https://yrxjaxfkmivvqwojsppo.supabase.co/functions/v1/uttevo-admin';
+const HERE = new URL('.', location.href).href;
+const store = { get(k) { try { return localStorage.getItem('uttevo_' + k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem('uttevo_' + k) : localStorage.setItem('uttevo_' + k, v); } catch { /* private window */ } } };
+let UI = store.get('ui') || 'om';
+const T = (om, en) => UI === 'om' ? om : en;
+
+const PAINT = document.querySelector('svg'); // the colours of the drawings
+const redraw = (...x) => document.body.replaceChildren(PAINT, ...x);
+
+// ---------- small tools ----------
+// Parts that depend on something: null and false are left out instead of being written as words.
+for (const f of ['append', 'replaceChildren']) { const first = Element.prototype[f]; Element.prototype[f] = function (...k) { return first.apply(this, k.flat(9).filter((x) => x != null && x !== false)); }; }
+const $ = (s, e = document) => e.querySelector(s);
+const add = (e, kids) => { for (const k of kids.flat(9)) if (k != null && k !== false) e.append(k); return e; };
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split('.'), e = document.createElement(name || 'div');
+  if (cls.length) e.className = cls.join(' ');
+  if (props == null || typeof props !== 'object' || props instanceof Node || Array.isArray(props)) { kids.unshift(props); props = {}; }
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e[k.toLowerCase()] = v; else if (k === 'raw') e.innerHTML = v; else if (k === 'value' || k === 'checked' || k === 'disabled') e[k] = v; else e.setAttribute(k, v === true ? '' : v);
+  }
+  return add(e, kids);
+}
+const icon = (name, size = 28) => h('span', { raw: `<svg class="svg" viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">${ICONS[name]}</svg>` }).firstChild;
+const face = (size) => h('span', { raw: `<svg class="svg" viewBox="60 40 904 904" width="${size}" height="${size}" aria-hidden="true">${MIC}</svg>` }).firstChild;
+const line = (d, size = 22) => `<svg class="svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const G = { back: '<path d="M15 5l-7 7 7 7"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', next: '<path d="M9 5l7 7-7 7"/>', play: '<path d="M8 5.500v13l11-6.500z" fill="#24104A" stroke="#24104A"/>', pause: '<path d="M8 5v14M16 5v14" stroke="#24104A" stroke-width="4.500"/>', edit: '<path d="M4 20l1-4L16.500 4.500l3 3L8 19z"/>', bin: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>' };
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const long = (s) => s < 60 ? T(`sekondii ${s}`, `${s} sec`) : T(`daqiiqaa ${Math.floor(s / 60)} sek ${s % 60}`, `${Math.floor(s / 60)} min ${s % 60} sec`);
+const date = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(d));
+const when = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(d));
+const size = (b) => b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : Math.ceil(b / 1e3) + ' KB';
+const tme = (path) => 'https://t.me/' + path;
+const LANG3 = [['om', 'Afaan Oromoo'], ['am', 'አማርኛ'], ['en', 'English']];
+
+// ---------- messages, questions ----------
+let toastTimer;
+function toast(text, { bad, action, run, ms = 4500 } = {}) {
+  $('.toast')?.remove(); clearTimeout(toastTimer);
+  const t = h('div.toast' + (bad ? '.bad' : ''), { role: bad ? 'alert' : 'status' }, h('span', text), action && h('button', { type: 'button', onclick: () => { t.remove(); run(); } }, action));
+  document.body.append(t); toastTimer = setTimeout(() => t.remove(), bad ? 7000 : ms);
+}
+function open(title, build) {
+  const d = h('dialog', { 'aria-label': title }), body = h('div.in', h('div.bar', h('h2', title), h('button.icon', { type: 'button', 'aria-label': T('Cufi', 'Close'), raw: line(G.close), onclick: () => d.close() })));
+  d.append(body); document.body.append(d); d.onclose = () => { stopAudio(); d.remove(); d.gone?.(); }; d.onclick = (e) => { if (e.target === d) d.close(); };
+  build(body, d); d.showModal(); return d;
+}
+const ask = (title, text, yes, bad) => new Promise((done) => { let r = false; open(title, (b, d) => { b.append(h('p', text), h('div.row', h('button.btn.grow', { type: 'button', onclick: () => d.close() }, T('Dhiisi', 'Cancel')), h('button.btn.grow' + (bad ? '.bad' : '.main'), { type: 'button', onclick: () => { r = true; d.close(); } }, yes))); d.gone = () => done(r); }); });
+const askText = (title, label, value = '', type = 'text') => new Promise((done) => { let r = null; open(title, (b, d) => { const i = h('input', { type, value }); b.append(h('form.stack', { onsubmit: (e) => { e.preventDefault(); r = i.value.trim(); d.close(); } }, h('label.field', h('span', label), i), h('button.btn.main', T('Itti fufi', 'Continue')))); d.gone = () => done(r); }); });
+
+function explain(code) {
+  const [k, x] = [code.split(':')[0], code.slice(code.indexOf(':') + 1)];
+  const m = {
+    net: ['Quunnamtiin hin jiru. Interneetii kee ilaaliitii irra deebi\'ii yaali.', 'No connection. Check your internet and try again.'],
+    server: ['Sirni kun yeroof deebii hin kennine. Daqiiqaa tokko booda irra deebi\'ii yaali.', 'The server did not answer. Try again in a minute.'],
+    who: ['Akkaawuntiin kun dashboard kana seenuuf eeyyama hin qabu.', 'This account may not open this dashboard.'],
+    empty: ['Bakki duwwaan hafeera. Guutiitii irra deebi\'ii yaali.', 'Something is empty. Fill it in and try again.'],
+    long: [`Barreeffamni sun dheeraadha. Qubee ${x} caaluu hin qabu.`, `That text is too long. The limit is ${x} characters.`],
+    tag: [`Mallattoon ${x} dogoggora qaba. <b>...</b>, <i>...</i> ykn <a href="...">...</a> qofa fayyadami.`, `Check the tag ${x}. Only <b>...</b>, <i>...</i> and <a href="...">...</a> work.`],
+    part: [`${x} hin beekamu. Kutaawwan sanduuqa jala jiran qofa fayyadami.`, `${x} is unknown. Use only the parts listed under the box.`],
+    need: [`Barreeffamni kun ${x} of keessaa qabaachuu qaba.`, `This text must contain ${x}.`],
+    again: ['Namni kun hima kana irra deebi\'ee waraabeera. Kan haaraa sana dhaggeeffadhu.', 'This person has already recorded this sentence again. Listen to the newer one.'],
+    used: ['Himni kun sagalee waan qabuuf hin jijjiiramu, hin haqamus. Dhaabiitii kan haaraa dabali.', 'This sentence has recordings, so it cannot be changed or deleted. Pause it and add a new one.'],
+    same: ['Kun duraan jira.', 'This already exists.'], gone: ['Kun hin argamne. Fuula kana haaromsi.', 'This was not found. Refresh the page.'],
+    rights: ['Bot kun eeyyama hin qabu. Chaanaalii sana > Administrators > UttevoBot keessatti "Change channel info" bani.', 'The bot is missing a right. In the channel open Administrators > UttevoBot and turn on "Change channel info".'],
+    file: ['Faayilli kun hin hojjetu. Suuraa, GIF ykn viidiyoo MP4 filadhu.', 'This file does not work. Choose a picture, a GIF or an MP4 video.'], big: ['Faayilli kun guddaadha. MB 48 caaluu hin qabu.', 'This file is too big. The limit is 48 MB.'],
+    storage: ['Kuusaan yeroof deebii hin kennine. Irra deebi\'ii yaali.', 'Storage did not answer. Try again.'], range: ['Sekondii xiqqaan kan guddaa gadi ta\'uu qaba (1 hanga 300).', 'The shortest must be below the longest (1 to 300 seconds).'],
+    number: ['Lakkoofsa qofa galchi.', 'Enter a number.'], iso: ['Koodiin afaanii qubee 3 ta\'uu qaba, fakkeenyaaf som.', 'The language code has 3 letters, for example som.'], many: ['Yeroo tokkotti himoota 500 qofa galchi.', 'Add at most 500 sentences at a time.'],
+  }[k];
+  if (m) return T(...m);
+  if (k === 'telegram') return /blocked by the user|deactivated|chat not found/i.test(x) ? T('Namni kun bot sana cufeera, kanaaf ergaan hin dhaqqabu.', 'This person has blocked the bot, so the message cannot arrive.') : T('Telegram hin fudhanne: ', 'Telegram refused: ') + x;
+  return T('Rakkoon uumameera: ', 'Something went wrong: ') + code;
+}
+
+// ---------- signing in ----------
+const tgHash = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData');
+const auth = {
+  tg: tgHash || null, s: (() => { try { return JSON.parse(store.get('session')); } catch { return null; } })(),
+  async grant(type, body) {
+    const r = await fetch(`${API}/auth/v1/token?grant_type=${type}`, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(r.status === 429 ? 'wait' : 'login');
+    this.s = { a: j.access_token, r: j.refresh_token, x: Date.now() + (j.expires_in - 90) * 1000 }; store.set('session', JSON.stringify(this.s));
+  },
+  async headers() {
+    if (this.tg) return { 'x-telegram': this.tg };
+    if (!this.s) throw new Error('who');
+    if (this.s.x < Date.now()) { this.busy ??= this.grant('refresh_token', { refresh_token: this.s.r }).finally(() => { this.busy = null; }); try { await this.busy; } catch (e) { if (e.message === 'login') this.out(); throw e.message === 'login' ? new Error('who') : new Error('net'); } }
+    return { authorization: 'Bearer ' + this.s.a };
+  },
+  out() { this.s = null; store.set('session', null); },
+};
+let waiting = 0; const busy = (n) => { waiting += n; $('.load')?.classList.toggle('on', waiting > 0); };
+async function call(action, q = {}, { file, keep, quiet, progress } = {}) {
+  if (!quiet) busy(1);
+  try {
+    const head = await auth.headers(); let status, text;
+    if (file) { // a file goes with a visible progress
+      const f = new FormData(); f.append('q', JSON.stringify({ do: action, ...q })); f.append('file', file, file.name || 'file');
+      [status, text] = await new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open('POST', FN); for (const [k, v] of Object.entries(head)) x.setRequestHeader(k, v); x.upload.onprogress = (e) => progress?.(e.total ? Math.round(100 * e.loaded / e.total) : 0); x.onload = () => ok([x.status, x.responseText]); x.onerror = () => no(new Error('net')); x.send(f); });
+    } else {
+      let r; try { r = await fetch(FN, { method: 'POST', headers: { ...head, 'content-type': 'application/json' }, body: JSON.stringify({ do: action, ...q }), keepalive: Boolean(keep) }); } catch { throw new Error('net'); }
+      status = r.status; text = await r.text();
+    }
+    let j; try { j = JSON.parse(text); } catch { throw new Error('server'); }
+    if (status === 401) { if (!auth.tg) auth.out(); gate(explain('who')); throw new Error('who'); }
+    if (j.error) throw new Error(j.error);
+    return j;
+  } finally { if (!quiet) busy(-1); }
+}
+const fail = (e) => { if (e.message !== 'who') toast(explain(e.message), { bad: true }); console.error(e); };
+// Runs the work of a button once, with the button switched off meanwhile.
+const run = (b, work) => async (e) => { e?.preventDefault?.(); if (b.disabled) return; b.disabled = true; try { await work(b); } catch (x) { fail(x); } finally { b.disabled = false; } };
+const button = (label, cls, work) => { const b = h('button.btn' + cls, { type: 'button' }, label); b.onclick = run(b, work); return b; };
+
+function gate(problem) {
+  stopAudio(); document.querySelectorAll('dialog').forEach((d) => d.close());
+  const mail = h('input', { type: 'email', name: 'email', autocomplete: 'username', required: true, inputmode: 'email' }), pass = h('input', { type: 'password', name: 'password', autocomplete: 'current-password', required: true }), msg = h('div', { role: 'alert' }, problem && h('p.note.bad', problem)), b = h('button.btn.main.wide', T('Seeni', 'Sign in'));
+  redraw(h('div.load'), h('div.gate', h('form', { onsubmit: run(b, async () => {
+    msg.replaceChildren(); busy(1);
+    try { await auth.grant('password', { email: mail.value.trim(), password: pass.value }); await call('counts'); frame(); } catch (e) {
+      if (e.message !== 'who') msg.replaceChildren(h('p.note.bad', e.message === 'login' ? T('Email ykn password dogoggora. Irra deebi\'ii yaali.', 'Wrong e-mail or password. Try again.') : e.message === 'wait' ? T('Yeroo baay\'ee yaalameera. Xiqqoo turiitii yaali.', 'Too many tries. Wait a little.') : explain('net')));
+    } finally { busy(-1); }
+  }) }, face(116), h('h1', 'Uttevo'), h('p.soft', { style: 'text-align:center' }, T('Email fi password dashboard BARNO irratti fayyadamtu galchi.', 'Use the e-mail and password of your BARNO dashboard.')), h('label.field', h('span', T('Email', 'E-mail')), mail), h('label.field', h('span', 'Password'), pass), msg, b,
+  h('p.soft.small', { style: 'text-align:center' }, T('Password malee seenuuf: Telegram keessatti ', 'Without a password: in Telegram open '), h('a', { href: tme('UttevoBot') }, 'UttevoBot'), T(' banii button Dashboard tuqi.', ' and tap Dashboard.')))));
+}
+
+// ---------- pages ----------
+const PAGES = {
+  listen: { om: 'Sagalee', en: 'Listen', icon: 'new-task', view: listen, bar: 1 }, overview: { om: 'Haala', en: 'Overview', icon: 'task-limit', view: overview, bar: 1 },
+  people: { om: 'Namoota', en: 'People', icon: 'referral', view: people, bar: 1 }, channels: { om: 'Chaanaalii', en: 'Channels', icon: 'news', view: channels, bar: 1 },
+  sentences: { om: 'Himoota', en: 'Sentences', icon: 'my-tasks', view: sentences, say: ['Hima namoonni dubbisan dabali ykn dhaabi', 'Add or pause what people read'] }, languages: { om: 'Afaanota', en: 'Languages', icon: 'language', view: languages, say: ['Afaan haaraa dabali, bani ykn cufi', 'Add a language, open or close it'] },
+  texts: { om: 'Barreeffama bot', en: 'Bot texts', icon: 'help', view: texts, say: ['Welcome, gaaffii Help fi maqaa button', 'Welcome, Help answers and button names'] }, pictures: { om: 'Suuraawwan bot', en: 'Bot pictures', icon: 'picture', view: pictures, say: ['Suuraa fuula tokkoon tokkoon isaa', 'The picture of every page'] },
+  broadcast: { om: 'Ergaa hundaaf', en: 'Message to everyone', icon: 'support', view: broadcast, say: ['Namoota bot fayyadaman hundaaf ergi', 'Write to everyone who uses the bot'] }, sample: { om: 'ZIP kaampaaniif', en: 'ZIP for companies', icon: 'box', view: sample, say: ['Sagalee fudhatame hunda faayila tokkotti', 'All approved recordings in one file'] },
+  settings: { om: 'Qindaa\'ina', en: 'Settings', icon: 'gear', view: settings, say: ['Hojii banuu fi cufuu, daangaa, haala sirnaa', 'Open or close tasks, limits, system status'] }, more: { om: 'Dabalata', en: 'More', icon: 'more', view: more, bar: 1, phone: 1 },
+};
+let counts = { pending: 0, approved: 0, rejected: 0 }, page = '';
+const badge = () => counts.pending ? h('span.dot.num', { title: T('Eegaa jiru', 'Waiting') }, counts.pending > 99 ? '99+' : counts.pending) : null;
+function frame() {
+  const link = (k, s) => h('a', { href: '#/' + k, 'data-k': k }, icon(PAGES[k].icon, s), h('span', T(PAGES[k].om, PAGES[k].en)));
+  redraw(h('div.load'), h('div', { id: 'app' }, h('nav.rail', { 'aria-label': T('Fuulota', 'Pages') }, h('div.brand', h('img', { src: 'icon.png', alt: '' }), 'Uttevo'), Object.keys(PAGES).filter((k) => !PAGES[k].phone).map((k) => link(k, 28))), h('main', { id: 'main' })), h('nav.nav', { 'aria-label': T('Fuulota', 'Pages') }, Object.keys(PAGES).filter((k) => PAGES[k].bar).map((k) => link(k, 27))));
+  page = ''; route();
+}
+async function refresh() { try { counts = await call('counts', {}, { quiet: true }); paint(); } catch { /* the next try will tell */ } }
+function paint() {
+  document.title = (counts.pending ? `(${counts.pending}) ` : '') + 'Uttevo';
+  document.querySelectorAll('[data-k]').forEach((a) => { const k = a.dataset.k; a.querySelector('.dot')?.remove(); if (k === 'listen') add(a, [badge()]); const on = k === page || (k === 'more' && a.closest('.nav') && !PAGES[page]?.bar); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+}
+let leave = null;
+function route() {
+  const [k, qs] = location.hash.replace(/^#\/?/, '').split('?'), name = PAGES[k] ? k : 'listen', q = Object.fromEntries(new URLSearchParams(qs)), main = $('#main'); if (!main) return;
+  leave?.(); leave = null; stopAudio(); page = name; const P = PAGES[name], el = h('div.stack');
+  main.replaceChildren(h('header.top', P.bar || innerWidth >= 980 ? h('img.face', { src: 'icon.png', alt: '' }) : h('a.icon', { href: '#/more', 'aria-label': T('Duubatti', 'Back'), raw: line(G.back, 26) }), h('h1', T(P.om, P.en))), el);
+  paint(); scrollTo(0, 0); Promise.resolve(P.view(el, q)).catch((e) => { if (e.message !== 'who') el.replaceChildren(h('div.note.bad', explain(e.message)), button(T('Irra deebi\'ii yaali', 'Try again'), '', async () => route())); console.error(e); });
+}
+const tabs = (items, now, pick) => { const box = h('div.tabs', { role: 'group' }); const draw = (v) => box.replaceChildren(...items.map(([k, label]) => h('button', { type: 'button', 'aria-pressed': String(k === v), onclick: () => { if (k !== v) { draw(k); pick(k); } } }, label))); draw(now); return box; };
+const choose = (items, now, pick, label) => { const s = h('select', { 'aria-label': label, onchange: () => pick(s.value) }, items.map(([v, n]) => h('option', { value: v }, n))); s.value = now; return s; };
+const flip = (label, on, pick, note) => { const b = h('button.switch', { type: 'button', role: 'switch', 'aria-checked': String(Boolean(on)) }, h('span.grow', h('b', { style: 'font-weight:600' }, label), note && h('span.soft.small', { style: 'display:block' }, note)), h('i')); b.onclick = async () => { const v = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(v)); try { await pick(v); } catch (e) { b.setAttribute('aria-checked', String(!v)); fail(e); } }; return b; };
+const hold = (title, text, ...more) => h('div.sheet.hold', face(104), h('h2', title), text && h('p', text), more);
+let langList = null; const getLangs = async () => langList ??= (await call('languages')).rows;
+
+function more(el) {
+  if (innerWidth >= 980) { location.hash = '#/overview'; return; }
+  el.append(h('div.list', Object.entries(PAGES).filter(([, p]) => p.say).map(([k, p]) => h('a.item', { href: '#/' + k }, icon(p.icon, 40), h('span.grow', h('b', T(p.om, p.en)), h('span.soft.small', T(...p.say))), h('span.soft', { raw: line(G.next, 20) })))));
+}
+
+// ---------- listening ----------
+let playing = null; const stopAudio = () => { playing?.(); playing = null; };
+const heard = new Map(); // sounds already fetched
+async function sound(row) {
+  if (heard.has(row.id)) return heard.get(row.id);
+  const job = (async () => {
+    const r = await fetch(row.url); if (!r.ok) throw new Error('net');
+    const data = await r.arrayBuffer(), url = URL.createObjectURL(new Blob([data], { type: 'audio/ogg' }));
+    try { return { url, ...measure(await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(data)) }; } catch { return { url, bars: null, hint: null }; }
+  })();
+  heard.set(row.id, job); job.catch(() => heard.delete(row.id));
+  if (heard.size > 30) { const [k, old] = heard.entries().next().value; heard.delete(k); old.then((s) => URL.revokeObjectURL(s.url)).catch(() => {}); }
+  return job;
+}
+// The shape of the voice, and a first impression of its quality. The ear decides.
+function measure(b) {
+  const d = b.getChannelData(0), n = 64, step = Math.max(1, Math.floor(d.length / n)), bars = [], f = Math.floor(b.sampleRate * .02), db = [];
+  for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step && j < d.length; j += 3) m = Math.max(m, Math.abs(d[j])); bars.push(m); }
+  let hot = 0; for (let i = 0; i + f <= d.length; i += f) { let s = 0; for (let j = i; j < i + f; j++) { s += d[j] * d[j]; if (Math.abs(d[j]) > .985) hot++; } db.push(10 * Math.log10(s / f + 1e-9)); }
+  db.sort((x, y) => x - y); const at = (p) => db[Math.min(db.length - 1, Math.floor(db.length * p))] ?? -90, voice = at(.9), room = at(.1), top = Math.max(...bars, .05);
+  const hint = voice < -38 ? ['warn', T('Sagaleen baay\'ee xiqqaadha', 'The voice is very quiet')] : hot / d.length > .002 ? ['warn', T('Sagaleen baay\'ee ol ka\'aadha', 'The voice is too loud')] : room > -48 && voice - room < 17 ? ['warn', T('Waca duubaa qabaachuu danda\'a', 'There may be background noise')] : ['ok', T('Sagaleen qulqulluu fakkaata', 'The sound seems clear')];
+  return { bars: bars.map((x) => x / top), hint };
+}
+function recorder(row, { auto } = {}) {
+  const a = new Audio(); let s = null, raf = 0, rate = Number(store.get('rate')) || 1; a.preload = 'auto';
+  const play = h('button.play', { type: 'button', raw: line(G.play, 30), 'aria-label': T('Taphachiisi', 'Play') }), cv = h('canvas', { 'aria-hidden': 'true' }), seek = h('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': T('Bakka sagalee', 'Position') }), time = h('span.time.num', `0:00 / ${mmss(row.sec)}`), sp = h('button.rate.num', { type: 'button', 'aria-label': T('Saffisa', 'Speed') }, rate + 'x'), hint = h('p.hint', h('i'), h('span', T('Sagalee fe\'aa jira', 'Loading the sound')));
+  const len = () => Number.isFinite(a.duration) && a.duration > 0 ? a.duration : row.sec, draw = () => {
+    const w = cv.clientWidth, H = cv.clientHeight, k = devicePixelRatio || 1; if (!w) return; if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(H * k); }
+    const c = cv.getContext('2d'), b = s?.bars ?? Array(64).fill(.06), g = w / b.length, p = a.currentTime / len(); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, w, H);
+    b.forEach((v, i) => { const t = Math.max(4, v * (H - 14)); c.fillStyle = i / b.length < p ? '#FFC533' : s?.bars ? '#2BD6A6' : '#5D4B94'; c.beginPath(); c.roundRect(i * g + g * .18, (H - t) / 2, g * .64, t, g * .32); c.fill(); });
+    time.textContent = `${mmss(a.currentTime)} / ${mmss(Math.max(1, Math.round(len())))}`; if (document.activeElement !== seek || !a.paused) seek.value = Math.round(1000 * p);
+  }, loop = () => { draw(); raf = a.paused ? 0 : requestAnimationFrame(loop); }, face2 = () => { play.innerHTML = line(a.paused ? G.play : G.pause, 30); play.setAttribute('aria-label', a.paused ? T('Taphachiisi', 'Play') : T('Dhaabi', 'Pause')); };
+  a.onplay = () => { face2(); raf ||= requestAnimationFrame(loop); }; a.onpause = () => { face2(); draw(); }; a.onended = () => { a.currentTime = 0; draw(); };
+  const toggle = async () => { if (!s) return; if (a.paused) { a.playbackRate = rate; try { await a.play(); } catch (e) { if (e.name !== 'AbortError' && e.name !== 'NotAllowedError') hint.replaceChildren(h('span', T('Browser kun sagalee kana hin taphachiisu. ', 'This browser cannot play the sound. ')), h('a', { href: row.url, target: '_blank', rel: 'noopener', style: 'color:#fff' }, T('Faayila bani', 'Open the file'))); } } else a.pause(); };
+  play.onclick = toggle; seek.oninput = () => { a.currentTime = len() * seek.value / 1000; draw(); }; sp.onclick = () => { rate = { 1: 1.5, 1.5: 2, 2: .75, .75: 1 }[rate] ?? 1; a.playbackRate = rate; store.set('rate', rate); sp.textContent = rate + 'x'; };
+  const el = h('div.deck', h('div.label', h('div.who', h('span', row.region ? `${row.langName}, ${row.region}` : row.langName), h('span.num', '#' + row.id)), h('div.say', { lang: row.lang }, row.body)), h('div.screen', cv, seek, h('div.ctl', play, time, sp), hint));
+  playing = () => { a.pause(); a.removeAttribute('src'); cancelAnimationFrame(raf); removeEventListener('resize', draw); }; addEventListener('resize', draw); requestAnimationFrame(draw);
+  if (!row.url) hint.replaceChildren(h('span', T('Faayilli sagalee kanaa hin argamne.', 'The file of this recording was not found.')));
+  else sound(row).then((x) => { s = x; a.src = x.url; hint.className = 'hint' + (x.hint ? ' ' + x.hint[0] : ''); hint.replaceChildren(h('i'), h('span', x.hint?.[1] ?? T('Dhaggeeffadhu', 'Listen'))); draw(); if (auto && el.isConnected) toggle(); }).catch(() => hint.replaceChildren(h('span', T('Sagaleen hin dhufne. ', 'The sound did not arrive. ')), h('button.btn.s', { type: 'button', onclick: () => { heard.delete(row.id); el.replaceWith(recorder(row, { auto: true })); } }, T('Irra deebi\'i', 'Try again'))));
+  el.toggle = toggle; return el;
+}
+const WHY = () => [['noise', T('Waca duubaa', 'Background noise')], ['words', T('Jecha dogoggoraa', 'Wrong words')], ['quiet', T('Sagalee xiqqaa', 'Too quiet')], ['other', T('Hin hubatamu', 'Unclear')]];
+const whyName = (k) => WHY().find((x) => x[0] === k)?.[1] ?? '';
+const about = (r) => [r.gender === 'f' ? T('Dubartii', 'Female') : r.gender === 'm' ? T('Dhiira', 'Male') : null, r.age && T('umurii ', 'age ') + r.age].filter(Boolean).join(', ');
+// A decision waits five seconds, so that it can be taken back before the person is told.
+let held = null;
+function settle(keep) { const x = held; held = null; if (!x) return; clearTimeout(x.timer); call('review', x.q, { keep, quiet: true }).then((r) => { if (r.changed && r.told === false) toast(T('Kuufameera. Namni kun garuu bot sana waan cufeef beeksisni hin dhaqqabne.', 'Saved. This person has blocked the bot, so they were not told.')); refresh(); }).catch((e) => { fail(e); refresh(); }); }
+addEventListener('pagehide', () => settle(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) settle(true); });
+function decide(row, to, why, back) {
+  settle(); const name = { ok: T('Fudhatame', 'Approved'), no: T('Hin fudhatamne', 'Not approved') + ': ' + whyName(why), wait: T('Gara eegaatti deebi\'e', 'Back to waiting') }[to];
+  held = { q: { id: row.id, to, why }, timer: setTimeout(settle, 5000) }; toast(name, { action: T('Deebisi', 'Undo'), ms: 5000, run: () => { if (held?.q.id !== row.id) return; clearTimeout(held.timer); held = null; back(); } });
+}
+function keysFor(row, act) {
+  const box = h('div.keys'), first = () => { box.className = 'keys'; box.replaceChildren(h('button.key.no', { type: 'button', onclick: whyKeys }, T('Hin fudhatin', 'Reject')), h('button.key.yes', { type: 'button', onclick: () => act('ok') }, T('Fudhadhu', 'Approve'))); }, whyKeys = () => { box.className = 'keys why'; box.replaceChildren(...WHY().map(([k, n]) => h('button.key.no', { type: 'button', onclick: () => act('no', k) }, n)), h('button.btn.light.cancel', { type: 'button', onclick: first }, T('Dhiisi', 'Cancel'))); box.firstChild.focus({ preventScroll: true }); };
+  first(); box.no = whyKeys; return box;
+}
+async function listen(el, q) {
+  const st = { tab: q.tab || 'pending', lang: '', user: q.user, rows: [], last: 0, more: false }, top = h('div.stack'), body = h('div.stack'); el.append(top, body);
+  const load = async (next) => { const r = await call('recordings', { status: st.tab, lang: st.lang, user: st.user, after: next ? st.last : 0, limit: 20 }); st.rows = next ? st.rows.concat(r.rows) : r.rows; st.last = r.rows.at(-1)?.id ?? st.last; st.more = r.more; };
+  const head = async () => {
+    await refresh(); const n = (x) => h('span.num', ' ' + x);
+    top.replaceChildren(tabs([['pending', [T('Eegaa', 'Waiting'), n(counts.pending)]], ['approved', [T('Fudhatame', 'Approved'), n(counts.approved)]], ['rejected', [T('Didame', 'Rejected'), n(counts.rejected)]]], st.tab, async (v) => { st.tab = v; settle(); await show(); }));
+    if (st.user) top.append(h('div.row', h('span.tag', T('Nama tokko qofa: ', 'One person only: ') + (q.name || st.user)), h('a.btn.s.light', { href: '#/listen' }, T('Hunda agarsiisi', 'Show everyone'))));
+    else { const used = (await getLangs()).filter((l) => l.sentences); if (used.length > 1 && el.isConnected) { $('.top select')?.remove(); $('.top').append(choose([['', T('Afaan hunda', 'All languages')], ...used.map((l) => [l.code, l.name])], st.lang, async (v) => { st.lang = v; settle(); await show(); }, T('Afaan', 'Language'))); } }
+  };
+  const show = async () => { stopAudio(); await load(); draw(); };
+  let auto = false; const draw = () => {
+    stopAudio();
+    if (!st.rows.length) return void body.replaceChildren(st.tab === 'pending' ? hold(T('Hundi dhaggeeffatameera', 'Everything has been heard'), T('Sagaleen haaraan yeroo dhufu as ni mul\'ata. Namoota dabalataaf link bot keetii qoodi.', 'New recordings appear here. Share the link of your bot to get more.'), button(T('Link bot koppii godhi', 'Copy the bot link'), '.main', async () => { await navigator.clipboard.writeText(tme('UttevoBot')); toast(T('Koppii ta\'eera', 'Copied')); })) : hold(T('Ammallee homtuu hin jiru', 'Nothing here yet')));
+    if (st.tab !== 'pending') {
+      return void body.replaceChildren(h('div.list', st.rows.map((r) => { const b = h('button.item', { type: 'button', onclick: () => open(T('Sagalee #', 'Recording #') + r.id, (box, d) => { const act = (to, why) => { d.close(); st.rows = st.rows.filter((x) => x !== r); draw(); decide(r, to, why, show); }; box.append(recorder(r, { auto: true }), who(r), r.status === 'approved' ? h('div.keys.why', WHY().map(([k, n]) => h('button.key.no', { type: 'button', onclick: () => act('no', k) }, n))) : h('div.keys', h('button.key', { type: 'button', onclick: () => act('wait') }, T('Eegaatti deebisi', 'Back to waiting')), h('button.key.yes', { type: 'button', onclick: () => act('ok') }, T('Fudhadhu', 'Approve')))); }) }, h('span.grow', h('b', r.body), h('span.soft.small', `${r.name}, ${r.langName}, ${long(r.sec)}, ${when(r.created_at)}`)), r.status === 'approved' ? h('span.tag.ok', T('Fudhatame', 'Approved')) : h('span.tag.no', whyName(r.reason))); return b; })), st.more && button(T('Dabalataan agarsiisi', 'Show more'), '.light.wide', async () => { await load(true); draw(); }));
+    }
+    const r = st.rows[0], deck = recorder(r, { auto }), keys = keysFor(r, (to, why) => {
+      auto = true; st.rows.shift(); draw(); counts.pending = Math.max(0, counts.pending - 1); paint(); decide(r, to, why, () => { st.rows.unshift(r); counts.pending++; paint(); auto = false; draw(); });
+      if (st.rows.length < 4 && st.more) load(true).then(() => { if (st.rows.length && !body.querySelector('.deck')) draw(); }).catch(fail);
+    });
+    body.replaceChildren(deck, who(r), keys); st.rows.slice(1, 3).forEach((x) => x.url && sound(x).catch(() => {}));
+    st.keys = keys; st.deck = deck;
+  };
+  const who = (r) => h('button.person', { type: 'button', onclick: () => person(r.uid) }, h('span.grow', h('b', r.name || T('Maqaa hin qabu', 'No name')), h('span.soft.small', { style: 'display:block' }, [about(r), T(`fudhatame ${r.ok}, didame ${r.no}`, `${r.ok} approved, ${r.no} rejected`)].filter(Boolean).join(', '))), h('span.soft', { raw: line(G.next, 20) }));
+  const press = (e) => { if (e.target.closest('input,textarea,select,dialog') || e.ctrlKey || e.metaKey || document.querySelector('dialog') || st.tab !== 'pending' || !st.rows.length) return; const k = e.key.toLowerCase(); if (k === ' ' && !e.target.closest('button,a')) { e.preventDefault(); st.deck.toggle(); } if (k === 'a') st.keys.querySelector('.yes')?.click(); if (k === 'r') st.keys.no(); if (/^[1-4]$/.test(k) && st.keys.classList.contains('why')) st.keys.children[k - 1].click(); if (k === 'u') $('.toast button')?.click(); };
+  document.addEventListener('keydown', press); leave = () => { document.removeEventListener('keydown', press); settle(); };
+  await Promise.all([head(), show()]);
+}
+
+// ---------- overview ----------
+function columns(days) {
+  const H = 196, L = 28, B = 26, top = Math.max(4, ...days.map((d) => d.rec)), step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000].find((s) => top / s <= 4) || 1e4, max = Math.ceil(top / step) * step, y = (v) => 10 + (H - B - 10) * (1 - v / max);
+  const box = h('div', { style: `position:relative;height:${H}px` }), pic = h('div'), tip = h('div.tip.gone'); let W = 0, g = 0; box.append(pic, tip);
+  const draw = () => { // drawn at the width of the screen, so the letters keep their size
+    W = box.clientWidth; if (!W) return; g = (W - L) / days.length; const S = [], every = g < 26 ? 3 : 2;
+    for (let v = 0; v <= max; v += step) S.push(`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#DDD3F4"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
+    days.forEach((d, i) => { const w = Math.min(24, g - 6), x = L + i * g + (g - w) / 2, t = y(d.rec), b = y(0), r = Math.min(4, b - t); if (d.rec) S.push(`<path d="M${x} ${b}V${t + r}q0-${r} 4-${r}h${w - 8}q4 0 4 ${r}V${b}z" fill="#6A3FF2"/>`); if ((days.length - 1 - i) % every === 0) S.push(`<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle">${Number(d.day.slice(8))}/${Number(d.day.slice(5, 7))}</text>`); S.push(`<rect data-i="${i}" x="${L + i * g}" y="0" width="${g}" height="${H - B + 4}" fill="transparent"/>`); });
+    pic.innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${T('Sagalee guyyaa tokko tokkoon', 'Recordings a day')}">${S.join('')}</svg>`;
+  };
+  new ResizeObserver(draw).observe(box);
+  const on = (e) => { const r = e.target.closest?.('rect[data-i]'); if (!r) return tip.classList.add('gone'); const d = days[r.dataset.i]; tip.replaceChildren(h('b', date(d.day).replace(/ \d{4}$/, '')), h('br'), T(`sagalee ${d.rec}, nama haaraa ${d.ppl}`, `${d.rec} recordings, ${d.ppl} new people`)); tip.classList.remove('gone'); tip.style.left = Math.min(W - 92, Math.max(92, L + (Number(r.dataset.i) + .5) * g)) + 'px'; tip.style.top = Math.max(50, y(d.rec) - 8) + 'px'; };
+  box.onpointermove = on; box.onpointerdown = on; box.onpointerleave = () => tip.classList.add('gone'); return box;
+}
+async function overview(el) {
+  const o = await call('overview'), sum = (k) => o.langs.reduce((s, l) => s + l[k], 0), used = o.langs.filter((l) => l.n).sort((a, b) => b.sec - a.sec), top = Math.max(1, ...used.map((l) => l.sec)), today = o.days.at(-1);
+  if (o.closed) el.append(h('div.note', T('Hojiin haaraan cufaadha. Namoonni hima haaraa hin argatan. ', 'New tasks are closed. People do not get new sentences. '), h('a', { href: '#/settings' }, T('Bani', 'Open them'))));
+  el.append(h('div.two', h('section.sheet.stack', h('h2', T('Har\'a', 'Today')), h('p', { style: 'font-size:19px;line-height:1.55' }, T(`Sagalee ${today.rec} dhufe, namoota haaraa ${today.ppl}. `, `${today.rec} recordings came in, ${today.ppl} new people. `), sum('pending') ? h('a', { href: '#/listen' }, T(`${sum('pending')} si eegaa jira.`, `${sum('pending')} are waiting for you.`)) : T('Kan si eegu hin jiru.', 'Nothing is waiting for you.')), h('dl.facts', h('dt', T('Yeroo sagalee fudhatame', 'Approved voice time')), h('dd.num', long(sum('sec'))), h('dt', T('Sagalee fudhatame', 'Approved recordings')), h('dd.num', sum('ok')), h('dt', T('Namoota eeyyaman', 'People who agreed')), h('dd.num', `${o.agreed} / ${o.people}`), h('dt', T('Torban kana seenan', 'Joined this week')), h('dd.num', o.week), o.blocked ? [h('dt', T('Cufaman', 'Blocked')), h('dd.num', o.blocked)] : null)),
+    h('section.sheet.stack', h('h2', T('Sagalee guyyoota 14 darbanii', 'Recordings in the last 14 days')), columns(o.days), h('details', h('summary', T('Lakkoofsaan ilaali', 'See the numbers')), h('table', h('tr', h('th', T('Guyyaa', 'Day')), h('th', T('Sagalee', 'Recordings')), h('th', T('Nama haaraa', 'New people'))), o.days.slice().reverse().map((d) => h('tr', h('td', date(d.day)), h('td.num', d.rec), h('td.num', d.ppl))))))));
+  el.append(h('section.sheet.stack', h('h2', T('Yeroo sagalee fudhatame, afaaniin', 'Approved voice time by language')), used.length ? h('div.bars', used.map((l) => h('div', h('div.row.tight', { style: 'align-items:baseline' }, h('b.grow', { style: 'font-weight:600' }, l.name), h('span.num', { style: 'font-weight:600' }, long(l.sec))), h('div.barline', { style: `width:${Math.max(1, 100 * l.sec / top)}%;margin:5px 0 4px` }), h('span.soft.small', T(`fudhatame ${l.ok}, eegaa ${l.pending}, hin fudhatamne ${l.no}, namoota ${l.people}`, `${l.ok} approved, ${l.pending} waiting, ${l.no} rejected, ${l.people} people`) + (l.areas.length ? '. ' + l.areas.map((x) => `${x.name} ${x.n}`).join(', ') : ''))))) : h('p.soft', T('Sagaleen jalqabaa yeroo dhufu as ni mul\'ata.', 'This fills up with the first recordings.'))));
+  if (o.top.length) el.append(h('section.stack', h('h2', T('Namoota sagalee hedduu kennan', 'People with the most recordings')), h('div.list', o.top.map((p, i) => h('button.item', { type: 'button', onclick: () => person(Number(p.id)) }, h('b.num', { style: 'width:22px' }, i + 1), h('b.grow.clip', p.name || p.id), h('span.soft.num', T(`${p.ok} fudhatame`, `${p.ok} approved`)))))));
+}
+
+// ---------- people ----------
+async function people(el) {
+  const st = { find: '', only: 'all', rows: [], more: false }, box = h('div.stack'), inp = h('input', { type: 'search', placeholder: T('Maqaa, @username ykn ID', 'Name, @username or ID'), 'aria-label': T('Nama barbaadi', 'Find a person') }); let t;
+  const load = async (next) => { const r = await call('people', { find: st.find, only: st.only, skip: next ? st.rows.length : 0 }); st.rows = next ? st.rows.concat(r.rows) : r.rows; st.more = r.more; draw(); };
+  const draw = () => box.replaceChildren(st.rows.length ? h('div.list', st.rows.map((p) => h('button.item', { type: 'button', onclick: () => person(p.id, () => load()) }, h('span.grow', h('b.clip', p.name || p.id), h('span.soft.small', [p.username && '@' + p.username, p.langName || T('afaan hin filanne', 'no language yet'), date(p.created_at)].filter(Boolean).join(', '))), p.blocked ? h('span.tag.no', T('Cufame', 'Blocked')) : p.wait ? h('span.tag.wait', T(`${p.wait} eegaa`, `${p.wait} waiting`)) : null, h('b.num', { title: T('Fudhatame', 'Approved') }, p.ok)))) : hold(T('Namni hin argamne', 'Nobody found'), st.find ? T('Maqaa ykn ID biraa yaali.', 'Try another name or ID.') : T('Namoonni bot kee banan as ni mul\'atu.', 'People who open your bot appear here.')), st.more && button(T('Dabalataan agarsiisi', 'Show more'), '.light.wide', () => load(true)));
+  inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { st.find = inp.value.trim(); load().catch(fail); }, 300); };
+  el.append(inp, tabs([['all', T('Hunda', 'All')], ['active', T('Ergan', 'Recorded')], ['idle', T('Hin ergine', 'Not yet')], ['blocked', T('Cufaman', 'Blocked')]], 'all', (v) => { st.only = v; load().catch(fail); }), box); await load();
+}
+function person(id, after) {
+  open(T('Nama', 'Person'), async (b, d) => {
+    const box = h('div.stack', h('p.soft', T('Fe\'aa jira', 'Loading'))); b.append(box);
+    let p; try { p = await call('person', { id }); } catch (e) { d.close(); return fail(e); }
+    $('h2', b).textContent = p.name || p.id;
+    const f = (k, v) => v == null || v === '' ? null : [h('dt', k), h('dd', v)], again = () => { d.close(); after?.(); };
+    box.replaceChildren(p.blocked_at ? h('p.note.bad', T('Namni kun cufameera. Hojii haaraa hin argatu.', 'This person is blocked and gets no tasks.')) : null,
+      h('dl.facts', f('ID', h('span.num', p.id)), p.username && f('Telegram', h('a', { href: tme(p.username), target: '_blank', rel: 'noopener' }, '@' + p.username)), f(T('Afaan', 'Language'), p.langName), f(T('Naannoo', 'Region'), p.regionName), f(T('Saala', 'Gender'), p.gender === 'f' ? T('Dubartii', 'Female') : p.gender === 'm' ? T('Dhiira', 'Male') : null), f(T('Umurii', 'Age'), p.age), f(T('Kan seene', 'Joined'), date(p.created_at)), f(T('Eeyyama', 'Terms'), p.agreed ? T('kenneera', 'agreed') : T('ammallee hin kennine', 'not agreed yet')), f(T('Fudhatame', 'Approved'), h('span.num', `${p.ok} (${long(p.sec)})`)), f(T('Eegaa jira', 'Waiting'), h('span.num', p.wait)), f(T('Hin fudhatamne', 'Not approved'), h('span.num', p.no)), f(T('Namoota afeere', 'Friends invited'), h('span.num', p.invited)), p.ref_by && f(T('Kan isa afeere', 'Invited by'), p.ref_name || p.ref_by), f(T('Koodii ZIP keessatti', 'Code in the ZIP'), h('span.num', p.speaker))),
+      p.ok + p.wait + p.no ? h('a.btn.main', { href: `#/listen?user=${p.id}&tab=${p.wait ? 'pending' : p.ok ? 'approved' : 'rejected'}&name=${encodeURIComponent(p.name)}`, onclick: () => d.close() }, T('Sagalee isaa dhaggeeffadhu', 'Listen to the recordings')) : null,
+      button(T('Ergaa itti ergi', 'Send a message'), '', async () => { const t = h('textarea', { placeholder: T('Ergaa kee', 'Your message') }); open(T('Ergaa gara ', 'Message to ') + (p.name || p.id), (x, dd) => x.append(t, h('p.soft.small', T('Ergaan kun maqaa Uttevo Bot tiin dhaqqaba.', 'It arrives from the Uttevo bot.')), button(T('Ergi', 'Send'), '.main', async () => { await call('message', { id: p.id, text: t.value }); dd.close(); toast(T('Ergameera', 'Sent')); }))); }),
+      h('div.row', button(p.blocked_at ? T('Banii deebisi', 'Unblock') : T('Cufi', 'Block'), '.grow', async () => { if (!p.blocked_at && !await ask(T('Nama kana cufuu?', 'Block this person?'), T('Hojii haaraa hin argatu. Sagaleen isaa kan duraa ni hafa.', 'They get no more tasks. Their earlier recordings stay.'), T('Cufi', 'Block'), true)) return; await call('block', { id: p.id, on: !p.blocked_at }); toast(p.blocked_at ? T('Banameera', 'Unblocked') : T('Cufameera', 'Blocked')); again(); }),
+        button(T('Ragaa isaa haqi', 'Delete their data'), '.bad.grow', async () => { if (!await ask(T('Ragaa nama kanaa haquu?', 'Delete everything of this person?'), T(`Akkaawuntii isaa fi sagaleen isaa ${p.ok + p.wait + p.no} ni haqamu. Deebisuun hin danda'amu.`, `The account and ${p.ok + p.wait + p.no} recordings are deleted. This cannot be undone.`), T('Haqi', 'Delete'), true)) return; await call('remove', { id: p.id }); toast(T('Haqameera', 'Deleted')); again(); refresh(); })));
+  });
+}
+
+// ---------- sentences ----------
+async function sentences(el, q) {
+  const langs = await getLangs(), st = { lang: q.lang || langs.find((l) => l.code === store.get('lang'))?.code || langs[0].code, find: '', rows: [], more: false }, box = h('div.stack'), inp = h('input', { type: 'search', placeholder: T('Hima barbaadi', 'Find a sentence'), 'aria-label': T('Hima barbaadi', 'Find a sentence') }); let t;
+  const load = async (next) => { const r = await call('sentences', { lang: st.lang, find: st.find, skip: next ? st.rows.length : 0 }); st.rows = next ? st.rows.concat(r.rows) : r.rows; Object.assign(st, { more: r.more, n: r.n, open: r.open }); draw(); };
+  const draw = () => box.replaceChildren(h('p.soft', T(`Himoota ${st.n}, kan banaa ${st.open}`, `${st.n} sentences, ${st.open} open`)), st.rows.length ? h('div.list', st.rows.map((s) => h('button.item', { type: 'button', onclick: () => edit(s) }, h('span.grow', h('b', { lang: st.lang, style: s.active ? '' : 'color:var(--soft)' }, s.body), h('span.soft.small', s.n ? T(`waraabame ${s.n}, fudhatame ${s.ok}`, `${s.n} recorded, ${s.ok} approved`) : T('ammallee hin waraabamne', 'not recorded yet'))), s.active ? null : h('span.tag', T('Dhaabbate', 'Paused'))))) : h('p.soft', T('Himni hin jiru. Kan haaraa dabali.', 'No sentences. Add new ones.')), st.more && button(T('Dabalataan agarsiisi', 'Show more'), '.light.wide', () => load(true)));
+  const edit = (s) => open(T('Hima', 'Sentence'), (b, d) => { const x = h('textarea', { lang: st.lang }); x.value = s.body; x.readOnly = s.n > 0; b.append(x, s.n ? h('p.soft.small', T('Himni kun sagalee waan qabuuf hin jijjiiramu. Dhaabuu garuu dandeessa.', 'This sentence has recordings, so its text stays. You can pause it.')) : null, flip(T('Namoonni hima kana ni argatu', 'People get this sentence'), s.active, async (v) => { await call('sentence_save', { id: s.id, active: v }); await load(); }), h('div.row', s.n ? null : button(T('Haqi', 'Delete'), '.bad.grow', async () => { await call('sentence_delete', { id: s.id }); d.close(); toast(T('Haqameera', 'Deleted')); await load(); }), s.n ? button(T('Xumuri', 'Done'), '.grow', async () => d.close()) : button(T('Kuusi', 'Save'), '.main.grow', async () => { await call('sentence_save', { id: s.id, body: x.value }); d.close(); toast(T('Kuufameera', 'Saved')); await load(); }))); });
+  const addMany = () => open(T('Himoota dabali', 'Add sentences'), (b, d) => { const x = h('textarea', { lang: st.lang, style: 'min-height:210px', placeholder: T('Sarara tokko irratti hima tokko', 'One sentence on each line') }); b.append(h('p', T('Afaan: ', 'Language: '), h('b', langs.find((l) => l.code === st.lang).name)), x, h('p.soft.small', T('Hima gabaabaa namni sekondii 3 hanga 10 keessatti dubbisu filadhu. Kan duraan jiran hin dabalaman.', 'Short sentences that take 3 to 10 seconds work best. Ones that already exist are skipped.')), button(T('Dabali', 'Add'), '.main', async () => { const r = await call('sentence_add', { lang: st.lang, text: x.value }); d.close(); langList = null; toast(T(`Himoota ${r.added} dabalamaniiru`, `${r.added} sentences added`) + (r.same ? T(`, ${r.same} duraan jiru`, `, ${r.same} already existed`) : '')); await load(); })); });
+  inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { st.find = inp.value.trim(); load().catch(fail); }, 300); };
+  el.append(h('div.row.tight', choose(langs.map((l) => [l.code, `${l.name} (${l.sentences})`]), st.lang, (v) => { st.lang = v; store.set('lang', v); load().catch(fail); }, T('Afaan', 'Language')), h('button.btn.main', { type: 'button', onclick: addMany, style: 'flex:none' }, T('Dabali', 'Add'))), inp, box); await load();
+}
+
+// ---------- languages ----------
+const ISO = 'aar Afar|afr Afrikaans|ara Arabic|asm Assamese|bam Bambara|ben Bengali|bul Bulgarian|ceb Cebuano|ces Czech|deu German|ell Greek|ewe Ewe|fas Persian|fil Filipino|fra French|ful Fula|gez Geez|guj Gujarati|gur Gurage|had Hadiyya|hau Hausa|heb Hebrew|hun Hungarian|ibo Igbo|ita Italian|jpn Japanese|jav Javanese|kan Kannada|kik Kikuyu|kin Kinyarwanda|khm Khmer|kor Korean|kur Kurdish|lin Lingala|lug Luganda|luo Luo|mal Malayalam|mar Marathi|msa Malay|mya Burmese|nep Nepali|nld Dutch|nya Chichewa|orm Oromo|pan Punjabi|pol Polish|pus Pashto|ron Romanian|sid Sidama|sin Sinhala|sna Shona|som Somali|sot Sotho|sun Sundanese|swe Swedish|tam Tamil|tel Telugu|tgk Tajik|tha Thai|tir Tigrinya|tsn Tswana|twi Twi|ukr Ukrainian|uzb Uzbek|vie Vietnamese|wal Wolaytta|wol Wolof|xho Xhosa|yor Yoruba|zho Chinese|zul Zulu'.split('|').map((x) => [x.slice(0, 3), x.slice(4)]);
+async function languages(el) {
+  langList = null; const r = await call('languages'); langList = r.rows; const ui = [...new Set(r.rows.map((l) => l.ui))], nameOf = (c) => r.rows.find((l) => l.code === c)?.name ?? c;
+  const form = (l) => open(l ? l.name : T('Afaan haaraa', 'New language'), (b, d) => {
+    const name = h('input', { type: 'text', value: l?.name ?? '', placeholder: T('Akka namoonni afaan sanaa itti barreessan', 'As its speakers write it') }), iso = h('input', { type: 'text', value: l?.iso ?? '', maxlength: 3, list: 'iso', autocapitalize: 'none' }), dl = h('datalist', { id: 'iso' }, ISO.map(([k, n]) => h('option', { value: k }, n))), show = choose(ui.map((c) => [c, nameOf(c)]), l?.ui ?? 'en', () => {}, 'ui'), reg = h('textarea', { placeholder: T('Sarara tokko irratti naannoo tokko', 'One region on each line') }); reg.value = (l?.regions ?? []).join('\n');
+    const own = l && l.ui === l.code; let on = l ? l.on : true;
+    b.append(l ? flip(T('Bot keessatti ni mul\'ata', 'People can choose it'), l.on, async (v) => { on = v; await call('language_save', { code: l.code, name: l.name, iso: l.iso, ui: l.ui, on: v, regions: l.regions }); l.on = v; toast(v ? T('Banameera', 'Opened') : T('Cufameera', 'Closed')); }) : null,
+      h('label.field', h('span', T('Maqaa afaanii', 'Name')), name), h('label.field', h('span', T('Koodii qubee sadii', 'Three-letter code')), iso, dl, h('span.soft.small', T('Fakkeenya: Somali som, Swahili swa, French fra. Kaampaaniin koodii kanaan beeka.', 'For example Somali som, Swahili swa, French fra. Companies know the language by it.'))),
+      own ? null : h('label.field', h('span', T('Bot kun afaan kamiin itti haa dubbatu?', 'The bot speaks to them in')), show), h('label.field', h('span', T('Naannoowwan (dirqama miti)', 'Regions (optional)')), reg),
+      button(T('Kuusi', 'Save'), '.main', async () => { await call('language_save', { code: l?.code, name: name.value, iso: iso.value.trim(), ui: own ? l.code : show.value, on, regions: reg.value.split('\n') }); d.close(); toast(l ? T('Kuufameera', 'Saved') : T('Dabalameera. Amma himoota isaa dabali.', 'Added. Now add its sentences.')); route(); }));
+  });
+  el.append(h('p.soft', T('Namni afaan tokko filatee himoota afaan sanaa dubbisa. Afaan haaraa dabaluuf code hin barbaachisu.', 'A person chooses a language and reads its sentences. New languages need no code.')), h('button.btn.main', { type: 'button', onclick: () => form(), style: 'justify-self:start' }, T('Afaan dabali', 'Add a language')),
+    r.wishes.length ? h('section.sheet.stack', h('h2', T('Afaanota namoonni gaafatan', 'Languages people asked for')), h('div.row', r.wishes.map((w) => h('span.tag', w.name + (w.n > 1 ? ` (${w.n})` : ''))))) : null,
+    h('div.list', r.rows.map((l) => h('button.item', { type: 'button', onclick: () => form(l) }, h('span.grow', h('b', l.name), h('span.soft.small', T(`himoota ${l.sentences}, namoota ${l.people}, bot ${nameOf(l.ui)}`, `${l.sentences} sentences, ${l.people} people, bot in ${nameOf(l.ui)}`))), l.on ? l.sentences ? h('span.tag.ok', T('Banaa', 'Open')) : h('span.tag.wait', T('Hima hin qabu', 'No sentences')) : h('span.tag', T('Cufaa', 'Closed'))))));
+}
+
+// ---------- channels ----------
+const safe = (s) => { const x = s.replace(/&(?!(?:amp|lt|gt|quot);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); return x.replace(/&lt;(\/?)(b|i|u|s|code)&gt;/g, '<$1$2>').replace(/&lt;a href=&quot;(https?:\/\/[^&"<>\s]+(?:&amp;[^&"<>\s]+)*)&quot;&gt;/g, '<a href="$1" target="_blank" rel="noopener">').replace(/&lt;\/a&gt;/g, '</a>'); };
+const footText = (news) => `<a href="${tme('UttevoBot')}">Bot</a> | ${news ? `<a href="${tme('UttevoTutorials')}">Tutorials</a>` : `<a href="${tme('Uttevo')}">Channel</a>`} | <a href="${tme('Kyvarenlabs')}">Support</a>\n<a href="${tme('kyvaren_labs')}">Made by KYVAREN Labs</a>`;
+const bubble = (html, media, btn) => h('div.chat', h('div.bubble', media, h('div.in', { raw: safe(html) || '&nbsp;' })), btn && h('div.under', 'Open Uttevo'));
+function writer(value, max, rows = 6) { // a text box with bold, italic and link
+  const x = h('textarea', { rows }), c = h('div.count.num'); x.value = value; const n = () => { c.textContent = `${x.value.length} / ${max}`; c.style.color = x.value.length > max ? 'var(--rose-deep)' : ''; }, wrap = (a, b) => { const [i, j] = [x.selectionStart, x.selectionEnd]; x.setRangeText(a + x.value.slice(i, j) + b, i, j, 'end'); if (i === j) x.selectionStart = x.selectionEnd = i + a.length; x.focus(); x.dispatchEvent(new Event('input')); };
+  x.addEventListener('input', n); n();
+  const el = h('div.stack', { style: 'gap:8px' }, h('div.row.tight', h('div.tools.grow', h('button', { type: 'button', 'aria-label': T('Furdaa', 'Bold'), onclick: () => wrap('<b>', '</b>') }, h('b', 'B')), h('button', { type: 'button', 'aria-label': T('Dabaa', 'Italic'), onclick: () => wrap('<i>', '</i>') }, h('i', 'I')), h('button', { type: 'button', onclick: async () => { const u = await askText(T('Link itti dabali', 'Add a link'), T('Teessoo', 'Address'), 'https://', 'url'); if (/^https?:\/\/\S+\.\S+/.test(u ?? '')) wrap(`<a href="${u.replace(/"/g, '')}">`, '</a>'); } }, 'Link')), c), x);
+  el.text = x; return el;
+}
+const picker = (accept, on) => { const i = h('input', { type: 'file', accept, class: 'gone', onchange: () => { if (i.files[0]) on(i.files[0]); i.value = ''; } }); return i; };
+const percent = (b, label) => (p) => { b.textContent = p < 100 ? `${p}%` : label; };
+async function channels(el, q) {
+  const box = h('div.stack'), go = async (v) => { box.replaceChildren(); stopAudio(); await ({ post: newPost, videos: tutorials, posts: oldPosts, info: descriptions }[v])(box); }, first = q.tab || 'post';
+  el.append(tabs([['post', T('Haaraa', 'New')], ['videos', T('Tutorial', 'Tutorials')], ['posts', 'Posts'], ['info', T('Ibsa', 'About')]], first, (v) => go(v).catch(fail)), box); await go(first);
+}
+async function newPost(el) {
+  const st = { ch: 'Uttevo', file: null, foot: true, button: true }, w = writer('', 3600, 7), view = h('div'), media = h('div.row'), url = { now: '' };
+  const see = () => { URL.revokeObjectURL(url.now); let m = null; if (st.file) { url.now = URL.createObjectURL(st.file); m = st.file.type.startsWith('video/') ? h('video', { src: url.now, controls: true, playsinline: true }) : h('img', { src: url.now, alt: '' }); } const t = w.text.value.trim(); view.replaceChildren(bubble([t, st.foot && footText(st.ch === 'Uttevo')].filter(Boolean).join('\n\n'), m, st.button)); };
+  const file = picker('image/*,video/mp4,video/quicktime', (f) => { st.file = f; pick(); see(); }), pick = () => media.replaceChildren(file, st.file ? [h('span.grow.clip.small', `${st.file.name}, ${size(st.file.size)}`), h('button.btn.s', { type: 'button', onclick: () => { st.file = null; pick(); see(); } }, T('Haqi', 'Remove'))] : h('button.btn.s.light', { type: 'button', onclick: () => file.click() }, T('Suuraa ykn viidiyoo itti dabali', 'Add a picture or video'))); pick();
+  w.text.addEventListener('input', see); see(); const b = h('button.btn.main.wide', { type: 'button' }, T('Maxxansi', 'Publish'));
+  b.onclick = run(b, async () => { const n = st.ch === 'Uttevo' ? 'Uttevo Official' : 'Uttevo Tutorials'; if (!await ask(T('Maxxansuu?', 'Publish?'), T(`Post kun ${n} irratti battaluma ba'a.`, `This goes out in ${n} right away.`), T('Maxxansi', 'Publish'))) return; const r = await call('post_send', { channel: st.ch, text: w.text.value, foot: st.foot, button: st.button }, { file: st.file, progress: percent(b, T('Telegram tti ergaa jira', 'Sending to Telegram')) }).finally(() => { b.textContent = T('Maxxansi', 'Publish'); }); w.text.value = ''; w.text.dispatchEvent(new Event('input')); st.file = null; pick(); see(); toast(T('Maxxanfameera', 'Published'), { action: T('Ilaali', 'View'), run: () => visit(tme(`${r.channel}/${r.id}`)) }); });
+  el.append(h('div.two', h('div.stack', tabs([['Uttevo', 'Uttevo Official'], ['UttevoTutorials', 'Uttevo Tutorials']], 'Uttevo', (v) => { st.ch = v; see(); }), w, media, h('div.sheet.stack', flip(T('Link gara jalaa itti dabali', 'Add the links at the end'), true, async (v) => { st.foot = v; see(); }, 'Bot, Tutorials, Support, Made by KYVAREN Labs'), flip(T('Button "Open Uttevo"', 'Button "Open Uttevo"'), true, async (v) => { st.button = v; see(); })), b), h('div.stack', h('h2', T('Akkas fakkaata', 'How it will look')), view)));
+}
+async function tutorials(el) {
+  const r = await call('tutorials'), film = await fetch('uttevo-tutorial.mp4', { method: 'HEAD' }).then((x) => x.ok).catch(() => false), again = () => { el.replaceChildren(); return tutorials(el); }, linkTo = (id) => h('a', { href: tme(`${r.channel}/${id}`), target: '_blank', rel: 'noopener' }, T('Viidiyoo ilaali', 'Watch it')), all = r.rows[0]?.id && r.rows.every((x) => x.id === r.rows[0].id) ? r.rows[0].id : null;
+  const send = async (b, q, file, name) => { const label = b.textContent; if (!await ask(T('Maxxansuu?', 'Publish?'), name, T('Maxxansi', 'Publish'))) return; b.textContent = T('Telegram tti ergaa jira', 'Sending to Telegram'); try { await call('tutorial_send', q, { file, progress: percent(b, T('Telegram tti ergaa jira', 'Sending to Telegram')) }); toast(T('Maxxanfameera, Help wajjinis walitti hidhameera', 'Published and linked in Help')); await again(); } finally { b.textContent = label; } };
+  const v = h('video', { src: 'uttevo-tutorial.mp4', poster: 'cover.jpg', controls: true, playsinline: true, preload: 'none', style: 'width:100%;max-width:270px;border-radius:16px;display:block;background:var(--screen);aspect-ratio:9/16' });
+  el.append(film && h('section.sheet', h('div.two', { style: 'align-items:center' }, v, h('div.stack', h('h2', T('Viidiyoo wanta hunda agarsiisu', 'The video that shows everything')), h('p.soft', T('Start hanga Help, sekondii 51. Chaanaalii tutorial irratti maxxanfamee gaaffii hunda jalatti "Watch video" ta\'ee mul\'ata.', 'From Start to Help in 51 seconds. It is published in the tutorial channel and appears as "Watch video" under every question.')), all ? h('p.note.ok', T('Maxxanfameera. ', 'Published. '), linkTo(all)) : null, button(all ? T('Irra deebi\'ii maxxansi', 'Publish it again') : T('Gaaffii hundaaf maxxansi', 'Publish for every question'), all ? '' : '.main', (b) => send(b, { all: true, url: HERE + 'uttevo-tutorial.mp4', cover: HERE + 'cover.jpg', width: 1080, height: 1920, seconds: 51 }, null, T('Viidiyoon kun Uttevo Tutorials irratti battaluma ba\'a.', 'This video goes out in Uttevo Tutorials right away.')))))),
+    h('h2', T('Gaaffii tokko tokkoon', 'Question by question')), h('div.list', r.rows.map((x) => h('button.item', { type: 'button', onclick: () => open(T(x.om ?? 'Akkamitti jalqabama?', x.title), (b, d) => {
+      const f = picker('video/mp4,video/quicktime', (file) => { d.close(); const b2 = h('button.btn'); send(b2, { key: x.key }, file, `${x.title} (${size(file.size)})`).catch(fail); });
+      b.append(x.id ? h('p', linkTo(x.id)) : h('p.soft', T('Viidiyoo ammallee hin qabu.', 'It has no video yet.')), f, h('button.btn.main', { type: 'button', onclick: () => f.click() }, T('Viidiyoo haaraa filadhu', 'Choose a new video')), button(T('Post jiru wajjin walitti hidhi', 'Link a post that exists'), '', async () => { const n = await askText(T('Post jiru', 'A post that exists'), T('Lakkoofsa ykn link post sanaa', 'Its number or link'), ''); const id = Number(/(\d+)\s*$/.exec(n ?? '')?.[1]); if (!id) return; await call('tutorial_link', { key: x.key, id }); d.close(); await again(); }), x.id ? button(T('Help keessaa baasi', 'Take it out of Help'), '.light', async () => { await call('tutorial_link', { key: x.key, id: null }); d.close(); await again(); }) : null);
+    }) }, icon(x.icon, 34), h('span.grow', h('b', T(x.om ?? 'Akkamitti jalqabama?', x.title))), x.id ? h('span.tag.ok.num', '#' + x.id) : h('span.tag', T('Viidiyoo hin qabu', 'No video'))))));
+}
+async function oldPosts(el) {
+  const r = await call('posts'), again = () => { el.replaceChildren(); return oldPosts(el); }; if (!r.rows.length) return void el.append(hold(T('Post dashboard irraa maxxanfame hin jiru', 'No posts from the dashboard yet'), T('Asii maxxansitee as irraa sirreessuu fi haquu dandeessa.', 'What you publish here can be edited and deleted here.')));
+  el.append(h('div.list', r.rows.map((p) => h('button.item', { type: 'button', onclick: () => open(p.channel === 'Uttevo' ? 'Uttevo Official' : 'Uttevo Tutorials', (b, d) => { const w = writer(p.text, p.kind === 'text' ? 4000 : 1000, 9); b.append(h('p', h('a', { href: tme(`${p.channel}/${p.id}`), target: '_blank', rel: 'noopener' }, T('Telegram keessatti ilaali', 'See it in Telegram')), h('span.soft', ', ' + when(p.at))), w, h('div.row', button(T('Haqi', 'Delete'), '.bad.grow', async () => { if (!await ask(T('Post kana haquu?', 'Delete this post?'), T('Chaanaalii irraa ni bada. Deebisuun hin danda\'amu.', 'It disappears from the channel. This cannot be undone.'), T('Haqi', 'Delete'), true)) return; await call('post_delete', { key: `${p.channel}-${p.id}` }); d.close(); toast(T('Haqameera', 'Deleted')); await again(); }), button(T('Kuusi', 'Save'), '.main.grow', async () => { await call('post_edit', { key: `${p.channel}-${p.id}`, text: w.text.value }); d.close(); toast(T('Kuufameera', 'Saved')); await again(); }))); }) }, h('span.grow', h('b.clip', p.text.replace(/<[^>]*>/g, '').split('\n')[0] || T('Suuraa', 'Picture')), h('span.soft.small', `${p.channel === 'Uttevo' ? 'Uttevo Official' : 'Uttevo Tutorials'}, ${when(p.at)}`)), h('span.soft', { raw: line(G.next, 20) })))));
+}
+async function descriptions(el) {
+  const i = await call('info'), one = (what, title, note, max, rich) => { const w = rich ? writer(i[what], max, 9) : (() => { const x = h('textarea', { rows: max > 200 ? 6 : 3 }), c = h('div.count.num'), n = () => { c.textContent = `${x.value.length} / ${max}`; }; x.value = i[what]; x.oninput = n; n(); const e = h('div', x, c); e.text = x; return e; })(); return h('section.sheet.stack', h('div', h('h2', title), h('p.soft.small', note)), w, h('div.row', button(T('Kuusi', 'Save'), '.main', async () => { await call('info_save', { what, text: w.text.value }); toast(T('Kuufameera', 'Saved')); }), h('button.btn.light', { type: 'button', onclick: () => { w.text.value = i.first[what]; w.text.dispatchEvent(new Event('input')); } }, T('Isa jalqabaa fidi', 'Bring back the first text')))); };
+  el.append(one('description', T('Ibsa bot, Start dura', 'Bot description before Start'), T('Namni bot sana yeroo jalqabaaf banu kan argu.', 'What people see when they open the bot for the first time.'), 512), one('short_description', T('Ibsa gabaabaa bot', 'Short bot description'), T('Profile bot irratti fi yeroo link qoodamu.', 'On the bot\'s profile and when its link is shared.'), 120), one('Uttevo', 'Uttevo Official', T(`Ibsa chaanaalii. Namoota ${i.members.Uttevo ?? '-'}.`, `Channel description. ${i.members.Uttevo ?? '-'} subscribers.`), 255), one('UttevoTutorials', 'Uttevo Tutorials', T(`Ibsa chaanaalii. Namoota ${i.members.UttevoTutorials ?? '-'}.`, `Channel description. ${i.members.UttevoTutorials ?? '-'} subscribers.`), 255), i.postId ? one('post', T('Post jalqabaa Uttevo Official', 'First post in Uttevo Official'), T('Yoo kuuste chaanaalii irratti battaluma jijjiirama.', 'Saving changes it in the channel right away.'), 1024, true) : null);
+}
+
+// ---------- bot texts ----------
+const TEXT = () => [
+  [T('Jalqaba', 'Start'), [['hi', T('Welcome message', 'Welcome message')], ['intro', T('Gaaffii sadan dura', 'Before the three questions')], ['consent', T('Haala waliigaltee (terms)', 'Terms')], ['agree', T('Button eeyyamaa', 'Agree button')]]],
+  [T('Hojii', 'Tasks'), [['task', T('Hima kennu', 'Giving a sentence')], ['got', T('Sagaleen gaheera', 'Recording received')], ['noMore', T('Himni xumurame', 'No sentences left')], ['closed', T('Hojiin cufaadha', 'Tasks are closed')], ['daily', T('Daangaan guyyaa gaheera', 'Daily limit reached')], ['blocked', T('Namni cufame', 'Blocked person')]]],
+  [T('Bu\'aa qorannoo', 'Review results'), [['okNote', T('Fudhatameera', 'Approved')], ['noNote', T('Hin fudhatamne', 'Not approved')], ['again', T('Irra deebi\'ii waraabi', 'Record it again')], ['why.noise', whyName('noise')], ['why.words', whyName('words')], ['why.quiet', whyName('quiet')], ['why.other', whyName('other')]]],
+  [T('Fuulota', 'Pages'), [['balance', T('Baalansii', 'Balance')], ['referral', T('Afeerraa', 'Referral')], ['rank', T('Sadarkaa', 'Rank')], ['aboutText', 'About'], ['privacyText', 'Privacy']]],
+  [T('Gaaffii fi deebii Help', 'Help questions and answers'), ['task', 'good', 'hold', 'rej', 'limit', 'pay', 'ref', 'use'].flatMap((k, i) => [[`faq.${k}.0`, T(`Gaaffii ${i + 1}`, `Question ${i + 1}`)], [`faq.${k}.1`, T(`Deebii ${i + 1}`, `Answer ${i + 1}`)]])],
+  [T('Maqaa button menu', 'Menu button names'), [0, 1, 2, 3, 4, 5, 6].map((i) => ['menu.' + i, T('Button ', 'Button ') + (i + 1)])],
+];
+async function texts(el, q) {
+  let lang = q.lang || store.get('text') || 'en'; const box = h('div.stack'), bar = h('div'); el.append(bar, box);
+  const show = async () => {
+    const r = await call('texts', { lang }), by = Object.fromEntries(r.rows.map((x) => [x.key, x])); if (!r.langs.some((l) => l[0] === lang)) lang = 'en';
+    bar.replaceChildren(choose(r.langs, lang, (v) => { lang = v; store.set('text', v); show().catch(fail); }, T('Afaan', 'Language')));
+    box.replaceChildren(...TEXT().map(([title, keys]) => h('section.stack', h('h2', title), h('div.list', keys.filter(([k]) => by[k]).map(([k, name]) => { const x = by[k], now = x.now ?? x.first; return h('button.item', { type: 'button', onclick: () => edit(x, name, r) }, h('span.grow', h('b', name), h('span.soft.small.clip', { style: 'display:block' }, now.replace(/<[^>]*>/g, '').replace(/\s+/g, ' '))), x.now ? h('span.tag', T('Jijjiirame', 'Changed')) : null); })))));
+  };
+  const edit = (x, name, r) => open(name, (b, d) => {
+    const plain = /^(menu\.|why\.|agree$|faq\..*\.0$)/.test(x.key), terms = x.key === 'consent' || x.key === 'agree', w = plain ? (() => { const i = h('input', { type: 'text', maxlength: 60 }); i.value = x.now ?? x.first; const e = h('div', i); e.text = i; return e; })() : writer(x.now ?? x.first, 3500, 9), say = (v) => v.replace(/\{(\w+)\}/g, (m, k) => ({ name: 'Sena', number: 3, all: 12, sentence: '...', approved: 12, min: 1, sec: 48, hold: 2, joined: 4, rank: 5, reason: whyName('noise'), support: 'KYVAREN Labs | Support' })[k] ?? m), view = h('div'), see = () => view.replaceChildren(bubble(say(w.text.value))); w.text.addEventListener('input', see); see();
+    const put = async (text) => { if (terms && !await ask(T('Terms jijjiiruu?', 'Change the terms?'), T('Namoonni hundi, kan dura eeyyamanis, irra deebi\'anii gaafatamu.', 'Everyone is asked again, also those who already agreed.'), T('Jijjiiri', 'Change them'))) return; await call('text_save', { lang, key: x.key, text }); d.close(); toast(T('Kuufameera. Bot keessatti jijjiirameera.', 'Saved and live in the bot.')); await show(); };
+    b.append(terms ? h('p.note', T('Kana yoo jijjiirte namoonni hundi irra deebi\'anii eeyyamuu qabu.', 'If you change this, everyone has to agree again.')) : null, w, x.parts.length ? h('p.soft.small', T('Kutaawwan ofumaan guutaman: ', 'Filled in by itself: '), x.parts.map((p) => `{${p}}`).join('  ')) : null, plain ? null : view, h('div.row', x.now ? button(T('Isa jalqabaa deebisi', 'Bring back the first'), '.grow', () => put('')) : null, button(T('Kuusi', 'Save'), '.main.grow', () => put(w.text.value))));
+  });
+  await show();
+}
+
+// ---------- pictures ----------
+async function pictures(el) {
+  const names = { welcome: T('Welcome', 'Welcome'), 'new-task': T('Hojii Haaraa', 'New Task'), 'my-tasks': T('Hojii Koo', 'My Tasks'), balance: T('Baalansii', 'Balance'), referral: T('Afeerraa', 'Referral'), rank: T('Sadarkaa', 'Rank'), help: T('Gargaarsa', 'Help'), language: T('Afaan', 'Language') }, r = await call('pictures');
+  el.append(h('p.soft', T('Suuraan 1280 x 720 ta\'e gaariidha.', 'Pictures of 1280 x 720 fit best.')), h('div.pics', r.rows.map((p) => { const img = h('img', { src: p.url, alt: names[p.key], loading: 'lazy' }), b = h('button.btn.s', { type: 'button' }, T('Jijjiiri', 'Change')), f = picker('image/png,image/jpeg,image/webp', (file) => run(b, async () => { await call('picture_save', { key: p.key }, { file, progress: percent(b, T('Kuusaa jira', 'Saving')) }).finally(() => { b.textContent = T('Jijjiiri', 'Change'); }); img.src = URL.createObjectURL(file); toast(T('Suuraan jijjiirameera', 'Picture changed')); })()); b.onclick = () => f.click(); return h('div.list', img, h('div.item', h('b.grow', names[p.key]), f, b)); })));
+}
+
+// ---------- one message to everyone ----------
+async function broadcast(el) {
+  const langs = (await getLangs()).filter((l) => l.people), w = writer('', 3500, 7), view = h('div'), n = h('p.soft'), prog = h('div'); let lang = '', total = 0, stop = false; const see = () => view.replaceChildren(bubble(w.text.value)); w.text.addEventListener('input', see); see();
+  const count = async () => { total = (await call('broadcast', { text: '-', lang, count: true })).total; n.textContent = T(`Namoota ${total} bira gaha.`, `Reaches ${total} people.`); }, b = h('button.btn.main.wide', { type: 'button' }, T('Ergi', 'Send'));
+  b.onclick = run(b, async () => {
+    if (!w.text.value.trim()) throw new Error('empty'); if (!await ask(T('Hundaaf erguu?', 'Send to everyone?'), T(`Ergaan kun namoota ${total}f battaluma ergama. Deebisuun hin danda'amu.`, `This goes to ${total} people right away. It cannot be taken back.`), T('Ergi', 'Send'))) return;
+    const bar = h('i', { style: 'width:0' }), say = h('span.num'); let after = 0, done = 0, ok = 0; stop = false; prog.replaceChildren(h('div.stack', h('div.meter', bar), h('div.row.tight', h('span.grow', say), h('button.btn.s', { type: 'button', onclick: () => { stop = true; } }, T('Dhaabi', 'Stop')))));
+    do { const r = await call('broadcast', { text: w.text.value, lang, after }, { quiet: true }); done += r.done; ok += r.ok; after = r.next; bar.style.width = `${Math.min(100, 100 * done / Math.max(1, r.total))}%`; say.textContent = `${done} / ${r.total}`; } while (after && !stop && el.isConnected);
+    prog.replaceChildren(h('p.note.ok', T(`Namoota ${ok} bira gaheera.`, `It reached ${ok} people.`) + (done > ok ? T(` ${done - ok} bot sana cufaniiru.`, ` ${done - ok} have blocked the bot.`) : ''))); w.text.value = ''; w.text.dispatchEvent(new Event('input'));
+  });
+  el.append(h('div.two', h('div.stack', choose([['', T('Afaan hunda', 'All languages')], ...langs.map((l) => [l.code, `${l.name} (${l.people})`])], '', (v) => { lang = v; count().catch(fail); }, T('Eenyuuf', 'For whom')), n, w, b, prog), h('div.stack', h('h2', T('Akkas fakkaata', 'How it will look')), view))); await count();
+}
+
+// ---------- the ZIP ----------
+async function sample(el) {
+  const o = await call('overview'), langs = o.langs.filter((l) => l.ok), total = (c) => langs.filter((l) => !c || l.code === c), out = h('div.stack'), n = h('p'); let lang = '';
+  const say = () => { const t = total(lang); n.textContent = T(`Sagalee fudhatame ${t.reduce((s, l) => s + l.ok, 0)}, ${long(t.reduce((s, l) => s + l.sec, 0))}.`, `${t.reduce((s, l) => s + l.ok, 0)} approved recordings, ${long(t.reduce((s, l) => s + l.sec, 0))}.`); }; say();
+  if (!langs.length) return void el.append(hold(T('Sagaleen fudhatame ammallee hin jiru', 'No approved recordings yet'), T('Dura sagalee dhufe dhaggeeffadhuu Fudhadhu tuqi.', 'Listen to what came in and approve it first.'), h('a.btn.main', { href: '#/listen' }, T('Dhaggeeffadhu', 'Listen'))));
+  el.append(h('section.sheet.stack', h('p.soft', T('Faayila ZIP keessa: sagalee fudhatame hunda, hima dubbifame, saala, umurii, naannoo fi barreeffama eeyyamaa. Maqaan namootaa keessa hin jiru.', 'The ZIP holds every approved recording with its sentence, gender, age group, region and the terms people agreed to. No names are inside.')), choose([['', T('Afaan hunda', 'All languages')], ...langs.map((l) => [l.code, `${l.name} (${l.ok})`])], '', (v) => { lang = v; say(); }, T('Afaan', 'Language')), n, button(T('ZIP qopheessi', 'Make the ZIP'), '.main', async (b) => { out.replaceChildren(); let after = 0, part = 1; do { b.textContent = T(`Qopheessaa jira, kutaa ${part}`, `Working on part ${part}`); const r = await call('export_part', { lang, after, part }); if (r.url) out.append(h('div.list', h('div.item', h('span.grow', h('b', r.name), h('span.soft.small', `${T('sagalee', 'recordings')} ${r.count}, ${long(r.seconds)}, ${size(r.size)}` + (r.lost ? T(`, ${r.lost} hin argamne`, `, ${r.lost} not found`) : ''))), h('a.btn.main.s', { href: r.url, target: '_blank', rel: 'noopener' }, T('Buufadhu', 'Download'))))); after = r.next; part++; } while (after); b.textContent = T('ZIP qopheessi', 'Make the ZIP'); out.append(h('p.soft.small', T('Link kun sa\'aatii 24f hojjeta.', 'The link works for 24 hours.'))); })), out);
+}
+
+// ---------- settings ----------
+async function settings(el) {
+  const s = await call('settings'), num = (v, min, max) => h('input', { type: 'number', min, max, value: v, inputmode: 'numeric' }), daily = num(s.daily, 0, 1000), min = num(s.min, 1, 299), max = num(s.max, 2, 300), keep = async (more = {}) => { Object.assign(s, more); await call('settings_save', { closed: s.closed, daily: daily.value || 0, min: min.value, max: max.value, premium: s.premium }); };
+  const good = (t) => h('span.tag.ok', t), bad = (t) => h('span.tag.no', t), r = s.rights, fact = (k, v) => [h('dt', k), h('dd', v)];
+  el.append(h('div.two', h('section.sheet.stack', h('h2', T('Hojii', 'Tasks')), flip(T('Hojiin haaraan banaadha', 'New tasks are open'), !s.closed, async (v) => { await keep({ closed: !v }); toast(v ? T('Hojiin banameera', 'Tasks are open') : T('Hojiin cufameera', 'Tasks are closed')); }, T('Yoo cufte namoonni hima haaraa hin argatan.', 'When closed, people get no new sentences.')),
+    h('label.field', h('span', T('Nama tokkoof sa\'aatii 24 keessatti (0 = daangaa hin qabu)', 'Per person in 24 hours (0 = no limit)')), daily), h('div.row.tight', h('label.field.grow', h('span', T('Sekondii xiqqaa', 'Shortest, seconds')), min), h('label.field.grow', h('span', T('Sekondii guddaa', 'Longest, seconds')), max)), button(T('Kuusi', 'Save'), '.main', async () => { await keep(); toast(T('Kuufameera', 'Saved')); }), flip(T('Icon addaa button irratti', 'Special icons on the buttons'), s.premium, async (v) => { await keep({ premium: v }); }, T('Akkaawuntiin abbaa bot Telegram Premium yoo qabaate qofa hojjeta.', 'Works only if the bot\'s owner has Telegram Premium.'))),
+    h('section.sheet.stack', h('h2', T('Haala sirnaa', 'System')), h('dl.facts', fact('Bot', s.connected ? good(T('Hojjechaa jira', 'Working')) : bad(T('Walitti hin hidhamne', 'Not connected'))), fact(T('Ergaa eegaa jiru', 'Messages waiting'), h('span.num', s.waiting)), ...['Uttevo', 'UttevoTutorials'].map((c) => fact(c === 'Uttevo' ? 'Uttevo Official' : 'Uttevo Tutorials', r[c].post && r[c].info ? good(T('Eeyyama guutuu', 'All rights')) : bad(r[c].post ? 'Change channel info' : 'Post messages'))), fact('Terms', h('span.num', s.terms))), s.error ? h('p.note', T('Telegram dhiyeenya kana jedhe: ', 'Telegram reported lately: ') + s.error) : null, button(T('Irra deebi\'ii walitti hidhi', 'Connect again'), '', async () => { await call('reconnect'); toast(T('Walitti hidhameera', 'Connected')); route(); }))));
+  el.append(h('section.sheet.stack', h('h2', 'Dashboard'), tabs([['om', 'Afaan Oromoo'], ['en', 'English']], UI, (v) => { UI = v; store.set('ui', v); document.documentElement.lang = v; frame(); }), auth.tg ? null : button(T('Ba\'i', 'Sign out'), '', async () => { const head = await auth.headers().catch(() => null); if (head) fetch(`${API}/auth/v1/logout`, { method: 'POST', headers: { apikey: KEY, ...head } }).catch(() => {}); auth.out(); gate(); })));
+}
+
+// ---------- start ----------
+const inTelegram = Boolean(auth.tg); let WA = null;
+function visit(url) { if (WA && url.startsWith('https://t.me/')) WA.openTelegramLink(url); else if (WA) WA.openLink(url); else window.open(url, '_blank', 'noopener'); }
+if (inTelegram) {
+  history.replaceState(null, '', location.pathname + '#/listen');
+  const s = h('script', { src: 'https://telegram.org/js/telegram-web-app.js', onload: () => { WA = window.Telegram?.WebApp ?? null; try { WA?.ready(); WA?.expand(); WA?.setHeaderColor?.('#F1EDFC'); WA?.setBackgroundColor?.('#F1EDFC'); WA?.disableVerticalSwipes?.(); } catch { /* an older Telegram */ } } }); document.head.append(s);
+}
+document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="https://"]'); if (a && WA) { e.preventDefault(); visit(a.href); } });
+document.documentElement.lang = UI; addEventListener('hashchange', route); setInterval(() => { if (!document.hidden && $('#main')) refresh(); }, 45000);
+if (auth.tg || auth.s) frame(); else gate();
+</script>
+</body>
+</html>
