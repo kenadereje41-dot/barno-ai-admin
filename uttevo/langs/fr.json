@@ -220,7 +220,7 @@
   "delDone": "Votre compte et vos enregistrements ont été supprimés. Envoyez /start si vous voulez revenir.",
   "delFail": "Un problème est survenu et rien n'a été supprimé. Réessayez.",
   "aboutText": "<b>Uttevo</b>\n\nLa plupart des IA ont encore du mal avec beaucoup de langues du monde. Uttevo recueille de courts enregistrements auprès des personnes qui les parlent, pour que les technologies de la parole apprennent à les comprendre.\n\nChaque enregistrement est donné avec permission, vérifié et partagé sans nom. Quand une entreprise achète des enregistrements, les personnes qui ont donné leur voix reçoivent 25 % du prix.",
-  "privacyText": "<b>Confidentialité</b>\n\n<b>Qui :</b> Uttevo est un projet de KYVAREN Labs, responsable de vos données.\n\n<b>Ce que nous gardons :</b> votre ID, votre nom et votre nom d'utilisateur Telegram, votre langue, le sexe, la tranche d'âge et la région que vous choisissez de donner, vos enregistrements, et les informations de paiement que vous écrivez pour un retrait.\n\n<b>Pourquoi :</b> pour créer des échantillons vocaux qui entraînent des technologies de la parole. Les enregistrements approuvés peuvent être concédés sous licence à des entreprises, sans votre nom, votre ID ni votre nom d'utilisateur. Les informations de paiement servent uniquement à vous payer.\n\n<b>Vérification :</b> un logiciel mesure le son, et un service de reconnaissance vocale peut transcrire les mots d'un enregistrement. Il reçoit l'enregistrement sans votre nom.\n\n<b>Où :</b> dans une base de données et un stockage privés en Allemagne, et dans Telegram.\n\n<b>Combien de temps :</b> jusqu'à ce que vous les supprimiez avec /delete. Les informations de paiement sont supprimées 30 jours après le paiement. Les copies déjà remises à une entreprise ne peuvent pas être reprises.\n\n<b>Questions :</b> {support}",
+  "privacyText": "<b>Confidentialité</b>\n\n<b>Qui :</b> Uttevo est un projet de KYVAREN Labs, responsable de vos données.\n\n<b>Ce que nous gardons :</b> votre ID, votre nom et votre nom d'utilisateur Telegram, votre langue, le sexe, la tranche d'âge et la région que vous choisissez de donner, vos enregistrements, et les informations de paiement que vous écrivez pour un retrait.\n\n<b>Pourquoi :</b> pour créer des échantillons vocaux qui entraînent des technologies de la parole. Les enregistrements approuvés peuvent être concédés sous licence à des entreprises, sans votre nom, votre ID ni votre nom d'utilisateur. Les informations de paiement servent uniquement à vous payer.\n\n<b>Vérification :</b> un logiciel mesure le son, et un service de reconnaissance vocale peut transcrire les mots d'un enregistrement. Il reçoit l'enregistrement sans votre nom.\n\n<b>Réponses de l'IA :</b> quand vous écrivez une question dans le bot, un service d'IA peut y répondre. Il reçoit votre question sans votre nom.\n\n<b>Où :</b> dans une base de données et un stockage privés en Allemagne, et dans Telegram.\n\n<b>Combien de temps :</b> jusqu'à ce que vous les supprimiez avec /delete. Les informations de paiement sont supprimées 30 jours après le paiement. Les copies déjà remises à une entreprise ne peuvent pas être reprises.\n\n<b>Questions :</b> {support}",
   "faq.task.0": "Comment faire une tâche ?",
   "faq.task.1": "1. Appuyez sur Nouvelle tâche\n2. Lisez la phrase\n3. Maintenez le micro et lisez-la à voix haute\n4. Relâchez pour envoyer\n\nEnsuite, appuyez sur Phrase suivante pour continuer.",
   "faq.good.0": "Comment faire un bon enregistrement ?",
@@ -236,7 +236,14 @@
   "faq.ref.0": "Comment fonctionne le parrainage ?",
   "faq.ref.1": "Partagez votre lien depuis Parrainage. Une invitation compte quand un enregistrement de votre ami est approuvé. Les faux comptes ne comptent pas.",
   "faq.use.0": "Comment ma voix est-elle utilisée ?",
-  "faq.use.1": "Vos enregistrements servent à entraîner des technologies de la parole et peuvent être concédés sous licence à plusieurs entreprises. Votre nom ne leur est pas communiqué. Envoyez /delete pour retirer vos enregistrements d'Uttevo."
+  "faq.use.1": "Vos enregistrements servent à entraîner des technologies de la parole et peuvent être concédés sous licence à plusieurs entreprises. Votre nom ne leur est pas communiqué. Envoyez /delete pour retirer vos enregistrements d'Uttevo.",
+  "mistake": "Signaler une erreur",
+  "fixAsk": "Comment cette phrase devrait-elle être écrite ? Écrivez la phrase entière correctement.",
+  "fixOnly": "Je veux seulement la signaler",
+  "fixThanks": "Merci ! Nous allons vérifier. Voici une autre phrase.",
+  "fixDone": "Merci ! Votre correction a été acceptée :",
+  "askHere": "Vous pouvez aussi écrire votre question ici.",
+  "aiNote": "Réponse d'une IA. Si quelque chose n'est pas clair, contactez {support}."
  },
  "sentences": [
   "Bonjour, as-tu bien dormi ?",

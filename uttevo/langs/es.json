@@ -215,7 +215,7 @@
   "delDone": "Tu cuenta y tus grabaciones fueron borradas. Envía /start si quieres volver.",
   "delFail": "Algo salió mal y no se borró nada. Inténtalo de nuevo.",
   "aboutText": "<b>Uttevo</b>\n\nLa mayoría de las IA todavía tiene problemas con muchos idiomas del mundo. Uttevo recopila grabaciones de voz cortas de las personas que los hablan, para que la tecnología del habla aprenda a entenderlos.\n\nCada grabación se da con permiso, se revisa y se comparte sin nombres. Cuando una empresa compra grabaciones, las personas que dieron su voz reciben el 25% del precio.",
-  "privacyText": "<b>Privacidad</b>\n\n<b>Quién:</b> Uttevo es un proyecto de KYVAREN Labs, responsable de tus datos.\n\n<b>Qué guardamos:</b> tu ID, nombre y usuario de Telegram, tu idioma, el género, grupo de edad y región que decidas dar, tus grabaciones y los datos de pago que escribas para un retiro.\n\n<b>Para qué:</b> para crear muestras de voz que entrenan tecnología del habla. Las grabaciones aprobadas se pueden licenciar a empresas, sin tu nombre, ID ni usuario. Los datos de pago se usan solo para pagarte.\n\n<b>Revisión:</b> un programa mide el sonido, y un servicio de reconocimiento de voz puede escribir las palabras de una grabación. Recibe la grabación sin tu nombre.\n\n<b>Dónde:</b> en una base de datos y un almacenamiento privados en Alemania, y en Telegram.\n\n<b>Cuánto tiempo:</b> hasta que las borres con /delete. Los datos de pago se borran 30 días después del pago. Las copias ya entregadas a una empresa no se pueden recuperar.\n\n<b>Preguntas:</b> {support}",
+  "privacyText": "<b>Privacidad</b>\n\n<b>Quién:</b> Uttevo es un proyecto de KYVAREN Labs, responsable de tus datos.\n\n<b>Qué guardamos:</b> tu ID, nombre y usuario de Telegram, tu idioma, el género, grupo de edad y región que decidas dar, tus grabaciones y los datos de pago que escribas para un retiro.\n\n<b>Para qué:</b> para crear muestras de voz que entrenan tecnología del habla. Las grabaciones aprobadas se pueden licenciar a empresas, sin tu nombre, ID ni usuario. Los datos de pago se usan solo para pagarte.\n\n<b>Revisión:</b> un programa mide el sonido, y un servicio de reconocimiento de voz puede escribir las palabras de una grabación. Recibe la grabación sin tu nombre.\n\n<b>Respuestas de la IA:</b> cuando escribes una pregunta en el bot, un servicio de IA puede responderla. Recibe tu pregunta sin tu nombre.\n\n<b>Dónde:</b> en una base de datos y un almacenamiento privados en Alemania, y en Telegram.\n\n<b>Cuánto tiempo:</b> hasta que las borres con /delete. Los datos de pago se borran 30 días después del pago. Las copias ya entregadas a una empresa no se pueden recuperar.\n\n<b>Preguntas:</b> {support}",
   "faq.task.0": "¿Cómo hago una tarea?",
   "faq.task.1": "1. Toca Nueva tarea\n2. Lee la frase\n3. Mantén pulsado el micrófono y léela en voz alta\n4. Suelta para enviar\n\nLuego toca Siguiente frase para seguir.",
   "faq.good.0": "¿Cómo hago una buena grabación?",
@@ -231,7 +231,14 @@
   "faq.ref.0": "¿Cómo funcionan los referidos?",
   "faq.ref.1": "Comparte tu enlace desde Referidos. Una invitación cuenta cuando se aprueba una grabación de tu amigo. Las cuentas falsas no cuentan.",
   "faq.use.0": "¿Cómo se usa mi voz?",
-  "faq.use.1": "Tus grabaciones se usan para entrenar tecnología del habla y se pueden licenciar a más de una empresa. No compartimos tu nombre con ellas. Envía /delete para borrar tus grabaciones de Uttevo."
+  "faq.use.1": "Tus grabaciones se usan para entrenar tecnología del habla y se pueden licenciar a más de una empresa. No compartimos tu nombre con ellas. Envía /delete para borrar tus grabaciones de Uttevo.",
+  "mistake": "Informar de un error",
+  "fixAsk": "¿Cómo debería escribirse esta frase? Escribe la frase completa correctamente.",
+  "fixOnly": "Solo quiero avisar",
+  "fixThanks": "¡Gracias! Lo revisaremos. Aquí tienes otra frase.",
+  "fixDone": "¡Gracias! Tu corrección fue aceptada:",
+  "askHere": "También puedes escribir aquí tu pregunta.",
+  "aiNote": "Respuesta de una IA. Si algo no está claro, escribe a {support}."
  },
  "sentences": [
   "Buenos días, ¿cómo dormiste?",

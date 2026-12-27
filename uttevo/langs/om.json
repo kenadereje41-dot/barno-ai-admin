@@ -135,7 +135,7 @@
   "delDone": "Akkaawuntiin kee fi sagaleen kee haqameera. Deebi'uu yoo barbaadde /start ergi.",
   "delFail": "Rakkoon uumameera, homtuu hin haqamne. Maaloo irra deebi'ii yaali.",
   "aboutText": "<b>Uttevo</b>\n\nAI'n ammallee afaanota addunyaa hedduu haala gaariin hin hubatu. Uttevo namoota afaan sana dubbatan irraa sagalee gaggabaabaa funaana, teeknooloojiin dubbii akka baratuuf.\n\nSagaleen hundi eeyyama namaatiin kennama, ni qoratama, maqaa malee qoodama. Dhaabbanni tokko yeroo sagalee bitu, namoonni sagalee isaanii kennan gatii isaa irraa %25 argatu.",
-  "privacyText": "<b>Ragaa kee</b>\n\n<b>Eenyu:</b> Uttevo kan hojjete KYVAREN Labs dha. Ragaa keetiif itti gaafatamummaa qaba.\n\n<b>Maal kuufna:</b> ID Telegram kee, maqaa fi username kee, afaan kee, saala, garee umurii fi naannoo ati kennite, sagalee kee, akkasumas odeeffannoo kaffaltii yeroo qarshii baaftu barreessitu.\n\n<b>Maaliif:</b> fakkeenya sagalee teeknooloojii dubbii leenjisu qopheessuuf. Sagaleen fudhatame dhaabbileef eeyyamamuu danda'a, garuu maqaa, ID fi username kee malee. Odeeffannoon kaffaltii siif kaffaluuf qofa oola.\n\n<b>Qorannoo:</b> sagantaan kompiitaraa qulqullina sagalee ni safara, tajaajilli sagalee gara barreeffamaatti jijjiirus jechoota sagalichaa barreessuu danda'a. Sagalee sana maqaa kee malee argata.\n\n<b>Eessatti:</b> database fi kuusaa dhoksaa Jarman keessa jiru, akkasumas Telegram keessatti.\n\n<b>Hamma yoomiitti:</b> hanga ati /delete jettee haqxutti. Odeeffannoon kaffaltii guyyaa 30 erga kaffalamee booda ni haqama. Kan dhaabbataaf kenname garuu deebi'uu hin danda'u.\n\n<b>Gaaffii:</b> {support}",
+  "privacyText": "<b>Ragaa kee</b>\n\n<b>Eenyu:</b> Uttevo kan hojjete KYVAREN Labs dha. Ragaa keetiif itti gaafatamummaa qaba.\n\n<b>Maal kuufna:</b> ID Telegram kee, maqaa fi username kee, afaan kee, saala, garee umurii fi naannoo ati kennite, sagalee kee, akkasumas odeeffannoo kaffaltii yeroo qarshii baaftu barreessitu.\n\n<b>Maaliif:</b> fakkeenya sagalee teeknooloojii dubbii leenjisu qopheessuuf. Sagaleen fudhatame dhaabbileef eeyyamamuu danda'a, garuu maqaa, ID fi username kee malee. Odeeffannoon kaffaltii siif kaffaluuf qofa oola.\n\n<b>Qorannoo:</b> sagantaan kompiitaraa qulqullina sagalee ni safara, tajaajilli sagalee gara barreeffamaatti jijjiirus jechoota sagalichaa barreessuu danda'a. Sagalee sana maqaa kee malee argata.\n\n<b>Deebii AI:</b> yeroo bot keessatti gaaffii barreessitu, tajaajilli AI deebisuu danda'a. Gaaffii kee maqaa kee malee argata.\n\n<b>Eessatti:</b> database fi kuusaa dhoksaa Jarman keessa jiru, akkasumas Telegram keessatti.\n\n<b>Hamma yoomiitti:</b> hanga ati /delete jettee haqxutti. Odeeffannoon kaffaltii guyyaa 30 erga kaffalamee booda ni haqama. Kan dhaabbataaf kenname garuu deebi'uu hin danda'u.\n\n<b>Gaaffii:</b> {support}",
   "faq.task.0": "Hojii akkamittan hojjedha?",
   "faq.task.1": "1. Hojii Haaraa tuqi\n2. Hima sana dubbisi\n3. Button maaykiroofoonii cuqaasii qabiitii sagalee ol kaasii dubbisi\n4. Gadi dhiisi, ni ergama\n\nItti fufuuf Hima itti aanu tuqi.",
   "faq.good.0": "Sagalee gaarii akkamittan waraaba?",
@@ -176,6 +176,13 @@
   "delMoney": "Balansii kee keessa ammallee <b>{money}</b> jira. Yoo akkaawuntii kee haqxe ni bada. Dura baasi.",
   "start.long": "Baga gara Uttevo dhufte!\n\nAI'n afaanota muraasa qofa gaarii hubata. Sagalee keetiin akka afaan kee hubatu gargaari.\n\n1. Hima gabaabaa fudhadhu\n2. Sagalee ol kaasii dubbisi, ergaa sagalee ergi\n3. Sagalee kee qorannee bu'aa isaa sitti himna\n\nDhaabbanni tokko yeroo sagalee kee bitu, gatii isaa irraa %25 argatta. Password ykn koodii seensaa gonkumaa hin gaafannu. 18+ qofa.\n\nJalqabuuf Start tuqi.\n\nMade by KYVAREN Labs",
   "start.short": "Hima gaggabaabaa dubbisi, AI'n afaan kee akka hubatu gargaari. Made by KYVAREN Labs.",
-  "moreLangs": "Afaanota biroo"
+  "moreLangs": "Afaanota biroo",
+  "mistake": "Dogoggora himi",
+  "fixAsk": "Himni kun akkamitti barreeffamuu qaba? Hima guutuu sirriitti barreessi.",
+  "fixOnly": "Himuu qofan barbaada",
+  "fixThanks": "Galatoomi! Ni ilaalla. Himni biraa kunoo.",
+  "fixDone": "Galatoomi! Sirreeffamni kee fudhatameera:",
+  "askHere": "Gaaffii kee asitti barreessuus dandeessa.",
+  "aiNote": "AI tu deebise. Wanti ifa hin taane yoo jiraate {support} quunnami."
  }
 }

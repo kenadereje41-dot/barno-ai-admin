@@ -155,7 +155,7 @@
   "delDone": "Hesabınız ve kayıtlarınız silindi. Geri dönmek isterseniz /start gönderin.",
   "delFail": "Bir sorun oluştu ve hiçbir şey silinmedi. Lütfen yeniden deneyin.",
   "aboutText": "<b>Uttevo</b>\n\nYapay zekâların çoğu dünyadaki birçok dilde hâlâ zorlanıyor. Uttevo, konuşma teknolojisi bu dilleri anlamayı öğrensin diye onları konuşan insanlardan kısa ses kayıtları toplar.\n\nHer kayıt izinle verilir, incelenir ve isimsiz paylaşılır. Bir şirket kayıt satın aldığında, sesini veren kişiler fiyatın %25'ini alır.",
-  "privacyText": "<b>Gizlilik</b>\n\n<b>Kim:</b> Uttevo, verilerinizden sorumlu olan KYVAREN Labs tarafından yapıldı.\n\n<b>Ne saklıyoruz:</b> Telegram kimliğiniz, adınız ve kullanıcı adınız, diliniz, vermeyi seçtiğiniz cinsiyet, yaş grubu ve bölge, kayıtlarınız ve para çekerken yazdığınız ödeme bilgileri.\n\n<b>Neden:</b> konuşma teknolojisini eğiten ses örnekleri hazırlamak için. Onaylanan kayıtlar, adınız, kimliğiniz veya kullanıcı adınız olmadan şirketlere lisanslanabilir. Ödeme bilgileri yalnızca size ödeme yapmak için kullanılır.\n\n<b>İnceleme:</b> bir yazılım sesi ölçer, bir konuşma tanıma hizmeti de kayıttaki kelimeleri yazıya dökebilir. Kaydı adınız olmadan alır.\n\n<b>Nerede:</b> Almanya'daki özel bir veritabanında ve özel depolamada, ayrıca Telegram'da.\n\n<b>Ne kadar süre:</b> siz /delete ile silene kadar. Ödeme bilgileri ödemeden 30 gün sonra silinir. Bir şirkete teslim edilmiş kopyalar geri alınamaz.\n\n<b>Sorular:</b> {support}",
+  "privacyText": "<b>Gizlilik</b>\n\n<b>Kim:</b> Uttevo, verilerinizden sorumlu olan KYVAREN Labs tarafından yapıldı.\n\n<b>Ne saklıyoruz:</b> Telegram kimliğiniz, adınız ve kullanıcı adınız, diliniz, vermeyi seçtiğiniz cinsiyet, yaş grubu ve bölge, kayıtlarınız ve para çekerken yazdığınız ödeme bilgileri.\n\n<b>Neden:</b> konuşma teknolojisini eğiten ses örnekleri hazırlamak için. Onaylanan kayıtlar, adınız, kimliğiniz veya kullanıcı adınız olmadan şirketlere lisanslanabilir. Ödeme bilgileri yalnızca size ödeme yapmak için kullanılır.\n\n<b>İnceleme:</b> bir yazılım sesi ölçer, bir konuşma tanıma hizmeti de kayıttaki kelimeleri yazıya dökebilir. Kaydı adınız olmadan alır.\n\n<b>Yapay zekâ yanıtları:</b> bota bir soru yazdığınızda bir yapay zekâ hizmeti yanıtlayabilir. Sorunuzu adınız olmadan alır.\n\n<b>Nerede:</b> Almanya'daki özel bir veritabanında ve özel depolamada, ayrıca Telegram'da.\n\n<b>Ne kadar süre:</b> siz /delete ile silene kadar. Ödeme bilgileri ödemeden 30 gün sonra silinir. Bir şirkete teslim edilmiş kopyalar geri alınamaz.\n\n<b>Sorular:</b> {support}",
   "faq.task.0": "Bir görevi nasıl yaparım?",
   "faq.task.1": "1. Yeni görev'e dokunun\n2. Cümleyi okuyun\n3. Mikrofon düğmesini basılı tutup yüksek sesle okuyun\n4. Göndermek için bırakın\n\nDevam etmek için Sonraki cümle'ye dokunun.",
   "faq.good.0": "İyi bir kaydı nasıl yaparım?",
@@ -171,7 +171,14 @@
   "faq.ref.0": "Davet nasıl işliyor?",
   "faq.ref.1": "Bağlantınızı Davet bölümünden paylaşın. Arkadaşınızın kendi kaydı onaylandığında davet sayılır. Sahte hesaplar sayılmaz.",
   "faq.use.0": "Sesim nasıl kullanılıyor?",
-  "faq.use.1": "Kayıtlarınız konuşma teknolojisini eğitmek için kullanılır ve birden fazla şirkete lisanslanabilir. Adınız onlarla paylaşılmaz. Kayıtlarınızı Uttevo'dan kaldırmak için /delete gönderin."
+  "faq.use.1": "Kayıtlarınız konuşma teknolojisini eğitmek için kullanılır ve birden fazla şirkete lisanslanabilir. Adınız onlarla paylaşılmaz. Kayıtlarınızı Uttevo'dan kaldırmak için /delete gönderin.",
+  "mistake": "Hata bildir",
+  "fixAsk": "Bu cümle nasıl yazılmalı? Cümlenin tamamını doğru şekilde yazın.",
+  "fixOnly": "Yalnızca bildirmek istiyorum",
+  "fixThanks": "Teşekkürler! İnceleyeceğiz. İşte başka bir cümle.",
+  "fixDone": "Teşekkürler! Düzeltmeniz kabul edildi:",
+  "askHere": "Sorunuzu buraya da yazabilirsiniz.",
+  "aiNote": "Yapay zekâ yanıtladı. Anlaşılmayan bir şey varsa {support} ile iletişime geçin."
  },
  "sentences": [
   "Günaydın, iyi uyudun mu?",

@@ -150,7 +150,7 @@
   "delDone": "Akaunti yako na rekodi zako zimefutwa. Tuma /start ukitaka kurudi.",
   "delFail": "Kuna hitilafu na hakuna kilichofutwa. Tafadhali jaribu tena.",
   "aboutText": "<b>Uttevo</b>\n\nAI nyingi bado zinapata shida na lugha nyingi za dunia. Uttevo hukusanya rekodi fupi za sauti kutoka kwa watu wanaozungumza lugha hizo, ili teknolojia ya sauti ijifunze kuzielewa.\n\nKila rekodi hutolewa kwa ruhusa, hukaguliwa, na hushirikiwa bila majina. Kampuni ikinunua rekodi, watu waliotoa sauti zao hupata 25% ya bei.",
-  "privacyText": "<b>Faragha</b>\n\n<b>Nani:</b> Uttevo imetengenezwa na KYVAREN Labs, ambao wanawajibika kwa data yako.\n\n<b>Tunachohifadhi:</b> ID yako ya Telegram, jina na jina la mtumiaji, lugha yako, jinsia, kundi la umri na eneo unalochagua kutoa, rekodi zako, na taarifa za malipo unazoandika wakati wa kutoa pesa.\n\n<b>Kwa nini:</b> kutengeneza sampuli za sauti zinazofundisha teknolojia ya sauti. Rekodi zilizokubaliwa zinaweza kupewa leseni kwa kampuni, bila jina lako, ID wala jina la mtumiaji. Taarifa za malipo hutumika kukulipa tu.\n\n<b>Ukaguzi:</b> programu hupima sauti, na huduma ya kutambua usemi inaweza kuandika maneno ya rekodi. Inapata rekodi bila jina lako.\n\n<b>Wapi:</b> kwenye hifadhidata na hifadhi za faragha nchini Ujerumani, na kwenye Telegram.\n\n<b>Kwa muda gani:</b> hadi utakapozifuta kwa /delete. Taarifa za malipo hufutwa siku 30 baada ya malipo. Nakala ambazo kampuni tayari imepewa haziwezi kurudishwa.\n\n<b>Maswali:</b> {support}",
+  "privacyText": "<b>Faragha</b>\n\n<b>Nani:</b> Uttevo imetengenezwa na KYVAREN Labs, ambao wanawajibika kwa data yako.\n\n<b>Tunachohifadhi:</b> ID yako ya Telegram, jina na jina la mtumiaji, lugha yako, jinsia, kundi la umri na eneo unalochagua kutoa, rekodi zako, na taarifa za malipo unazoandika wakati wa kutoa pesa.\n\n<b>Kwa nini:</b> kutengeneza sampuli za sauti zinazofundisha teknolojia ya sauti. Rekodi zilizokubaliwa zinaweza kupewa leseni kwa kampuni, bila jina lako, ID wala jina la mtumiaji. Taarifa za malipo hutumika kukulipa tu.\n\n<b>Ukaguzi:</b> programu hupima sauti, na huduma ya kutambua usemi inaweza kuandika maneno ya rekodi. Inapata rekodi bila jina lako.\n\n<b>Majibu ya AI:</b> unapoandika swali kwenye bot, huduma ya AI inaweza kulijibu. Inapata swali lako bila jina lako.\n\n<b>Wapi:</b> kwenye hifadhidata na hifadhi za faragha nchini Ujerumani, na kwenye Telegram.\n\n<b>Kwa muda gani:</b> hadi utakapozifuta kwa /delete. Taarifa za malipo hufutwa siku 30 baada ya malipo. Nakala ambazo kampuni tayari imepewa haziwezi kurudishwa.\n\n<b>Maswali:</b> {support}",
   "faq.task.0": "Nafanyaje kazi?",
   "faq.task.1": "1. Gusa Kazi mpya\n2. Soma sentensi\n3. Shikilia kitufe cha maikrofoni na uisome kwa sauti\n4. Achia ili kutuma\n\nKisha gusa Sentensi inayofuata ili kuendelea.",
   "faq.good.0": "Nafanyaje rekodi nzuri?",
@@ -166,7 +166,14 @@
   "faq.ref.0": "Kualika marafiki kunafanyaje kazi?",
   "faq.ref.1": "Shiriki kiungo chako kutoka Alika marafiki. Mwaliko huhesabiwa rekodi ya rafiki yako inapokubaliwa. Akaunti bandia hazihesabiwi.",
   "faq.use.0": "Sauti yangu inatumikaje?",
-  "faq.use.1": "Rekodi zako hutumika kufundisha teknolojia ya sauti na zinaweza kupewa leseni kwa zaidi ya kampuni moja. Jina lako halishirikiwi nazo. Tuma /delete kuondoa rekodi zako kutoka Uttevo."
+  "faq.use.1": "Rekodi zako hutumika kufundisha teknolojia ya sauti na zinaweza kupewa leseni kwa zaidi ya kampuni moja. Jina lako halishirikiwi nazo. Tuma /delete kuondoa rekodi zako kutoka Uttevo.",
+  "mistake": "Ripoti kosa",
+  "fixAsk": "Sentensi hii iandikwe vipi? Andika sentensi nzima kwa usahihi.",
+  "fixOnly": "Nataka tu kuripoti",
+  "fixThanks": "Asante! Tutaikagua. Hii hapa sentensi nyingine.",
+  "fixDone": "Asante! Sahihisho lako limekubaliwa:",
+  "askHere": "Unaweza pia kuandika swali lako hapa.",
+  "aiNote": "Limejibiwa na AI. Kama kuna jambo halieleweki, wasiliana na {support}."
  },
  "sentences": [
   "Habari za asubuhi, umelalaje?",

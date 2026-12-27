@@ -165,7 +165,7 @@
   "delDone": "Akun dan rekamanmu sudah dihapus. Kirim /start jika ingin kembali.",
   "delFail": "Terjadi kesalahan dan tidak ada yang dihapus. Mohon coba lagi.",
   "aboutText": "<b>Uttevo</b>\n\nKebanyakan AI masih kesulitan dengan banyak bahasa di dunia. Uttevo mengumpulkan rekaman suara pendek dari orang-orang yang memakai bahasa itu, supaya teknologi suara bisa belajar memahaminya.\n\nSetiap rekaman diberikan dengan izin, diperiksa, dan dibagikan tanpa nama. Jika sebuah perusahaan membeli rekaman, orang yang memberikan suaranya mendapat 25% dari harganya.",
-  "privacyText": "<b>Privasi</b>\n\n<b>Siapa:</b> Uttevo dibuat oleh KYVAREN Labs, yang bertanggung jawab atas datamu.\n\n<b>Yang kami simpan:</b> ID, nama, dan nama pengguna Telegram, bahasamu, jenis kelamin, kelompok usia, dan daerah yang kamu pilih untuk diberikan, rekamanmu, serta data pembayaran yang kamu ketik saat menarik dana.\n\n<b>Untuk apa:</b> membuat contoh suara yang melatih teknologi suara. Rekaman yang disetujui dapat dilisensikan kepada perusahaan, tanpa nama, ID, atau nama penggunamu. Data pembayaran hanya dipakai untuk membayarmu.\n\n<b>Pemeriksaan:</b> perangkat lunak mengukur suaranya, dan layanan pengenalan suara dapat menuliskan kata-kata dalam rekaman. Layanan itu menerima rekaman tanpa namamu.\n\n<b>Di mana:</b> di basis data dan penyimpanan pribadi di Jerman, dan di Telegram.\n\n<b>Berapa lama:</b> sampai kamu menghapusnya dengan /delete. Data pembayaran dihapus 30 hari setelah pembayaran. Salinan yang sudah diserahkan ke perusahaan tidak bisa ditarik kembali.\n\n<b>Pertanyaan:</b> {support}",
+  "privacyText": "<b>Privasi</b>\n\n<b>Siapa:</b> Uttevo dibuat oleh KYVAREN Labs, yang bertanggung jawab atas datamu.\n\n<b>Yang kami simpan:</b> ID, nama, dan nama pengguna Telegram, bahasamu, jenis kelamin, kelompok usia, dan daerah yang kamu pilih untuk diberikan, rekamanmu, serta data pembayaran yang kamu ketik saat menarik dana.\n\n<b>Untuk apa:</b> membuat contoh suara yang melatih teknologi suara. Rekaman yang disetujui dapat dilisensikan kepada perusahaan, tanpa nama, ID, atau nama penggunamu. Data pembayaran hanya dipakai untuk membayarmu.\n\n<b>Pemeriksaan:</b> perangkat lunak mengukur suaranya, dan layanan pengenalan suara dapat menuliskan kata-kata dalam rekaman. Layanan itu menerima rekaman tanpa namamu.\n\n<b>Jawaban AI:</b> saat kamu mengetik pertanyaan di bot, layanan AI dapat menjawabnya. Layanan itu menerima pertanyaanmu tanpa namamu.\n\n<b>Di mana:</b> di basis data dan penyimpanan pribadi di Jerman, dan di Telegram.\n\n<b>Berapa lama:</b> sampai kamu menghapusnya dengan /delete. Data pembayaran dihapus 30 hari setelah pembayaran. Salinan yang sudah diserahkan ke perusahaan tidak bisa ditarik kembali.\n\n<b>Pertanyaan:</b> {support}",
   "faq.task.0": "Bagaimana cara mengerjakan tugas?",
   "faq.task.1": "1. Ketuk Tugas baru\n2. Baca kalimatnya\n3. Tahan tombol mikrofon dan baca dengan lantang\n4. Lepaskan untuk mengirim\n\nLalu ketuk Kalimat berikutnya untuk lanjut.",
   "faq.good.0": "Bagaimana cara membuat rekaman yang baik?",
@@ -181,7 +181,14 @@
   "faq.ref.0": "Bagaimana cara kerja undangan?",
   "faq.ref.1": "Bagikan tautanmu dari Undang teman. Undangan dihitung saat rekaman temanmu sendiri disetujui. Akun palsu tidak dihitung.",
   "faq.use.0": "Bagaimana suara saya dipakai?",
-  "faq.use.1": "Rekamanmu dipakai untuk melatih teknologi suara dan dapat dilisensikan kepada lebih dari satu perusahaan. Namamu tidak dibagikan kepada mereka. Kirim /delete untuk menghapus rekamanmu dari Uttevo."
+  "faq.use.1": "Rekamanmu dipakai untuk melatih teknologi suara dan dapat dilisensikan kepada lebih dari satu perusahaan. Namamu tidak dibagikan kepada mereka. Kirim /delete untuk menghapus rekamanmu dari Uttevo.",
+  "mistake": "Laporkan kesalahan",
+  "fixAsk": "Bagaimana seharusnya kalimat ini ditulis? Ketik seluruh kalimat dengan benar.",
+  "fixOnly": "Saya hanya ingin melapor",
+  "fixThanks": "Terima kasih! Kami akan memeriksanya. Ini kalimat lainnya.",
+  "fixDone": "Terima kasih! Koreksimu diterima:",
+  "askHere": "Kamu juga bisa mengetik pertanyaanmu di sini.",
+  "aiNote": "Dijawab oleh AI. Jika ada yang kurang jelas, hubungi {support}."
  },
  "sentences": [
   "Selamat pagi, bagaimana tidurmu?",
