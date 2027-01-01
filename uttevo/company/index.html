@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFFFFF">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ff5eW0HXJokgLVnnhMZKA2hxtiesvUMNUvGqZ/wLyMA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src blob:; connect-src https://yrxjaxfkmivvqwojsppo.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t0EZNPjv3i4pBheDCLLO/0Syjzp21G/IAo57PUsofgc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src blob:; connect-src https://yrxjaxfkmivvqwojsppo.supabase.co; base-uri 'none'; form-action 'self'">
 <title>Uttevo</title>
 <link rel="icon" href="../icon.png">
 <style>
@@ -76,6 +76,7 @@ function h(tag, props, ...kids) {
 }
 const svg = (d, s = 26) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" fill="currentColor">${d}</svg>`, PLAY = '<path d="M7.500 4.800v14.400a1 1 0 0 0 1.500.860l12-7.200a1 1 0 0 0 0-1.720l-12-7.200a1 1 0 0 0-1.500.860z"/>', PAUSE = '<rect x="6" y="4.500" width="4.200" height="15" rx="1.400"/><rect x="13.800" y="4.500" width="4.200" height="15" rx="1.400"/>';
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const birr = (n) => `${(Math.floor(n * 100 + 1e-6) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} birr`;
 const time = (s) => s < 60 ? `${s} sec` : s < 3600 ? `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} sec` : ''}` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
 const date = (d) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
 const many = (n, one, more = one + 's') => `${Number(n).toLocaleString('en-US')} ${n === 1 ? one : more}`;
@@ -139,7 +140,7 @@ async function download(s, b, out) {
 function deal(s, x) {
   const top = h('div.top', h('div', h('h3', s.langs.map(lang).join(', ') || 'Recordings'), h('p.soft', `${many(s.n, 'recording')}, ${time(s.sec)}, ${many(s.people, 'speaker')}`)), s.price && h('span.price.num', usd(s.price)));
   if (s.status === 'sent') return h('div.deal', top, s.listen.length ? h('div', h('p.soft.small', { style: 'padding-bottom:8px' }, 'Some recordings of this delivery'), h('div.rows', s.listen.map((r) => row(tag(r, x), 'd' + s.id + '-')))) : null, s.price ? h('div.btns', h('button.btn.main', { type: 'button', onclick: () => accept(s, x) }, 'Accept'), h('button.btn', { type: 'button', onclick: () => decline(s) }, 'Not this time')) : h('p', 'Write to us below for the price of this delivery.'));
-  if (s.status === 'accepted') return h('div.deal', top, h('p', h('span.state.wait', 'Waiting for your payment')), h('p.soft', `Accepted by ${s.accepted_by} on ${date(s.accepted_at)}. The files open here as soon as the payment has arrived.`), x.pay ? h('div.pay', x.pay) : h('p', 'We send you the payment details by e-mail.'));
+  if (s.status === 'accepted') return h('div.deal', top, h('p', h('span.state.wait', 'Waiting for your payment')), h('p.soft', `Accepted by ${s.accepted_by} on ${date(s.accepted_at)}. The files open here as soon as the payment has arrived.`), x.pay ? h('div.pay', x.pay) : h('p', 'We send you the payment details by e-mail.'), x.rate && s.price ? h('p.soft', `If you pay in birr: ${birr(s.price * x.rate)} today (1 US dollar = ${x.rate} birr).`) : null);
   const out = h('div'), b = h('button.btn.main', { type: 'button' }, 'Download the files'); b.onclick = work(b, () => download(s, b, out));
   return h('div.deal.past', top, h('p', h('span.state.ok', 'Paid'), h('span.soft', ` ${date(s.paid_at)}`)), h('div.btns', b), out);
 }
@@ -151,7 +152,7 @@ function draw(x) {
   stage = first ? h('div', h('p.where'), h('div.line', h('p', h('span.say'))), h('div.ctl', h('button.play', { type: 'button', 'aria-label': 'Play this recording', raw: svg(PLAY, 30), onclick: () => play(now?.r ?? first, now?.key ?? 's' + first.id) }), h('p.who', { 'aria-live': 'polite' }))) : null; if (first) show(first);
   const total = x.stats.reduce((n, s) => n + s.n, 0), text = h('textarea', { maxlength: 2000, required: true, placeholder: 'For example: 20 hours of read Afaan Oromoo from at least 100 speakers' }), mail = h('input', { type: 'email', autocomplete: 'email', maxlength: 120, required: true }), go = h('button.btn.main', 'Send message'), form = h('form', { onsubmit: work(go, async () => { await call('write', { text: text.value, mail: mail.value }); form.replaceChildren(h('p.note', { role: 'status' }, 'Your message has arrived. We answer by e-mail.')); }) }, h('label', 'What do you need? Language, hours, speakers, by when', text), h('label', 'Your e-mail', mail), h('div.btns', go));
   document.body.replaceChildren(h('div.wrap', h('header', h('img', { src: '../icon.png', alt: '' }), h('b', 'Uttevo')), h('div.lead', h('h1', `Voice recordings for ${x.company}`), h('p', 'Short sentences, read aloud by people who speak the language every day. Each of them agreed that the recording may train speech technology and be licensed to companies.'))),
-    stage && h('div.stage', h('div.wrap', stage)),
+    ...(stage ? [h('div.stage', h('div.wrap', stage))] : []),
     h('main.wrap',
       open.length ? h('section', h('h2', open.some((s) => s.status === 'sent') ? 'Waiting for your answer' : 'Waiting for your payment'), open.map((s) => deal(s, x))) : null,
       paid.length ? h('section', h('h2', 'Your deliveries'), paid.map((s) => deal(s, x))) : null,
